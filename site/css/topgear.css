@@ -12,6 +12,8 @@
    5. Números e letreiro     12. Auto Socorro, contato, dúvidas
    6. Estrutura              13. Rodapé, WhatsApp flutuante, selo
    7. Serviços e atendimento 14. Animações ao rolar
+                             15. Toque de família
+                             16. Site com várias páginas
    ========================================================= */
 
 
@@ -1799,4 +1801,228 @@ figure.frase-cliente {
 @media (max-width: 820px) {
   figure.foto-pequena.polaroide { width: 40%; }
   .estrutura-fotos > .polaroide:first-child figcaption { text-align: left; padding-right: 44%; font-size: 1.3rem; }
+}
+
+
+/* =========================================================
+   16. SITE COM VÁRIAS PÁGINAS
+   Peças que só existem porque o site virou 5 páginas:
+   menu marcando a página atual, topo das páginas internas,
+   prévia dos serviços, "Conheça a Top", "próxima página"
+   e a lista de páginas no rodapé
+   ========================================================= */
+
+/* Menu: o link da página atual fica branco e com o sublinhado vermelho sempre à mostra.
+   [aria-current="page"] escolhe só o link que tem esse atributo no HTML */
+.menu-lista a[aria-current="page"] { color: #fff; font-weight: 700; }
+.menu-lista a[aria-current="page"]::after { transform: scaleX(1); }
+@media (max-width: 980px) {
+  .menu-lista a[aria-current="page"] { color: var(--tg-dourado); }
+}
+
+/* ----- Topo das páginas internas ----- */
+.topo-pagina {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 56px;
+  align-items: center;
+  padding-top: 56px !important;
+  padding-bottom: 72px !important;
+  background:
+    radial-gradient(55% 70% at 80% 50%, #fffaf3 0%, transparent 70%),
+    var(--tg-creme);
+}
+
+/* "Início / Serviços": o caminho até aqui */
+.caminho {
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tg-texto-suave);
+}
+.caminho a { color: var(--tg-vermelho); text-decoration: none; }
+.caminho a:hover { text-decoration: underline; }
+.caminho span[aria-hidden] { margin: 0 6px; }
+
+.topo-pagina h1 {
+  margin-bottom: 18px;
+  font-size: clamp(2.3rem, 4.6vw + 0.5rem, 4rem);
+  line-height: 1.04;
+}
+.topo-pagina-sub {
+  max-width: 540px;
+  font-size: 1.12rem;
+  color: var(--tg-texto-suave);
+}
+.topo-pagina .status {
+  margin-top: 22px;
+  background: #fff;
+  color: var(--tg-azul);
+  border: 1px solid var(--cor-borda);
+}
+
+/* A foto: cantos redondos, borda branca e um bloco vermelho deslocado atrás (igual ao hero).
+   overflow: visible para a legenda escrita à mão poder sair um pouco da foto */
+.topo-pagina-foto {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 480px);
+  overflow: visible;
+}
+.topo-pagina-foto::before {
+  content: "";
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  z-index: -1;
+  border-radius: var(--raio);
+  background: var(--tg-vermelho);
+  opacity: 0.12;
+}
+.topo-pagina-foto img {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--raio);
+  border: 8px solid #fff;
+  box-shadow: 0 40px 70px -36px rgba(11, 31, 51, 0.55);
+}
+.topo-pagina-foto figcaption {
+  position: absolute;
+  left: -12px;
+  bottom: -40px;
+  transform: rotate(-4deg);
+}
+.topo-pagina { isolation: isolate; }
+
+/* Na página "Nossa história" a foto é o mascote: sem moldura, só ele balançando */
+.topo-pagina-mascote { width: min(70%, 300px); }
+.topo-pagina-mascote::before { display: none; }
+.topo-pagina-mascote img {
+  aspect-ratio: auto;
+  border: 0;
+  box-shadow: none;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 30px rgba(11, 31, 51, 0.25));
+  animation: balancar-topo 5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.topo-pagina-mascote figcaption { position: static; margin-top: 10px; text-align: center; transform: rotate(-3deg); }
+@keyframes balancar-topo {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@media (max-width: 820px) {
+  .topo-pagina { grid-template-columns: 1fr; gap: 40px; padding-bottom: 88px !important; }
+  .topo-pagina-foto { width: min(92%, 440px); }
+  .topo-pagina-mascote { width: min(55%, 220px); }
+}
+
+/* ----- Prévia dos serviços no Início: título de um lado, "Ver todos" do outro ----- */
+.cabeca-com-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  max-width: none;
+}
+
+/* ----- Conheça a Top: três cartões com foto que levam às outras páginas ----- */
+.conheca { background: var(--tg-creme); }
+.conheca-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.conheca-grade a {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--raio);
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+}
+.conheca-grade img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--suave);
+}
+/* Escurece a parte de baixo para o texto branco ficar legível */
+.conheca-grade a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(11, 31, 51, 0.92) 0%, rgba(11, 31, 51, 0.2) 55%, transparent 100%);
+}
+.conheca-texto { padding: 24px; color: rgba(255, 255, 255, 0.85); }
+.conheca-texto strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #fff;
+}
+.conheca-texto strong::after { content: " →"; color: var(--tg-dourado); }
+.conheca-grade a:hover img { transform: scale(1.06); }
+
+/* ----- Próxima página: uma faixa grande e clicável no fim das páginas internas ----- */
+.proxima {
+  display: block;
+  padding: clamp(48px, 7vw, 88px) max(16px, calc((100% - var(--largura-max)) / 2));
+  background: var(--tg-azul);
+  color: #fff;
+  text-decoration: none;
+}
+.proxima .etiqueta { color: var(--tg-dourado); }
+.proxima-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.9rem, 4vw + 0.5rem, 3.4rem);
+  line-height: 1.1;
+}
+.proxima-seta {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  background: var(--tg-vermelho);
+  font-size: 0.6em;
+  transition: transform 0.4s var(--suave);
+}
+.proxima:hover .proxima-seta { transform: translateX(10px); }
+
+/* ----- Rodapé: agora com a coluna "Páginas" ----- */
+.rodape { grid-template-columns: 1.4fr repeat(4, 1fr); }
+.rodape-paginas { margin: 0; padding: 0; list-style: none; line-height: 1.9; }
+.rodape-paginas a { color: rgba(255, 255, 255, 0.72); text-decoration: none; }
+.rodape-paginas a:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 980px) {
+  .rodape { grid-template-columns: 1fr 1fr; }
+  .rodape-marca { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo-pagina-mascote img { animation: none; }
+}
+
+/* Prévia do Início: são só 3 cartões, então cada um ocupa um terço da linha (sem buraco no fim) */
+@media (min-width: 820px) {
+  .servicos-grade-3 { grid-template-columns: repeat(3, 1fr); }
 }

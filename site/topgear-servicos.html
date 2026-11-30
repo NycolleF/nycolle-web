@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!-- class="sem-js": se o JavaScript não carregar, tudo aparece normalmente, sem animação.
+     O scriptzinho logo abaixo troca para "js" e liga as animações -->
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.replace('sem-js', 'js');</script>
+
+  <!-- Página 3 de 5: todos os serviços e os lubrificantes -->
+  <title>Serviços | Revisão, câmbio automático, freios e troca de óleo em Rio Grande | TopGear</title>
+  <meta name="description" content="Óleo do câmbio automático, revisão completa com mais de 40 itens, troca de óleo, freios, correias, ar-condicionado e radiador em Rio Grande - RS. Agende pelo WhatsApp.">
+
+  <!-- Endereço oficial desta página: evita que o Google ache que existem duas páginas iguais -->
+  <link rel="canonical" href="https://nyweb.com.br/topgear-servicos.html">
+  <!-- Ícone da aba -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Open Graph: a "prévia" (imagem + título) que aparece quando alguém cola o link no WhatsApp, Instagram ou Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Nyweb">
+  <meta property="og:url" content="https://nyweb.com.br/topgear-servicos.html">
+  <meta property="og:title" content="Serviços | Revisão, câmbio automático, freios e troca de óleo em Rio Grande | TopGear">
+  <meta property="og:description" content="Óleo do câmbio automático, revisão completa com mais de 40 itens, troca de óleo, freios, correias, ar-condicionado e radiador em Rio Grande - RS. Agende pelo WhatsApp.">
+  <meta property="og:image" content="https://nyweb.com.br/img/portfolio/topgear.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fontes do Google: Fraunces (títulos, serifa elegante) e DM Sans (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/topgear.css">
+
+  <script src="js/topgear.js" defer></script>
+</head>
+<body>
+
+  <!-- Pulo direto para o conteúdo: quem navega pelo teclado não precisa passar pelo menu todo -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== FAIXA DE INFORMAÇÕES ===================== -->
+  <div class="info-topo">
+    <p>Av. Buarque de Macedo, 575 · <strong>Rio Grande</strong></p>
+    <p>Seg a Sex <strong>8h às 18h30</strong> · Sáb <strong>8h às 12h</strong></p>
+    <p><a href="tel:+5553991344946"><strong>(53) 99134-4946</strong></a></p>
+  </div>
+
+  <!-- ===================== MENU ===================== -->
+  <!-- O mesmo menu em todas as páginas. Só muda ONDE está o aria-current="page":
+       ele marca a página em que a pessoa está (o CSS deixa esse link sublinhado) -->
+  <header class="menu">
+    <a href="topgear.html" class="menu-logo">
+      <img src="img/topgear/logo.webp" alt="TopGear Centro Automotivo" width="56" height="56">
+      <span>TopGear</span>
+    </a>
+
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-lista">
+      <span class="menu-botao-linhas" aria-hidden="true"></span>
+      <span class="menu-botao-texto">Menu</span>
+    </button>
+
+    <nav aria-label="Menu principal">
+      <ul id="menu-lista" class="menu-lista">
+        <li><a href="topgear.html">Início</a></li>
+        <li><a href="topgear-historia.html">Nossa história</a></li>
+        <li><a href="topgear-servicos.html" aria-current="page">Serviços</a></li>
+        <li><a href="topgear-espaco.html">Espaço Top</a></li>
+        <li><a href="topgear-contato.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <!-- Regra de ouro: todo botão de agendar abre o WhatsApp da TopGear com a mensagem já escrita -->
+    <a class="btn btn-principal menu-cta"
+       href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+       target="_blank" rel="noopener">Agendar</a>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== TOPO DA PÁGINA ===================== -->
+    <!-- Cada página tem o seu próprio <h1>, dizendo do que ela trata (o Google gosta disso).
+         O "caminho" (Início / ...) mostra onde a pessoa está e leva de volta ao início -->
+    <section class="topo-pagina">
+      <div class="topo-pagina-texto">
+        <nav class="caminho" aria-label="Você está em">
+          <a href="topgear.html">Início</a> <span aria-hidden="true">/</span> <span aria-current="page">Serviços</span>
+        </nav>
+        <h1 data-palavras>Serviços que protegem <em>teu investimento</em></h1>
+        <p class="topo-pagina-sub" data-revelar style="--atraso: 0.4s">Manutenção preventiva e corretiva para carros de passeio. Toca no serviço e já chama a gente com a mensagem pronta.</p>
+      </div>
+      <figure class="topo-pagina-foto" data-revelar style="--atraso: 0.2s">
+        <img src="img/topgear/cambio-1000.jpg" alt="Alavanca de câmbio automático de um carro" width="1000" height="667" fetchpriority="high">
+        <figcaption class="nota-mao">especialistas em câmbio automático</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================== SERVIÇOS ===================== -->
+    <!-- Cada serviço é TEXTO de verdade (o Google lê e o leitor de tela também),
+         com a arte do Instagram como foto. O link de cada um já diz qual serviço a pessoa quer -->
+    <section class="servicos" id="servicos">
+
+      <div class="servicos-grade">
+        <article class="servico servico-destaque" data-revelar>
+          <img src="img/topgear/servico-cambio.jpg" alt="" width="720" height="720" loading="lazy">
+          <div class="servico-texto">
+            <span class="selo">Especialidade</span>
+            <h3>Óleo do câmbio automático</h3>
+            <p>O fluido velho desgasta o câmbio aos poucos, e um reparo pode passar de R$ 8.000. A troca no tempo certo evita esse susto.</p>
+            <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20%C3%93leo%20do%20c%C3%A2mbio%20autom%C3%A1tico."
+               target="_blank" rel="noopener">Agendar este serviço</a>
+          </div>
+        </article>
+
+        <article class="servico servico-destaque" data-revelar style="--atraso: 0.08s">
+          <img src="img/topgear/servico-revisao.jpg" alt="" width="720" height="720" loading="lazy">
+          <div class="servico-texto">
+            <span class="selo">Alta prioridade</span>
+            <h3>Revisão completa</h3>
+            <p>Mais de 40 itens conferidos, do motor à suspensão. Tu recebe um laudo com fotos de tudo que foi visto.</p>
+            <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Revis%C3%A3o%20completa."
+               target="_blank" rel="noopener">Agendar este serviço</a>
+          </div>
+        </article>
+
+        <article class="servico" data-revelar style="--atraso: 0.16s">
+          <img src="img/topgear/servico-troca-oleo.jpg" alt="" width="720" height="720" loading="lazy">
+          <div class="servico-texto">
+            <span class="selo">Referência</span>
+            <h3>Troca de óleo</h3>
+            <p>Sem fila, com o óleo certo para o teu motor e a troca registrada no histórico do carro.</p>
+            <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Troca%20de%20%C3%B3leo."
+               target="_blank" rel="noopener">Agendar este serviço</a>
+          </div>
+        </article>
+
+        <article class="servico" data-revelar>
+          <img src="img/topgear/servico-pastilha.jpg" alt="" width="720" height="720" loading="lazy">
+          <div class="servico-texto">
+            <h3>Pastilha de freio</h3>
+            <p>Freio fazendo barulho ou demorando para parar? A gente confere pastilhas e discos e mostra o desgaste.</p>
+            <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Pastilha%20de%20freio."
+               target="_blank" rel="noopener">Agendar este serviço</a>
+          </div>
+        </article>
+
+        <article class="servico" data-revelar style="--atraso: 0.08s">
+          <img src="img/topgear/servico-fluido-freio.jpg" alt="" width="720" height="720" loading="lazy">
+          <div class="servico-texto">
+            <h3>Fluido de freio</h3>
+            <p>O fluido absorve umidade com o tempo e o pedal fica mais mole. Trocar mantém a frenagem firme.</p>
+            <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Fluido%20de%20freio."
+               target="_blank" rel="noopener">Agendar este serviço</a>
+          </div>
+        </article>
+
+        <article class="servico" data-revelar style="--atraso: 0.16s">
+          <img src="img/topgear/servico-correias.jpg" alt="" width="720" height="720" loading="lazy">
+          <div class="servico-texto">
+            <h3>Troca de correias</h3>
+            <p>Correia rompida pode parar o carro na rua e danificar o motor. A gente avisa a hora certa de trocar.</p>
+            <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Troca%20de%20correias."
+               target="_blank" rel="noopener">Agendar este serviço</a>
+          </div>
+        </article>
+
+        <article class="servico" data-revelar>
+          <img src="img/topgear/servico-ar.jpg" alt="" width="720" height="720" loading="lazy">
+          <div class="servico-texto">
+            <h3>Ar-condicionado</h3>
+            <p>Ar fraco ou sem gelar? A gente encontra o problema e conserta antes do verão do Cassino.</p>
+            <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Ar-condicionado."
+               target="_blank" rel="noopener">Agendar este serviço</a>
+          </div>
+        </article>
+
+        <article class="servico" data-revelar style="--atraso: 0.08s">
+          <img src="img/topgear/servico-radiador.jpg" alt="" width="720" height="720" loading="lazy">
+          <div class="servico-texto">
+            <h3>Limpeza do radiador</h3>
+            <p>Limpa todo o sistema de arrefecimento para o motor não esquentar e durar mais.</p>
+            <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Limpeza%20do%20radiador."
+               target="_blank" rel="noopener">Agendar este serviço</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Dica do Guilherme: o mascote (que é o Guilherme desenhado) dando um conselho de quem entende -->
+      <aside class="dica" data-revelar>
+        <img src="img/topgear/mascote-640.png" alt="" width="640" height="960" loading="lazy">
+        <div>
+          <p class="nota-mao">Dica do Guilherme</p>
+          <p>Câmbio automático dando tranco, demorando para engatar ou patinando? Não espera piorar: quanto antes a gente olha, mais barato costuma sair. E se for só o fluido, melhor ainda.</p>
+          <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Meu%20c%C3%A2mbio%20autom%C3%A1tico%20est%C3%A1%20estranho.%20Podem%20dar%20uma%20olhada%3F"
+             target="_blank" rel="noopener">Contar o que meu câmbio está fazendo</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ===================== LETREIRO ===================== -->
+    <!-- A lista aparece DUAS vezes: a segunda cópia preenche o buraco e a faixa parece não ter fim.
+         Ao passar o mouse, ela pausa (CSS) -->
+    <section class="letreiro" aria-label="Nossas garantias">
+      <ul class="letreiro-trilho">
+        <li>Garantia em todos os serviços</li>
+        <li>Equipe técnica treinada</li>
+        <li>Peças originais e homologadas</li>
+        <li>Orçamento gratuito</li>
+        <li>Fotos e vídeos em tempo real</li>
+      </ul>
+      <ul class="letreiro-trilho" aria-hidden="true">
+        <li>Garantia em todos os serviços</li>
+        <li>Equipe técnica treinada</li>
+        <li>Peças originais e homologadas</li>
+        <li>Orçamento gratuito</li>
+        <li>Fotos e vídeos em tempo real</li>
+      </ul>
+    </section>
+
+    <!-- ===================== LUBRIFICANTES ===================== -->
+    <!-- Galeria que anda para o lado: no celular, arrasta com o dedo; no computador, setas ou arrastar -->
+    <section class="lubrificantes" id="lubrificantes">
+      <div class="cabeca-secao cabeca-com-setas">
+        <div>
+          <p class="etiqueta" data-revelar>Lubrificantes</p>
+          <h2 data-revelar style="--atraso: 0.1s">Especialistas em <em>óleo certo</em> para cada motor</h2>
+          <p data-revelar style="--atraso: 0.2s">Carro ou moto, mineral, semissintético ou sintético. Se faltar o que o teu motor pede, é só pedir que a gente traz.</p>
+        </div>
+        <div class="setas" aria-hidden="true">
+          <button type="button" class="seta" data-trilho="marcas" data-direcao="-1" tabindex="-1">←</button>
+          <button type="button" class="seta" data-trilho="marcas" data-direcao="1" tabindex="-1">→</button>
+        </div>
+      </div>
+
+      <!-- tabindex="0": quem usa teclado consegue focar a galeria e andar com as setas do teclado -->
+      <ul class="trilho" id="marcas" tabindex="0" aria-label="Marcas de óleo disponíveis">
+        <li><img src="img/topgear/oleo-motul-8100.jpg" alt="Frascos de óleo Motul 8100 Eco-lite 0W-20 sobre um tambor vermelho" width="900" height="900" loading="lazy"><span>Motul</span></li>
+        <li><img src="img/topgear/oleo-mobil.jpg" alt="Cinco frascos de óleo Mobil Super, de 5W-30 a 20W-50" width="1000" height="667" loading="lazy"><span>Mobil Super</span></li>
+        <li><img src="img/topgear/oleo-petronas.jpg" alt="Frascos de óleo Petronas Selenia e Syntium" width="1000" height="667" loading="lazy"><span>Petronas</span></li>
+        <li><img src="img/topgear/oleo-total.jpg" alt="Frascos de óleo Total Quartz em várias viscosidades" width="1000" height="667" loading="lazy"><span>Total</span></li>
+        <li><img src="img/topgear/oleo-elaion.jpg" alt="Frascos de óleo YPF Elaion sintético" width="1000" height="667" loading="lazy"><span>YPF Elaion</span></li>
+        <li><img src="img/topgear/oleo-motorcraft.jpg" alt="Frascos de óleo Ford Motorcraft e Omnicraft" width="1000" height="667" loading="lazy"><span>Motorcraft · Ford</span></li>
+        <li><img src="img/topgear/oleo-mopar.jpg" alt="Frascos de óleo Mopar MaxPro e Classic Line" width="1000" height="667" loading="lazy"><span>Mopar · Fiat, Jeep</span></li>
+        <li><img src="img/topgear/oleo-motrio.jpg" alt="Três frascos de óleo Motrio, do Grupo Renault" width="1000" height="667" loading="lazy"><span>Motrio · Renault</span></li>
+        <li><img src="img/topgear/oleo-motul-moto.jpg" alt="Quatro frascos de óleo Motul para motos 4 tempos" width="1000" height="667" loading="lazy"><span>Motul · motos</span></li>
+        <li><img src="img/topgear/oleo-mobil-moto.jpg" alt="Três frascos de óleo Mobil Super Moto" width="1000" height="667" loading="lazy"><span>Mobil · motos</span></li>
+        <li><img src="img/topgear/oleo-yamalube.jpg" alt="Dois frascos de óleo Yamalube 4T" width="1000" height="667" loading="lazy"><span>Yamalube · motos</span></li>
+        <li><img src="img/topgear/espera-castrol.jpg" alt="Mão segurando um frasco de óleo Castrol Magnatec 5W-30" width="900" height="900" loading="lazy"><span>Castrol</span></li>
+        <li><img src="img/topgear/espera-shell.jpg" alt="Mão segurando um frasco de óleo Shell Helix HX7 10W-40" width="900" height="900" loading="lazy"><span>Shell</span></li>
+        <li><img src="img/topgear/espera-havoline.jpg" alt="Mão segurando um frasco de óleo Havoline 10W-30" width="900" height="900" loading="lazy"><span>Havoline</span></li>
+        <li><img src="img/topgear/oleo-gulf.jpg" alt="Mão segurando um frasco de óleo Gulf Ultrasynth X 10W-40" width="900" height="900" loading="lazy"><span>Gulf</span></li>
+      </ul>
+
+      <a class="btn btn-principal lubrificantes-botao"
+         href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Queria%20saber%20se%20tem%20o%20%C3%B3leo%20certo%20pro%20meu%20carro."
+         target="_blank" rel="noopener">Ver se tem para o meu carro</a>
+    </section>
+
+    <!-- ===================== PRÓXIMA PÁGINA ===================== -->
+    <a class="proxima" href="topgear-espaco.html">
+      <span class="etiqueta">Continua em Espaço Top</span>
+      <span class="proxima-titulo">Onde tu espera jogando fliperama <span class="proxima-seta" aria-hidden="true">→</span></span>
+    </a>
+
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="rodape-marca">
+      <img src="img/topgear/logo.webp" alt="" width="64" height="64">
+      <p><strong>TopGear Centro Automotivo</strong><br>Teu carro em boas mãos. E tu também.</p>
+    </div>
+    <!-- Lista de páginas no rodapé: quem chegou ao fim da página já acha o próximo caminho -->
+    <nav aria-label="Páginas do site">
+      <h2>Páginas</h2>
+      <ul class="rodape-paginas">
+        <li><a href="topgear.html">Início</a></li>
+        <li><a href="topgear-historia.html">Nossa história</a></li>
+        <li><a href="topgear-servicos.html">Serviços</a></li>
+        <li><a href="topgear-espaco.html">Espaço Top</a></li>
+        <li><a href="topgear-contato.html">Contato</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Endereço</h2>
+      <p>Av. Buarque de Macedo, 575<br>Cidade Nova · Rio Grande · RS</p>
+    </div>
+    <div>
+      <h2>Horários</h2>
+      <p>Seg a Sex · 8h às 18h30<br>Sáb · 8h às 12h</p>
+    </div>
+    <div>
+      <h2>Fale com a gente</h2>
+      <p><a href="tel:+5553991344946">(53) 99134-4946</a><br>
+         <a href="https://www.instagram.com/topgearcentroautomotivoltda/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+    <!-- Falta preencher: o CNPJ e o link da política de privacidade (LGPD). Pedir para a TopGear -->
+    <p class="rodape-final">© TopGear Centro Automotivo · Rio Grande, RS · <span class="nota-mao">feito em família desde 2019</span></p>
+  </footer>
+
+  <!-- ===================== BOTÃO FLUTUANTE DO WHATSAPP ===================== -->
+  <!-- Pulsa de leve; depois de alguns segundos aparece o balão "Posso ajudar?" (JS) -->
+  <a class="whats-flutuante"
+     href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+     target="_blank" rel="noopener" aria-label="Conversar com a TopGear no WhatsApp">
+    <span class="whats-balao" aria-hidden="true">Posso ajudar?</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></svg>
+  </a>
+
+  <!-- Selo discreto: leva quem está vendo o modelo de volta ao site da Nycolle -->
+  <a class="selo-modelo" href="index.html#trabalhos">Site por Nyweb <span aria-hidden="true">→</span></a>
+
+</body>
+</html>
