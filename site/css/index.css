@@ -713,6 +713,18 @@ main > section > h2 + p {
   padding-left: 1.2em;
 }
 
+/* A linha "Tudo do pacote anterior, e mais:" é um título da lista, não um item:
+   tira a bolinha e puxa para a esquerda, alinhada com o resto do cartão */
+.pacote li:has(> strong) {
+  list-style: none;
+  margin-left: -1.2em;
+  margin-bottom: 4px;
+}
+
+.pacote-destaque li strong {
+  color: #fff;
+}
+
 .preco {
   font-size: 0.95rem;
 }
