@@ -1349,3 +1349,347 @@ html.lenis body {
   font-size: 22px;
   line-height: 1;
 }
+
+
+/* =========================================================
+   O SITE QUE SE MONTA AO ROLAR (o JavaScript é o item 14 do index.js)
+   Seção escura, "de cinema", para ser o momento que faz a pessoa parar.
+   As regras com .montagem-ativa só valem quando o JavaScript liga o efeito;
+   sem ele, a lista de etapas e o celular aparecem prontos, um ao lado do outro.
+   ========================================================= */
+.montagem {
+  background:
+    radial-gradient(circle at 75% 55%, rgba(180, 35, 90, 0.35), transparent 45%),
+    radial-gradient(circle at 10% 100%, rgba(15, 122, 63, 0.18), transparent 40%),
+    #18151d;
+  color: var(--cor-fundo);
+}
+
+.montagem-palco {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .montagem-palco {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.montagem .sobre {
+  color: #ffb3cf;
+}
+
+/* --- Os textos das etapas --- */
+.etapas {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.5vw + 0.8rem, 2.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.etapas em {
+  font-family: var(--fonte-enfeite);
+  font-weight: 400;
+  font-size: 1.12em;
+  letter-spacing: 0;
+  color: #ffb3cf;
+}
+
+.etapa-num {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--fonte);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #9d96a6;
+}
+
+.montagem-barra {
+  display: none;   /* a barrinha só faz sentido com o efeito ligado */
+}
+
+/* --- O celular com o mini site --- */
+.montagem-cena {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-top: 30px;
+}
+
+.mini-celular {
+  container-type: inline-size;   /* deixa o que está dentro usar "cqi" (medida pela largura do celular) */
+  /* largura limitada também pela ALTURA da tela: em notebook baixo o celular inteiro ainda cabe */
+  width: min(290px, 70vw, calc((100svh - 200px) * 0.47));
+  aspect-ratio: 9 / 19;
+  padding: 10px;
+  border-radius: 44px;
+  background: #0d0b10;
+  box-shadow:
+    0 0 0 2px #3d3744,
+    0 40px 90px -20px rgba(180, 35, 90, 0.55);   /* brilho framboesa embaixo, como luz de vitrine */
+}
+
+/* A tela: começa como um "esqueleto" pontilhado, esperando o site chegar */
+.mini-tela {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5cqi;
+  height: 100%;
+  padding: 12cqi 5cqi 5cqi;
+  overflow: hidden;
+  border-radius: 34px;
+  background:
+    radial-gradient(rgba(168, 50, 94, 0.12) 1px, transparent 1.4px) 0 0 / 14px 14px,
+    #fff8f6;                                  /* o fundo rosado do modelo do salão */
+  color: #2b2228;
+  font-size: clamp(8px, 4.1cqi, 12.5px);   /* cqi = 1% da largura do celular: tudo encolhe junto com ele */
+}
+
+.mini-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--fonte-titulo);
+}
+
+.mini-menu strong {
+  color: #a8325e;
+}
+
+.mini-titulo small {
+  font-size: 0.65rem;
+  color: #7a6b73;
+}
+
+.mini-titulo p {
+  margin: 2px 0 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 1.55em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.mini-titulo em {
+  font-family: var(--fonte-enfeite);
+  font-weight: 400;
+  color: #a8325e;
+}
+
+/* A "foto": um degradê no tom do salão (no site de verdade entra a foto do cliente) */
+.mini-foto {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), transparent 40%),
+    linear-gradient(135deg, #f3b6c9, #a8325e 70%, #5e1a35);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 2.6em;
+}
+
+.mini-precos {
+  display: grid;
+  gap: 6px;
+}
+
+.mini-precos p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.6em 0.8em;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(43, 34, 40, 0.06);
+}
+
+.mini-precos b {
+  color: #a8325e;
+}
+
+.mini-botao {
+  padding: 0.9em;
+  border-radius: 999px;
+  background: var(--cor-whats);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* A notificação que chega no fim, por cima do celular */
+.mini-notificacao {
+  position: absolute;
+  top: 56px;               /* chega por cima da tela do celular, não do menu do site */
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  width: min(290px, 82vw);
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  color: var(--cor-texto);
+  translate: -50% 0;
+}
+
+.mini-notificacao p {
+  margin: 0;
+}
+
+
+/* ===== COM O EFEITO LIGADO ===== */
+
+/* A seção fica com 5 telas de altura; o palco gruda e fica parado enquanto ela passa */
+.montagem.montagem-ativa {
+  height: 520vh;
+  padding-block: 0;
+}
+
+.montagem-ativa .montagem-palco {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;          /* svh = altura da tela do celular sem contar a barra do navegador */
+  padding-top: 120px;      /* espaço do menu, que também fica grudado no topo */
+  padding-bottom: 24px;
+  align-content: center;
+}
+
+/* As etapas ficam todas no MESMO lugar, uma por cima da outra; só a ativa aparece */
+.montagem-ativa .etapas {
+  font-size: clamp(2.2rem, 5vw + 0.5rem, 4.6rem);
+}
+
+.montagem-ativa .etapas li {
+  grid-area: 1 / 1;
+  opacity: 0;
+  translate: 0 40px;
+  filter: blur(10px);
+  transition: opacity 0.6s ease, translate 0.7s cubic-bezier(.2, .8, .2, 1), filter 0.6s ease;
+}
+
+.montagem-ativa .etapas li.feita {
+  translate: 0 -40px;     /* a que já passou sai para cima; a próxima vem de baixo */
+}
+
+.montagem-ativa .etapas li.ativa {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+
+.montagem-ativa .montagem-barra {
+  display: block;
+  max-width: 320px;
+  height: 3px;
+  margin-top: 32px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.montagem-barra i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ffb3cf, var(--cor-marca));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Os pedaços do site começam escondidos; cada um tem o seu jeito de chegar */
+.montagem-ativa [data-bloco] {
+  opacity: 0;
+  transition: opacity 0.5s ease, translate 0.7s cubic-bezier(.2, .8, .2, 1),
+              scale 0.7s cubic-bezier(.3, 1.5, .5, 1), clip-path 0.9s cubic-bezier(.7, 0, .2, 1), filter 0.6s;
+}
+
+.montagem-ativa .mini-menu   { translate: 0 -30px; }
+.montagem-ativa .mini-titulo { translate: -30px 0; filter: blur(6px); transition-delay: 0.12s; }
+.montagem-ativa .mini-foto   { clip-path: inset(50% 50% 50% 50% round 18px); }     /* abre do meio para fora */
+.montagem-ativa .mini-precos { translate: 0 30px; }
+.montagem-ativa .mini-botao  { scale: 0.3; }
+.montagem-ativa .mini-notificacao { translate: -50% -60px; scale: 0.9; }
+
+.montagem-ativa [data-bloco].montado {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  filter: none;
+}
+
+/* Só a foto usa o "recorte" que abre do meio (nos textos ele cortaria as letras dos cantos) */
+.montagem-ativa .mini-foto.montado {
+  clip-path: inset(0 0 0 0 round 18px);
+}
+
+.montagem-ativa .mini-notificacao.montado {
+  translate: -50% 0;
+}
+
+/* Os preços entram um de cada vez */
+.montagem-ativa .mini-precos p {
+  opacity: 0;
+  translate: 30px 0;
+  transition: opacity 0.4s, translate 0.5s cubic-bezier(.2, .8, .2, 1);
+}
+.montagem-ativa .mini-precos.montado p { opacity: 1; translate: 0 0; }
+.montagem-ativa .mini-precos.montado p:nth-child(2) { transition-delay: 0.12s; }
+.montagem-ativa .mini-precos.montado p:nth-child(3) { transition-delay: 0.24s; }
+
+/* O botão do WhatsApp, depois de chegar, fica "pulsando" chamando o clique */
+.montagem-ativa .mini-botao.montado {
+  animation: pulsar 1.8s 0.7s infinite;
+}
+
+/* Última etapa: a mensagem chega e o celular vibra */
+.montagem-ativa[data-etapa="4"] .mini-celular {
+  animation: vibrar 0.5s 0.25s;
+}
+
+@keyframes vibrar {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  20% { translate: -5px 0; rotate: -2deg; }
+  40% { translate: 5px 0; rotate: 2deg; }
+  60% { translate: -4px 0; rotate: -1deg; }
+  80% { translate: 3px 0; rotate: 1deg; }
+}
+
+/* No celular: o texto em cima, menor, e o celular embaixo, do tamanho que couber */
+@media (max-width: 859px) {
+  .montagem-ativa .montagem-palco {
+    grid-template-rows: auto 1fr;
+    gap: 12px;
+    align-content: stretch;
+  }
+
+  .montagem-ativa .etapas {
+    font-size: clamp(1.7rem, 7.5vw, 2.6rem);
+  }
+
+  .montagem-ativa .montagem-barra {
+    margin-top: 16px;
+  }
+
+  .montagem-ativa .montagem-cena {
+    min-height: 0;
+    padding-top: 20px;
+  }
+
+  .montagem-ativa .mini-celular {
+    /* no celular, o espaço que sobra embaixo do menu e do texto decide o tamanho */
+    width: min(72vw, calc((100svh - 330px) * 0.47));
+  }
+}

@@ -216,6 +216,56 @@
 
     <!-- ===================== 3B. SITES NO AR ===================== -->
     <!-- Trabalhos de verdade, de clientes reais. A imagem é um print do início de cada site -->
+    <!-- ===== O MOMENTO "UAU": UM SITE SE MONTANDO ENQUANTO A PESSOA ROLA =====
+         A seção é bem alta, e o "palco" fica grudado na tela (sticky) enquanto ela passa.
+         O JavaScript mede quanto da seção já foi rolado e acende uma etapa por vez:
+         o texto grande da esquerda troca e um pedaço do site aparece no celular.
+         Sem JavaScript (ou com "menos movimento"), tudo aparece pronto, de uma vez.
+         O site dentro do celular é o modelo do salão (Studio Aurora), com os preços dele -->
+    <section class="montagem" id="montagem" aria-label="Como o seu site fica pronto">
+      <div class="montagem-palco">
+        <div class="montagem-textos">
+          <p class="sobre">Do zero ao WhatsApp</p>
+          <ol class="etapas">
+            <li data-etapa="0"><span class="etapa-num">01</span> Começa pelo <em>seu nome</em>.</li>
+            <li data-etapa="1"><span class="etapa-num">02</span> Uma foto que <em>vende</em>.</li>
+            <li data-etapa="2"><span class="etapa-num">03</span> Serviços e preços, <em>claros</em>.</li>
+            <li data-etapa="3"><span class="etapa-num">04</span> Um botão direto pro seu <em>WhatsApp</em>.</li>
+            <li data-etapa="4"><span class="etapa-num">05</span> E o cliente <em>te chama</em>.</li>
+          </ol>
+          <div class="montagem-barra" aria-hidden="true"><i></i></div>
+        </div>
+
+        <div class="montagem-cena" aria-hidden="true">
+          <div class="mini-celular">
+            <div class="mini-tela">
+              <div class="mini-bloco mini-menu" data-bloco="0">
+                <strong>Studio Aurora</strong><span>☰</span>
+              </div>
+              <div class="mini-bloco mini-titulo" data-bloco="0">
+                <small>Salão de beleza · Rio Grande</small>
+                <p>Seu cabelo do jeito <em>que você sonhou</em></p>
+              </div>
+              <div class="mini-bloco mini-foto" data-bloco="1"><span>✂︎</span></div>
+              <div class="mini-bloco mini-precos" data-bloco="2">
+                <p><span>Corte feminino</span><b>R$ 60</b></p>
+                <p><span>Escova</span><b>R$ 45</b></p>
+                <p><span>Mão e pé</span><b>R$ 60</b></p>
+              </div>
+              <div class="mini-bloco mini-botao" data-bloco="3">💬 Agendar pelo WhatsApp</div>
+            </div>
+          </div>
+          <div class="mini-notificacao" data-bloco="4">
+            <span class="notif-icone">💬</span>
+            <div>
+              <p class="notif-topo"><strong>Nova mensagem</strong> · agora</p>
+              <p class="notif-texto">Oi! Vi o site. Tem horário pra escova no sábado?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="trabalhos">
       <p class="sobre">Portfólio</p>
       <h2>Sites que já estão no ar</h2>

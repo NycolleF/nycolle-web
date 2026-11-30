@@ -471,3 +471,58 @@ if (!reduzirMovimento && document.body.animate) {
     });
   });
 }
+
+
+
+/* ---------- 14. O SITE QUE SE MONTA AO ROLAR ----------
+   A seção .montagem é alta (5 telas). Enquanto ela passa, o "palco" fica parado na tela.
+   A cada 1/5 do caminho, acende a próxima etapa: o texto da esquerda troca
+   e o pedaço do site com o mesmo número aparece dentro do celular.
+   Funciona igual no celular, porque depende só da rolagem (não do mouse) */
+const montagem = document.querySelector('.montagem');
+if (montagem && !reduzirMovimento) {
+  montagem.classList.add('montagem-ativa');   // só com esta classe o CSS esconde os blocos e gruda o palco
+
+  const etapas = montagem.querySelectorAll('[data-etapa]');
+  const blocosMontagem = montagem.querySelectorAll('[data-bloco]');
+  const barra = montagem.querySelector('.montagem-barra i');
+  const TOTAL = etapas.length;
+  let etapaAtual = -1;
+  let pedido = false;
+
+  function medirMontagem() {
+    pedido = false;
+    const caixa = montagem.getBoundingClientRect();
+    const caminho = caixa.height - window.innerHeight;          // quanto dá para rolar dentro da seção
+    const andou = Math.min(Math.max(-caixa.top, 0), caminho);   // quanto já rolou (entre 0 e o caminho)
+    const progresso = caminho > 0 ? andou / caminho : 1;        // de 0 a 1
+
+    barra.style.transform = 'scaleX(' + progresso + ')';
+
+    // A primeira etapa já aparece quando o palco encosta no topo; a última, um pouco antes do fim
+    const etapa = Math.min(TOTAL - 1, Math.floor(progresso * TOTAL * 1.05));
+    if (etapa === etapaAtual) return;
+    etapaAtual = etapa;
+
+    etapas.forEach(function (el) {
+      const n = Number(el.dataset.etapa);
+      el.classList.toggle('ativa', n === etapa);
+      el.classList.toggle('feita', n < etapa);
+    });
+    blocosMontagem.forEach(function (el) {
+      el.classList.toggle('montado', Number(el.dataset.bloco) <= etapa);
+    });
+    montagem.dataset.etapa = etapa;   // o CSS usa isso para, no fim, fazer o celular "vibrar"
+  }
+
+  // requestAnimationFrame: mede no máximo uma vez por quadro, mesmo rolando rápido
+  function pedirMedida() {
+    if (!pedido) {
+      pedido = true;
+      requestAnimationFrame(medirMontagem);
+    }
+  }
+  window.addEventListener('scroll', pedirMedida, { passive: true });
+  window.addEventListener('resize', pedirMedida);
+  medirMontagem();
+}
