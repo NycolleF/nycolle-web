@@ -15,6 +15,41 @@
   <!-- Descrição: o textinho que aparece embaixo do título no Google -->
   <meta name="description" content="Sites e landing pages para pequenos negócios de Rio Grande e região, feitos para celular e com botão direto para o seu WhatsApp. Preço fechado.">
 
+  <!-- Endereço oficial desta página: evita que o Google ache que existem duas páginas iguais -->
+  <link rel="canonical" href="https://sounyweb.com/">
+  <!-- Ícone da aba -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Open Graph: a "prévia" (imagem + título) que aparece quando alguém cola o link no WhatsApp, Instagram ou Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Nyweb">
+  <meta property="og:url" content="https://sounyweb.com/">
+  <meta property="og:title" content="Nyweb | Sites e landing pages em Rio Grande, RS">
+  <meta property="og:description" content="Sites e landing pages para pequenos negócios de Rio Grande e região, feitos para celular e com botão direto para o seu WhatsApp. Preço fechado.">
+  <meta property="og:image" content="https://sounyweb.com/img/compartilhar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- "Cartão de visita" para o Google, num formato que ele lê sozinho (JSON-LD):
+       quem é o negócio, onde atende e como falar com você.
+       Não aparece na tela, só ajuda o Google a entender a Nyweb -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Nyweb",
+    "description": "Sites e landing pages para pequenos negócios de Rio Grande e região.",
+    "url": "https://sounyweb.com/",
+    "image": "https://sounyweb.com/img/compartilhar.jpg",
+    "telephone": "+55 53 99203-2750",
+    "areaServed": "Rio Grande, RS",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Rio Grande",
+      "addressRegion": "RS",
+      "addressCountry": "BR"
+    }
+  }
+  </script>
+
   <!-- Arquivos de CSS (a "roupa" da página). A ORDEM importa:
        primeiro o base (vale para o site todo), depois o index (só desta página),
        para que o index possa ajustar o que veio do base -->
@@ -66,8 +101,6 @@
     <!-- "Hero" (herói, em inglês) é o nome que se dá à primeira área grande da página -->
     <section class="hero" id="topo">
       <div class="hero-texto">
-        <!-- Etiqueta acima do título: diz em 1 segundo o que você faz e onde -->
-        <p class="selo-topo"><span class="pontinho" aria-hidden="true"></span> Sites para pequenos negócios · Rio Grande, RS</p>
         <!-- Só pode ter UM <h1> por página: é o assunto principal para o Google.
              O começo do título TROCA sozinho ("Sua oficina", "Seu salão"...), junto com o celular ao lado.
              Para o Google e para o leitor de tela, o título é sempre "Seu negócio no celular...":
@@ -178,7 +211,7 @@
           <div class="trabalho-texto">
             <p class="trabalho-tipo">Centro automotivo · Rio Grande</p>
             <h3>TopGear Centro Automotivo</h3>
-            <p>Um site com cara de oficina de família: a história dos sócios, os serviços, a sala de espera com fliperama, vídeos do Instagram e agendamento direto pelo WhatsApp.</p>
+            <p>Um site de 5 páginas com cara de oficina de família: a história dos sócios, os serviços, a sala de espera com fliperama, vídeos do Instagram e agendamento direto pelo WhatsApp.</p>
             <a class="link-trabalho" href="topgear.html">Ver o site →</a>
           </div>
         </article>
@@ -285,7 +318,7 @@
         <article class="cartao pacote pacote-destaque">
           <p class="selo-pacote">Recomendado</p>
           <h3>Site simples</h3>
-          <p class="preco">a partir de <strong>R$ 1.200</strong></p>
+          <p class="preco">a partir de <strong>R$ 980</strong></p>
           <ul>
             <li>Algumas páginas (início, serviços, contato)</li>
             <li>Feito para celular</li>
@@ -294,9 +327,21 @@
           <a class="link-exemplo" href="casa-de-racao.html">Ver exemplo: casa de ração →</a>
         </article>
 
+        <!-- O pacote mais completo: o cliente monta o pedido no site e ele chega pronto no seu WhatsApp -->
+        <article class="cartao pacote">
+          <h3>Site com pedidos</h3>
+          <p class="preco">a partir de <strong>R$ 1.500</strong></p>
+          <ul>
+            <li>Cardápio ou catálogo com carrinho</li>
+            <li>Entrega ou retirada, com taxa calculada</li>
+            <li>O pedido chega pronto no seu WhatsApp</li>
+          </ul>
+          <a class="link-exemplo" href="padaria.html">Ver exemplo: padaria →</a>
+        </article>
+
         <article class="cartao pacote">
           <h3>Manutenção</h3>
-          <p class="preco">a partir de <strong>R$ 100/mês</strong></p>
+          <p class="preco">a partir de <strong>R$ 70/mês</strong></p>
           <ul>
             <li>Troca de textos, fotos e preços</li>
             <li>Site sempre no ar e atualizado</li>

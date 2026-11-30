@@ -1,6 +1,9 @@
 /* =========================================================
    TOPGEAR.JS
-   0. Links do menu (rolagem do próprio navegador)
+   O mesmo arquivo serve as 5 páginas: cada parte só age se achar
+   na página o que precisa (ex.: o carrossel só existe no Início)
+
+   0. Links para partes da mesma página (rolagem do próprio navegador)
    1. Menu: encolhe ao rolar + gaveta do celular
    2. Blocos que aparecem ao rolar + título palavra por palavra + paralaxe
    3. Números que contam
@@ -344,30 +347,33 @@ if (carrossel) {
 
 
 /* ---------- 7. JANELA DOS VÍDEOS ---------- */
+// A janela só existe na página Espaço Top (onde estão os vídeos). Nas outras páginas, este bloco não faz nada
 const janelaVideo = document.querySelector('.video-janela');
-const caixaVideo = janelaVideo.querySelector('.video-janela-caixa');
+if (janelaVideo) {
+  const caixaVideo = janelaVideo.querySelector('.video-janela-caixa');
 
-document.querySelectorAll('.video-cartao').forEach(function (cartao) {
-  cartao.addEventListener('click', function (evento) {
-    // Navegadores muito antigos não têm <dialog>: deixa abrir no Instagram
-    if (typeof janelaVideo.showModal !== 'function') return;
-    evento.preventDefault();
-    // O iframe do Instagram só é criado agora: antes disso, nada do Instagram é baixado
-    caixaVideo.innerHTML = '<iframe src="' + cartao.dataset.video + '" title="' +
-      cartao.querySelector('.video-titulo').textContent + ', vídeo no Instagram" allowfullscreen></iframe>';
-    janelaVideo.showModal();
+  document.querySelectorAll('.video-cartao').forEach(function (cartao) {
+    cartao.addEventListener('click', function (evento) {
+      // Navegadores muito antigos não têm <dialog>: deixa abrir no Instagram
+      if (typeof janelaVideo.showModal !== 'function') return;
+      evento.preventDefault();
+      // O iframe do Instagram só é criado agora: antes disso, nada do Instagram é baixado
+      caixaVideo.innerHTML = '<iframe src="' + cartao.dataset.video + '" title="' +
+        cartao.querySelector('.video-titulo').textContent + ', vídeo no Instagram" allowfullscreen></iframe>';
+      janelaVideo.showModal();
+    });
   });
-});
 
-janelaVideo.querySelector('.video-janela-fechar').addEventListener('click', function () {
-  janelaVideo.close();
-});
-janelaVideo.addEventListener('click', function (evento) {
-  if (evento.target === janelaVideo) janelaVideo.close();   // clicou no fundo escuro
-});
-janelaVideo.addEventListener('close', function () {
-  caixaVideo.innerHTML = '';   // apaga o iframe: o vídeo para de tocar
-});
+  janelaVideo.querySelector('.video-janela-fechar').addEventListener('click', function () {
+    janelaVideo.close();
+  });
+  janelaVideo.addEventListener('click', function (evento) {
+    if (evento.target === janelaVideo) janelaVideo.close();   // clicou no fundo escuro
+  });
+  janelaVideo.addEventListener('close', function () {
+    caixaVideo.innerHTML = '';   // apaga o iframe: o vídeo para de tocar
+  });
+}
 
 
 /* ---------- 8. BALÃO DO WHATSAPP ----------

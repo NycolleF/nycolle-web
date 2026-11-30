@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap: a lista de todas as páginas do site, para o Google achar todas.
+     Quando criar uma página nova, copie um bloco <url> e troque o endereço. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://sounyweb.com/</loc></url>
+  <url><loc>https://sounyweb.com/salao.html</loc></url>
+  <url><loc>https://sounyweb.com/casa-de-racao.html</loc></url>
+  <url><loc>https://sounyweb.com/casa-de-racao-produtos.html</loc></url>
+  <url><loc>https://sounyweb.com/casa-de-racao-banho-e-tosa.html</loc></url>
+  <url><loc>https://sounyweb.com/casa-de-racao-contato.html</loc></url>
+  <url><loc>https://sounyweb.com/padaria.html</loc></url>
+  <url><loc>https://sounyweb.com/fotografia.html</loc></url>
+  <url><loc>https://sounyweb.com/topgear.html</loc></url>
+  <url><loc>https://sounyweb.com/topgear-historia.html</loc></url>
+  <url><loc>https://sounyweb.com/topgear-servicos.html</loc></url>
+  <url><loc>https://sounyweb.com/topgear-espaco.html</loc></url>
+  <url><loc>https://sounyweb.com/topgear-contato.html</loc></url>
+</urlset>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<!-- class="sem-js": se o JavaScript não carregar, tudo aparece normalmente, sem animação.
+     O scriptzinho logo abaixo troca para "js" e liga as animações -->
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.replace('sem-js', 'js');</script>
+
+  <!-- Página 4 de 5: a sala de espera e os vídeos do Instagram -->
+  <title>Espaço Top | Sala de espera com sinuca e fliperama | TopGear Rio Grande</title>
+  <meta name="description" content="Enquanto o carro está no elevador, tu joga sinuca, fliperama ou toma um café. Conheça o Espaço Top e veja a TopGear em ação nos nossos vídeos.">
+
+  <!-- Endereço oficial desta página: evita que o Google ache que existem duas páginas iguais -->
+  <link rel="canonical" href="https://sounyweb.com/topgear-espaco.html">
+  <!-- Ícone da aba -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Open Graph: a "prévia" (imagem + título) que aparece quando alguém cola o link no WhatsApp, Instagram ou Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Nyweb">
+  <meta property="og:url" content="https://sounyweb.com/topgear-espaco.html">
+  <meta property="og:title" content="Espaço Top | Sala de espera com sinuca e fliperama | TopGear Rio Grande">
+  <meta property="og:description" content="Enquanto o carro está no elevador, tu joga sinuca, fliperama ou toma um café. Conheça o Espaço Top e veja a TopGear em ação nos nossos vídeos.">
+  <meta property="og:image" content="https://sounyweb.com/img/portfolio/topgear.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fontes do Google: Fraunces (títulos, serifa elegante) e DM Sans (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/topgear.css">
+
+  <script src="js/topgear.js" defer></script>
+</head>
+<body>
+
+  <!-- Pulo direto para o conteúdo: quem navega pelo teclado não precisa passar pelo menu todo -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== FAIXA DE INFORMAÇÕES ===================== -->
+  <div class="info-topo">
+    <p>Av. Buarque de Macedo, 575 · <strong>Rio Grande</strong></p>
+    <p>Seg a Sex <strong>8h às 18h30</strong> · Sáb <strong>8h às 12h</strong></p>
+    <p><a href="tel:+5553991344946"><strong>(53) 99134-4946</strong></a></p>
+  </div>
+
+  <!-- ===================== MENU ===================== -->
+  <!-- O menu é um câmbio: cada página é uma marcha (P = Início, 1, 2, 3, 4).
+       O mesmo menu em todas as páginas. Só muda ONDE está o aria-current="page":
+       ele marca a página em que a pessoa está (o CSS deixa esse link sublinhado) -->
+  <header class="menu">
+    <a href="topgear.html" class="menu-logo">
+      <img src="img/topgear/logo.webp" alt="TopGear Centro Automotivo" width="56" height="56">
+      <span>TopGear</span>
+    </a>
+
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-lista">
+      <span class="menu-botao-linhas" aria-hidden="true"></span>
+      <span class="menu-botao-texto">Menu</span>
+    </button>
+
+    <nav aria-label="Menu principal">
+      <ul id="menu-lista" class="menu-lista">
+        <li><a href="topgear.html"><b class="marcha" aria-hidden="true">P</b>Início</a></li>
+        <li><a href="topgear-historia.html"><b class="marcha" aria-hidden="true">1</b>Nossa história</a></li>
+        <li><a href="topgear-servicos.html"><b class="marcha" aria-hidden="true">2</b>Serviços</a></li>
+        <li><a href="topgear-espaco.html" aria-current="page"><b class="marcha" aria-hidden="true">3</b>Espaço Top</a></li>
+        <li><a href="topgear-contato.html"><b class="marcha" aria-hidden="true">4</b>Contato</a></li>
+      </ul>
+    </nav>
+
+    <!-- Regra de ouro: todo botão de agendar abre o WhatsApp da TopGear com a mensagem já escrita -->
+    <a class="btn btn-principal menu-cta"
+       href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+       target="_blank" rel="noopener">Agendar</a>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== TOPO DA PÁGINA ===================== -->
+    <!-- Cada página tem o seu próprio <h1>, dizendo do que ela trata (o Google gosta disso).
+         O "caminho" (Início / ...) mostra onde a pessoa está e leva de volta ao início -->
+    <section class="topo-pagina">
+      <div class="topo-pagina-texto">
+        <nav class="caminho" aria-label="Você está em">
+          <a href="topgear.html">Início</a> <span aria-hidden="true">/</span> <span aria-current="page">Espaço Top</span>
+        </nav>
+        <h1 data-palavras>Aqui tu não espera. <em>Tu aproveita.</em></h1>
+        <p class="topo-pagina-sub" data-revelar style="--atraso: 0.4s">Enquanto o carro está no elevador, tu joga uma sinuca, desafia alguém no fliperama ou toma um café. Pode trazer as crianças: tem cliente que já fez da revisão um programa de pai e filha.</p>
+      </div>
+      <figure class="topo-pagina-foto com-scanner" data-revelar style="--atraso: 0.2s">
+        <img src="img/topgear/sala-espera.jpg" alt="Sala de espera da TopGear com fliperama, poltronas estampadas e cadeiras coloridas" width="760" height="935" fetchpriority="high">
+        <!-- Marcações de "scanner" por cima da foto (toque de painel de carro). aria-hidden: são enfeite -->
+        <span class="scanner-linha" aria-hidden="true"></span>
+        <span class="scanner-mira" aria-hidden="true" style="--x: 20%; --y: 42%"></span>
+        <span class="scanner-tag scanner-tag-1" aria-hidden="true">SCAN ▸ SALA DE ESPERA</span>
+        <span class="scanner-tag scanner-tag-2" aria-hidden="true">FLIPERAMA ✓<br>SINUCA ✓<br>CAFÉ ✓</span>
+        <figcaption class="nota-mao">a sala mais divertida da cidade</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================== ESPAÇO TOP (sala de espera) ===================== -->
+    <section class="espaco" id="espaco">
+
+      <!-- Frase real de um cliente (avaliação do Google), em destaque -->
+      <figure class="frase-cliente" data-revelar>
+        <blockquote>“Não é todo dia que consigo cuidar de meu carro enquanto jogo uma partida de street fighter com minha filha. Nota MIL.”</blockquote>
+        <figcaption>Alex Xavier, cliente, no Google</figcaption>
+      </figure>
+
+      <div class="espaco-grade">
+        <!-- A foto da sala também é o vídeo: clicou, abre o reel do tour pela sala.
+             Sem JS, o link leva direto para o Instagram -->
+        <figure class="espaco-foto" data-revelar>
+          <a class="video-cartao espaco-video" href="https://www.instagram.com/p/DfAxx4syxVD/"
+             data-video="https://www.instagram.com/p/DfAxx4syxVD/embed" target="_blank" rel="noopener">
+            <img src="img/topgear/sala-espera.jpg" alt="Sala de espera da TopGear com fliperama, poltronas estampadas e cadeiras coloridas"
+                 width="760" height="935" loading="lazy">
+            <span class="video-play" aria-hidden="true"></span>
+            <span class="video-titulo espaco-video-titulo">Dá o play e conhece a sala</span>
+          </a>
+        </figure>
+
+        <ul class="espaco-itens">
+          <li data-revelar style="--atraso: 0.1s">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 10.5v3"/></svg>
+            <h3>Mesa de sinuca</h3>
+            <p>Uma partida rápida enquanto a revisão anda.</p>
+          </li>
+          <li data-revelar style="--atraso: 0.2s">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>
+            <h3>Fliperama</h3>
+            <p>Os clássicos de luta, para jogar sozinho ou com os filhos.</p>
+          </li>
+          <li data-revelar style="--atraso: 0.3s">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M7 3v3M11 3v3"/></svg>
+            <h3>Café e bebidas</h3>
+            <p>Um café ou uma bebida gelada na sala de espera.</p>
+          </li>
+        </ul>
+      </div>
+
+      <a class="btn btn-claro espaco-botao"
+         href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20conhecer%20o%20espa%C3%A7o%20de%20voc%C3%AAs."
+         target="_blank" rel="noopener" data-revelar>Vem conhecer pessoalmente</a>
+    </section>
+
+    <!-- ===================== VÍDEOS DO INSTAGRAM ===================== -->
+    <!-- Em vez de carregar 5 vídeos do Instagram de uma vez (pesado e lento no celular),
+         mostramos 5 "celulares" com capa. Ao tocar, o vídeo abre numa janela por cima.
+         Sem JavaScript, o link abre o vídeo direto no Instagram.
+         Para trocar um vídeo: troque o href e o data-video (o mesmo endereço + "embed") -->
+    <section class="videos" id="videos">
+      <div class="cabeca-secao">
+        <p class="etiqueta etiqueta-clara" data-revelar>Em movimento</p>
+        <h2 data-revelar style="--atraso: 0.1s">Veja a TopGear <em>em ação</em></h2>
+        <p data-revelar style="--atraso: 0.2s">Bastidores, dicas e serviços direto do nosso Instagram.</p>
+      </div>
+
+      <div class="videos-trilho">
+        <a class="video-cartao" href="https://www.instagram.com/reel/DZI6nXGRi1P/"
+           data-video="https://www.instagram.com/reel/DZI6nXGRi1P/embed" target="_blank" rel="noopener" data-revelar>
+          <span class="video-celular"><img src="img/topgear/fachada-900.jpg" alt="" loading="lazy"><span class="video-play" aria-hidden="true"></span></span>
+          <span class="video-titulo">O começo da TopGear</span>
+        </a>
+        <a class="video-cartao" href="https://www.instagram.com/reel/DYS32_GRY_V/"
+           data-video="https://www.instagram.com/reel/DYS32_GRY_V/embed" target="_blank" rel="noopener" data-revelar style="--atraso: 0.08s">
+          <span class="video-celular"><img src="img/topgear/diagnostico-800.jpg" alt="" loading="lazy"><span class="video-play" aria-hidden="true"></span></span>
+          <span class="video-titulo">Abasteceu e a luz da injeção acendeu</span>
+        </a>
+        <a class="video-cartao" href="https://www.instagram.com/reel/Df5bmbxB6Zp/"
+           data-video="https://www.instagram.com/reel/Df5bmbxB6Zp/embed" target="_blank" rel="noopener" data-revelar style="--atraso: 0.16s">
+          <span class="video-celular"><img src="img/topgear/servico-troca-oleo.jpg" alt="" loading="lazy"><span class="video-play" aria-hidden="true"></span></span>
+          <span class="video-titulo">Limpeza do sistema de admissão</span>
+        </a>
+        <a class="video-cartao" href="https://www.instagram.com/reel/DgJEdASRh6r/"
+           data-video="https://www.instagram.com/reel/DgJEdASRh6r/embed" target="_blank" rel="noopener" data-revelar style="--atraso: 0.24s">
+          <span class="video-celular"><img src="img/topgear/garagem-escura.jpg" alt="" loading="lazy"><span class="video-play" aria-hidden="true"></span></span>
+          <span class="video-titulo">Arquivo Confidencial BLACK</span>
+        </a>
+        <a class="video-cartao" href="https://www.instagram.com/reel/Df0YU_LBEfQ/"
+           data-video="https://www.instagram.com/reel/Df0YU_LBEfQ/embed" target="_blank" rel="noopener" data-revelar style="--atraso: 0.32s">
+          <span class="video-celular"><img src="img/topgear/sala-espera.jpg" alt="" loading="lazy"><span class="video-play" aria-hidden="true"></span></span>
+          <span class="video-titulo">Revelamos nosso maior segredo</span>
+        </a>
+        <a class="video-cartao" href="https://www.instagram.com/p/DLC6qN4qq72/"
+           data-video="https://www.instagram.com/p/DLC6qN4qq72/embed" target="_blank" rel="noopener" data-revelar style="--atraso: 0.4s">
+          <span class="video-celular"><img src="img/topgear/video-app.jpg" alt="" loading="lazy"><span class="video-play" aria-hidden="true"></span></span>
+          <span class="video-titulo">Acompanhe teu carro pelo celular</span>
+        </a>
+      </div>
+
+      <a class="btn btn-claro videos-botao" href="https://www.instagram.com/topgearcentroautomotivoltda/" target="_blank" rel="noopener">Ver mais no Instagram</a>
+    </section>
+
+    <!-- ===================== PRÓXIMA PÁGINA ===================== -->
+    <a class="proxima" href="topgear-contato.html">
+      <span class="etiqueta">Próxima marcha ▸ Contato</span>
+      <span class="proxima-titulo">Vem conhecer pessoalmente <span class="proxima-seta" aria-hidden="true">→</span></span>
+    </a>
+
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="rodape-marca">
+      <img src="img/topgear/logo.webp" alt="" width="64" height="64">
+      <p><strong>TopGear Centro Automotivo</strong><br>Teu carro em boas mãos. E tu também.</p>
+    </div>
+    <!-- Lista de páginas no rodapé: quem chegou ao fim da página já acha o próximo caminho -->
+    <nav aria-label="Páginas do site">
+      <h2>Páginas</h2>
+      <ul class="rodape-paginas">
+        <li><a href="topgear.html">Início</a></li>
+        <li><a href="topgear-historia.html">Nossa história</a></li>
+        <li><a href="topgear-servicos.html">Serviços</a></li>
+        <li><a href="topgear-espaco.html">Espaço Top</a></li>
+        <li><a href="topgear-contato.html">Contato</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Endereço</h2>
+      <p>Av. Buarque de Macedo, 575<br>Cidade Nova · Rio Grande · RS</p>
+    </div>
+    <div>
+      <h2>Horários</h2>
+      <p>Seg a Sex · 8h às 18h30<br>Sáb · 8h às 12h</p>
+    </div>
+    <div>
+      <h2>Fale com a gente</h2>
+      <p><a href="tel:+5553991344946">(53) 99134-4946</a><br>
+         <a href="https://www.instagram.com/topgearcentroautomotivoltda/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+    <!-- Falta preencher: o CNPJ e o link da política de privacidade (LGPD). Pedir para a TopGear -->
+    <p class="rodape-final">© TopGear Centro Automotivo · Rio Grande, RS · <span class="nota-mao">feito em família desde 2019</span></p>
+  </footer>
+
+  <!-- ===================== BOTÃO FLUTUANTE DO WHATSAPP ===================== -->
+  <!-- Pulsa de leve; depois de alguns segundos aparece o balão "Posso ajudar?" (JS) -->
+  <a class="whats-flutuante"
+     href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+     target="_blank" rel="noopener" aria-label="Conversar com a TopGear no WhatsApp">
+    <span class="whats-balao" aria-hidden="true">Posso ajudar?</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></svg>
+  </a>
+
+  <!-- Janela onde abre o vídeo do Instagram -->
+  <dialog class="video-janela" aria-label="Vídeo do Instagram">
+    <div class="video-janela-caixa"></div>
+    <button class="video-janela-fechar" type="button" aria-label="Fechar vídeo" autofocus>×</button>
+  </dialog>
+
+  <!-- Selo discreto: leva quem está vendo o modelo de volta ao site da Nycolle -->
+  <a class="selo-modelo" href="index.html#trabalhos">Site por Nyweb <span aria-hidden="true">→</span></a>
+
+</body>
+</html>

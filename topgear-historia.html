@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<!-- class="sem-js": se o JavaScript não carregar, tudo aparece normalmente, sem animação.
+     O scriptzinho logo abaixo troca para "js" e liga as animações -->
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.replace('sem-js', 'js');</script>
+
+  <!-- Página 2 de 5: quem são as pessoas por trás da oficina e como é o atendimento -->
+  <title>Nossa história | TopGear Centro Automotivo em Rio Grande</title>
+  <meta name="description" content="Oficina de família em Rio Grande desde 2019. Conheça a Deborah, o Guilherme e o jeito TopGear de atender: orçamento aprovado antes, fotos em tempo real e laudo na entrega.">
+
+  <!-- Endereço oficial desta página: evita que o Google ache que existem duas páginas iguais -->
+  <link rel="canonical" href="https://sounyweb.com/topgear-historia.html">
+  <!-- Ícone da aba -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Open Graph: a "prévia" (imagem + título) que aparece quando alguém cola o link no WhatsApp, Instagram ou Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Nyweb">
+  <meta property="og:url" content="https://sounyweb.com/topgear-historia.html">
+  <meta property="og:title" content="Nossa história | TopGear Centro Automotivo em Rio Grande">
+  <meta property="og:description" content="Oficina de família em Rio Grande desde 2019. Conheça a Deborah, o Guilherme e o jeito TopGear de atender: orçamento aprovado antes, fotos em tempo real e laudo na entrega.">
+  <meta property="og:image" content="https://sounyweb.com/img/portfolio/topgear.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fontes do Google: Fraunces (títulos, serifa elegante) e DM Sans (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/topgear.css">
+
+  <script src="js/topgear.js" defer></script>
+</head>
+<body>
+
+  <!-- Pulo direto para o conteúdo: quem navega pelo teclado não precisa passar pelo menu todo -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== FAIXA DE INFORMAÇÕES ===================== -->
+  <div class="info-topo">
+    <p>Av. Buarque de Macedo, 575 · <strong>Rio Grande</strong></p>
+    <p>Seg a Sex <strong>8h às 18h30</strong> · Sáb <strong>8h às 12h</strong></p>
+    <p><a href="tel:+5553991344946"><strong>(53) 99134-4946</strong></a></p>
+  </div>
+
+  <!-- ===================== MENU ===================== -->
+  <!-- O menu é um câmbio: cada página é uma marcha (P = Início, 1, 2, 3, 4).
+       O mesmo menu em todas as páginas. Só muda ONDE está o aria-current="page":
+       ele marca a página em que a pessoa está (o CSS deixa esse link sublinhado) -->
+  <header class="menu">
+    <a href="topgear.html" class="menu-logo">
+      <img src="img/topgear/logo.webp" alt="TopGear Centro Automotivo" width="56" height="56">
+      <span>TopGear</span>
+    </a>
+
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-lista">
+      <span class="menu-botao-linhas" aria-hidden="true"></span>
+      <span class="menu-botao-texto">Menu</span>
+    </button>
+
+    <nav aria-label="Menu principal">
+      <ul id="menu-lista" class="menu-lista">
+        <li><a href="topgear.html"><b class="marcha" aria-hidden="true">P</b>Início</a></li>
+        <li><a href="topgear-historia.html" aria-current="page"><b class="marcha" aria-hidden="true">1</b>Nossa história</a></li>
+        <li><a href="topgear-servicos.html"><b class="marcha" aria-hidden="true">2</b>Serviços</a></li>
+        <li><a href="topgear-espaco.html"><b class="marcha" aria-hidden="true">3</b>Espaço Top</a></li>
+        <li><a href="topgear-contato.html"><b class="marcha" aria-hidden="true">4</b>Contato</a></li>
+      </ul>
+    </nav>
+
+    <!-- Regra de ouro: todo botão de agendar abre o WhatsApp da TopGear com a mensagem já escrita -->
+    <a class="btn btn-principal menu-cta"
+       href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+       target="_blank" rel="noopener">Agendar</a>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== TOPO DA PÁGINA ===================== -->
+    <!-- Cada página tem o seu próprio <h1>, dizendo do que ela trata (o Google gosta disso).
+         O "caminho" (Início / ...) mostra onde a pessoa está e leva de volta ao início -->
+    <section class="topo-pagina">
+      <div class="topo-pagina-texto">
+        <nav class="caminho" aria-label="Você está em">
+          <a href="topgear.html">Início</a> <span aria-hidden="true">/</span> <span aria-current="page">Nossa história</span>
+        </nav>
+        <h1 data-palavras>Uma oficina de família, <em>feita para ti.</em></h1>
+        <p class="topo-pagina-sub" data-revelar style="--atraso: 0.4s">Desde 2019 em Rio Grande, com seis elevadores, engenheiro mecânico na equipe e um jeito de atender que a gente mesmo queria encontrar.</p>
+      </div>
+      <figure class="topo-pagina-foto topo-pagina-mascote" data-revelar style="--atraso: 0.2s">
+        <img src="img/topgear/mascote-640.png" alt="O mascote da TopGear: o Guilherme desenhado, de macacão e boné" width="640" height="960" fetchpriority="high">
+        <figcaption class="nota-mao">o Guilherme em versão desenho!</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================== NOSSA HISTÓRIA ===================== -->
+    <!-- A seção que tira o site do "genérico": quem são as pessoas por trás da oficina.
+         A foto vira uma polaroide com fita adesiva e legenda escrita à mão -->
+    <section class="estrutura historia" id="historia">
+      <div class="estrutura-fotos">
+        <figure class="polaroide" data-revelar>
+          <img src="img/topgear/oficina-socio-900.jpg" alt="Guilherme Gonçalves, sócio da TopGear, de braços cruzados e boné da oficina, com os elevadores vermelhos ao fundo"
+               width="900" height="1112" loading="lazy">
+          <figcaption>Guilherme, o nosso engenheiro mecânico</figcaption>
+        </figure>
+        <figure class="foto-pequena polaroide polaroide-torta" data-revelar style="--atraso: 0.2s">
+          <img src="img/topgear/diagnostico-800.jpg" alt="Mecânico da TopGear fazendo diagnóstico eletrônico num carro branco de capô aberto"
+               width="800" height="800" loading="lazy">
+          <figcaption>diagnóstico no scanner</figcaption>
+        </figure>
+        <!-- Selo redondo que gira devagar. O texto curvo é um SVG -->
+        <div class="selo-giratorio" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="circulo" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+            <text><textPath href="#circulo">desde 2019 · Rio Grande · desde 2019 · Rio Grande ·</textPath></text>
+          </svg>
+          <span>TG</span>
+        </div>
+      </div>
+
+      <!-- A carta: texto em primeira pessoa, assinado pelos dois sócios -->
+      <div class="estrutura-texto carta">
+        <p class="etiqueta" data-revelar>Nossa história</p>
+        <h2 data-revelar style="--atraso: 0.1s">A gente não queria abrir <em>só mais uma oficina.</em></h2>
+        <div data-revelar style="--atraso: 0.2s">
+          <p>Em 2019, a gente resolveu criar em Rio Grande o lugar que a gente mesmo queria encontrar quando o carro dava problema: onde ninguém te enrola, ninguém te olha torto por não entender de mecânica e tu sabe exatamente o que está sendo feito.</p>
+          <p>O Guilherme é engenheiro mecânico e especialista em câmbio automático: é ele que encara os problemas mais cabeludos. A Deborah é administradora e cuida para que cada cliente seja atendido como gostaria de ser. Junto com a nossa equipe, são seis elevadores trabalhando para o teu carro não ficar parado esperando vaga.</p>
+          <blockquote class="frase-familia">“Cuidar do teu carro como se fosse nosso. E cuidar de ti como se fosse da família.”</blockquote>
+          <ul class="valores" aria-label="Nossos valores">
+            <li>Honestidade</li>
+            <li>Transparência</li>
+            <li>Cordialidade</li>
+            <li>Respeito</li>
+          </ul>
+          <p class="assinatura">Deborah e Guilherme</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ATENDIMENTO + COMO FUNCIONA ===================== -->
+    <section class="atendimento" id="como-funciona">
+      <div class="atendimento-texto">
+        <p class="etiqueta" data-revelar>Atendimento que te respeita</p>
+        <h2 data-revelar style="--atraso: 0.1s">Tu não precisa entender de carro <em>pra ser bem atendido.</em></h2>
+
+        <!-- Os três compromissos, com ícones de linha fina (SVG) no lugar de emoji -->
+        <ul class="compromissos">
+          <li data-revelar style="--atraso: 0.15s">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div>
+              <h3>Explicação antes de qualquer serviço</h3>
+              <p>Tu aprova o orçamento com a descrição clara de cada item antes de o trabalho começar.</p>
+            </div>
+          </li>
+          <li data-revelar style="--atraso: 0.25s">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            <div>
+              <h3>Respeito, sem conversa de mecânico</h3>
+              <p>Aqui ninguém é tratado com condescendência, entenda tu muito ou nada de mecânica.</p>
+            </div>
+          </li>
+          <li data-revelar style="--atraso: 0.35s">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13l2 2 4-4"/></svg>
+            <div>
+              <h3>Laudo completo na entrega</h3>
+              <p>Ao retirar o carro, tu recebe o registro fotográfico de tudo que foi feito. É o histórico do teu carro.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Conversa de EXEMPLO no WhatsApp: mostra, em vez de só dizer, como o cliente acompanha o serviço.
+           As mensagens aparecem uma de cada vez quando o celular entra na tela (classe "visivel") -->
+      <div class="celular-conversa" data-revelar>
+        <p class="nota-mao conversa-nota">é assim que tu acompanha ↓</p>
+        <div class="conversa">
+          <div class="conversa-topo">
+            <img src="img/topgear/logo.webp" alt="" width="36" height="36">
+            <div><strong>TopGear</strong><small>Exemplo de conversa</small></div>
+          </div>
+          <ol class="conversa-msgs">
+            <li class="msg msg-loja" style="--n: 0">Bom dia! Teu carro já subiu no elevador. Agora é com a gente 🔧<time>08:14</time></li>
+            <li class="msg msg-loja msg-foto" style="--n: 1">
+              <img src="img/topgear/freios.webp" alt="Foto de exemplo: mecânico de luvas mostrando a pastilha de freio" width="300" height="280" loading="lazy">
+              Olha a pastilha da frente: já está no fim. Te mando o orçamento?<time>09:02</time>
+            </li>
+            <li class="msg msg-cliente" style="--n: 2">Manda sim!<time>09:05</time></li>
+            <li class="msg msg-loja" style="--n: 3">Tá aqui, item por item. Só começamos com o teu ok 👍<time>09:11</time></li>
+            <li class="msg msg-cliente" style="--n: 4">Pode fazer. Vou ali jogar um fliperama 😄<time>09:13</time></li>
+            <li class="msg msg-loja" style="--n: 5">Pronto! O laudo com as fotos de tudo já está contigo. Pode vir buscar.<time>11:40</time></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRÓXIMA PÁGINA ===================== -->
+    <a class="proxima" href="topgear-servicos.html">
+      <span class="etiqueta">Próxima marcha ▸ Serviços</span>
+      <span class="proxima-titulo">O que a gente faz pelo teu carro <span class="proxima-seta" aria-hidden="true">→</span></span>
+    </a>
+
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="rodape-marca">
+      <img src="img/topgear/logo.webp" alt="" width="64" height="64">
+      <p><strong>TopGear Centro Automotivo</strong><br>Teu carro em boas mãos. E tu também.</p>
+    </div>
+    <!-- Lista de páginas no rodapé: quem chegou ao fim da página já acha o próximo caminho -->
+    <nav aria-label="Páginas do site">
+      <h2>Páginas</h2>
+      <ul class="rodape-paginas">
+        <li><a href="topgear.html">Início</a></li>
+        <li><a href="topgear-historia.html">Nossa história</a></li>
+        <li><a href="topgear-servicos.html">Serviços</a></li>
+        <li><a href="topgear-espaco.html">Espaço Top</a></li>
+        <li><a href="topgear-contato.html">Contato</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Endereço</h2>
+      <p>Av. Buarque de Macedo, 575<br>Cidade Nova · Rio Grande · RS</p>
+    </div>
+    <div>
+      <h2>Horários</h2>
+      <p>Seg a Sex · 8h às 18h30<br>Sáb · 8h às 12h</p>
+    </div>
+    <div>
+      <h2>Fale com a gente</h2>
+      <p><a href="tel:+5553991344946">(53) 99134-4946</a><br>
+         <a href="https://www.instagram.com/topgearcentroautomotivoltda/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+    <!-- Falta preencher: o CNPJ e o link da política de privacidade (LGPD). Pedir para a TopGear -->
+    <p class="rodape-final">© TopGear Centro Automotivo · Rio Grande, RS · <span class="nota-mao">feito em família desde 2019</span></p>
+  </footer>
+
+  <!-- ===================== BOTÃO FLUTUANTE DO WHATSAPP ===================== -->
+  <!-- Pulsa de leve; depois de alguns segundos aparece o balão "Posso ajudar?" (JS) -->
+  <a class="whats-flutuante"
+     href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+     target="_blank" rel="noopener" aria-label="Conversar com a TopGear no WhatsApp">
+    <span class="whats-balao" aria-hidden="true">Posso ajudar?</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></svg>
+  </a>
+
+  <!-- Selo discreto: leva quem está vendo o modelo de volta ao site da Nycolle -->
+  <a class="selo-modelo" href="index.html#trabalhos">Site por Nyweb <span aria-hidden="true">→</span></a>
+
+</body>
+</html>
