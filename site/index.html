@@ -8,7 +8,15 @@
   <meta charset="UTF-8">
   <!-- Sem esta linha, o celular mostra a página "miniatura", como se fosse um computador -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>document.documentElement.classList.replace('sem-js', 'js');</script>
+  <script>
+    document.documentElement.classList.replace('sem-js', 'js');
+    // A abertura "Nyweb." aparece só na primeira visita da sessão (abriu outra página e voltou: não repete).
+    // try/catch: em janela anônima o sessionStorage pode dar erro, e aí só seguimos em frente
+    try {
+      if (sessionStorage.getItem('nyweb-intro')) document.documentElement.classList.add('intro-vista');
+      sessionStorage.setItem('nyweb-intro', '1');
+    } catch (e) {}
+  </script>
 
   <!-- Título da aba e do resultado no Google. Curto e com o que você vende + cidade -->
   <title>Nyweb | Sites e landing pages em Rio Grande, RS</title>
@@ -64,9 +72,19 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/index.css">
   <!-- defer = o JavaScript só roda depois que o HTML inteiro foi lido -->
+  <!-- Lenis: rolagem com "inércia" (a mesma do site da fotografia).
+       Se não carregar, a página continua com a rolagem normal -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/index.js" defer></script>
 </head>
 <body>
+  <!-- ABERTURA: uma cortina com "Nyweb." que sobe sozinha depois de 1,5 s.
+       Funciona só com CSS (não depende do JavaScript para sumir) -->
+  <div class="intro" aria-hidden="true">
+    <p class="intro-marca"><span>N</span><span>y</span><span>w</span><span>e</span><span>b</span><span class="intro-ponto">.</span></p>
+  </div>
+  <!-- Barrinha framboesa no topo que enche conforme a página desce -->
+  <div class="progresso" aria-hidden="true"></div>
 
   <!-- ===================== 1. MENU ===================== -->
   <!-- <header> = cabeçalho da página. <nav> = grupo de links de navegação -->

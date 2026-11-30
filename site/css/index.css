@@ -1068,3 +1068,284 @@ footer p {
   font-size: 0.8rem;
   font-weight: 700;
 }
+
+
+/* =========================================================
+   EFEITOS "UAU" (o JavaScript de cada um está no index.js, itens 5 a 13)
+   ========================================================= */
+
+/* ---------- ABERTURA "Nyweb." ----------
+   Cortina escura na frente de tudo. As letras sobem uma por uma,
+   o ponto framboesa "pinga", e a cortina sobe e some.
+   Tudo com CSS: mesmo se o JavaScript falhar, ela some sozinha */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--cor-texto);
+  animation: cortina-sobe 0.9s cubic-bezier(.76, 0, .24, 1) 1.5s forwards;
+  pointer-events: none;   /* nunca impede o clique, nem durante a abertura */
+}
+
+.intro-marca {
+  margin: 0;
+  overflow: hidden;       /* as letras "nascem" de baixo de uma linha invisível */
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 14vw, 9rem);
+  line-height: 1.1;
+  padding: 0 0.05em 0.2em;  /* espaço embaixo: a "perninha" do y não é cortada  */
+  color: var(--cor-fundo);
+}
+
+.intro-marca span {
+  display: inline-block;
+  translate: 0 130%;
+  animation: letra-sobe 0.7s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+
+/* Cada letra começa um pouquinho depois da anterior */
+.intro-marca span:nth-child(2) { animation-delay: 0.07s; }
+.intro-marca span:nth-child(3) { animation-delay: 0.14s; }
+.intro-marca span:nth-child(4) { animation-delay: 0.21s; }
+.intro-marca span:nth-child(5) { animation-delay: 0.28s; }
+
+.intro-marca .intro-ponto {
+  color: var(--cor-marca);
+  animation: ponto-pinga 0.6s cubic-bezier(.3, 1.6, .5, 1) 0.6s forwards;
+}
+
+@keyframes letra-sobe {
+  to { translate: 0 0; }
+}
+
+@keyframes ponto-pinga {
+  from { translate: 0 -120%; }
+  to   { translate: 0 0; }
+}
+
+@keyframes cortina-sobe {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+
+/* Sem JavaScript, já viu nesta sessão, ou pediu menos movimento: sem abertura */
+.sem-js .intro,
+.intro-vista .intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+}
+
+
+/* ---------- BARRINHA DE PROGRESSO ---------- */
+.progresso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cor-marca), #ff7aa8, var(--cor-whats));
+  transform: scaleX(0);
+  transform-origin: left;   /* cresce da esquerda para a direita */
+  pointer-events: none;
+}
+
+/* A Lenis cuida da rolagem suave; a do CSS ("smooth") brigaria com ela */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+
+/* ---------- LUZ E CELULAR 3D NO TOPO ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;   /* a luz fica atrás do conteúdo do topo, mas na frente do fundo */
+}
+
+/* A "lanterna": um círculo framboesa bem suave na posição do mouse */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(520px circle at var(--luz-x, -999px) var(--luz-y, -999px),
+              rgba(180, 35, 90, 0.16), transparent 65%);
+  pointer-events: none;
+}
+
+/* perspective = a "distância do olho": quanto menor, mais forte o 3D */
+.celular {
+  transform: perspective(900px) rotateX(var(--giro-x, 0deg)) rotateY(var(--giro-y, 0deg));
+  transition: rotate 0.4s ease, transform 0.35s ease-out;
+}
+
+
+/* ---------- TÍTULOS PALAVRA POR PALAVRA ---------- */
+.titulo-palavras .palavra {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 0.5em;
+  filter: blur(8px);
+  transition: opacity 0.6s ease, translate 0.7s cubic-bezier(.2, .8, .2, 1), filter 0.6s ease;
+  transition-delay: calc(var(--i) * 70ms);   /* cada palavra espera a anterior */
+}
+
+.titulo-palavras.visivel .palavra {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+
+
+/* ---------- CARTÕES QUE INCLINAM E BRILHAM ---------- */
+/* perspective nos "pais": é o que faz o giro dos cartões parecer 3D */
+.cartoes,
+.trabalho {
+  perspective: 1400px;
+}
+
+.cartao,
+.trabalho-print {
+  position: relative;
+}
+
+.cartao,
+.cartao.revelar {
+  transition: opacity 0.7s ease, translate 0.7s ease, transform 0.3s, box-shadow 0.3s, rotate 0.25s ease-out;
+}
+
+.trabalho-print {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, rotate 0.25s ease-out;
+}
+
+/* A luz que segue o mouse por cima do cartão */
+.brilho {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--brilho-x, 50%) var(--brilho-y, 50%),
+              rgba(255, 255, 255, 0.45), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.cartao:hover .brilho,
+.trabalho-print:hover .brilho {
+  opacity: 1;
+}
+
+
+/* ---------- FAIXA QUE ENTORTA ---------- */
+.faixa {
+  transform: skewY(var(--torto, 0deg));
+}
+
+
+/* ---------- CURSOR ESPECIAL ---------- */
+.cursor-ponto,
+.cursor-anel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;   /* o cursor desenhado nunca "pega" o clique */
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cursor-ligado .cursor-ponto,
+.cursor-ligado .cursor-anel {
+  opacity: 1;
+}
+
+.cursor-ponto {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;   /* centraliza a bolinha na ponta do mouse */
+  border-radius: 50%;
+  background: var(--cor-marca);
+}
+
+/* O anel em si é desenhado no ::before, que pode crescer à vontade
+   (o .cursor-anel só cuida de andar atrás do mouse) */
+.cursor-anel {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+}
+
+.cursor-anel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--cor-marca);
+  border-radius: 50%;
+  transition: scale 0.3s cubic-bezier(.2, .8, .2, 1), background-color 0.3s, border-color 0.3s;
+}
+
+/* Em cima de links e botões: o anel cresce e fica clarinho por dentro */
+.cursor-anel.link::before {
+  scale: 1.7;
+  background: rgba(180, 35, 90, 0.12);
+}
+
+/* Em cima dos prints: bola framboesa cheia, escrito "Ver" */
+.cursor-anel.ver::before {
+  scale: 2.6;
+  background: var(--cor-marca);
+  border-color: var(--cor-marca);
+}
+
+.cursor-anel::after {
+  content: "Ver";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cursor-anel.ver::after {
+  opacity: 1;
+}
+
+
+/* ---------- BOTÕES-ÍMÃ ---------- */
+.btn,
+.whats-flutuante {
+  transition: background-color 0.2s, transform 0.2s, translate 0.3s cubic-bezier(.2, .8, .2, 1);
+}
+
+
+/* ---------- CONFETE ---------- */
+.confete {
+  position: fixed;
+  z-index: 10000;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.confete-emoji {
+  width: auto;
+  height: auto;
+  font-size: 22px;
+  line-height: 1;
+}
