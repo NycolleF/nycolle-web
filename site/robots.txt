@@ -1,0 +1,7 @@
+# robots.txt: recado para os robôs do Google e de outros buscadores.
+# "Allow: /" = podem ler o site inteiro.
+# A última linha diz onde está a lista de páginas (sitemap).
+User-agent: *
+Allow: /
+
+Sitemap: https://nyweb.com.br/sitemap.xml

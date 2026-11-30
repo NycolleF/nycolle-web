@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap: a lista de todas as páginas do site, para o Google achar todas.
+     Quando criar uma página nova, copie um bloco <url> e troque o endereço. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nyweb.com.br/</loc></url>
+  <url><loc>https://nyweb.com.br/salao.html</loc></url>
+  <url><loc>https://nyweb.com.br/casa-de-racao.html</loc></url>
+  <url><loc>https://nyweb.com.br/casa-de-racao-produtos.html</loc></url>
+  <url><loc>https://nyweb.com.br/casa-de-racao-banho-e-tosa.html</loc></url>
+  <url><loc>https://nyweb.com.br/casa-de-racao-contato.html</loc></url>
+  <url><loc>https://nyweb.com.br/padaria.html</loc></url>
+  <url><loc>https://nyweb.com.br/fotografia.html</loc></url>
+  <url><loc>https://nyweb.com.br/topgear.html</loc></url>
+</urlset>
