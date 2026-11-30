@@ -28,7 +28,7 @@
   <!-- Fontes do Google: Fraunces (títulos, serifa elegante) e DM Sans (textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/topgear.css">
@@ -75,7 +75,8 @@
   </div>
 
   <!-- ===================== MENU ===================== -->
-  <!-- O mesmo menu em todas as páginas. Só muda ONDE está o aria-current="page":
+  <!-- O menu é um câmbio: cada página é uma marcha (P = Início, 1, 2, 3, 4).
+       O mesmo menu em todas as páginas. Só muda ONDE está o aria-current="page":
        ele marca a página em que a pessoa está (o CSS deixa esse link sublinhado) -->
   <header class="menu">
     <a href="topgear.html" class="menu-logo">
@@ -90,11 +91,11 @@
 
     <nav aria-label="Menu principal">
       <ul id="menu-lista" class="menu-lista">
-        <li><a href="topgear.html" aria-current="page">Início</a></li>
-        <li><a href="topgear-historia.html">Nossa história</a></li>
-        <li><a href="topgear-servicos.html">Serviços</a></li>
-        <li><a href="topgear-espaco.html">Espaço Top</a></li>
-        <li><a href="topgear-contato.html">Contato</a></li>
+        <li><a href="topgear.html" aria-current="page"><b class="marcha" aria-hidden="true">P</b>Início</a></li>
+        <li><a href="topgear-historia.html"><b class="marcha" aria-hidden="true">1</b>Nossa história</a></li>
+        <li><a href="topgear-servicos.html"><b class="marcha" aria-hidden="true">2</b>Serviços</a></li>
+        <li><a href="topgear-espaco.html"><b class="marcha" aria-hidden="true">3</b>Espaço Top</a></li>
+        <li><a href="topgear-contato.html"><b class="marcha" aria-hidden="true">4</b>Contato</a></li>
       </ul>
     </nav>
 
@@ -152,19 +153,23 @@
     <!-- ===================== NÚMEROS ===================== -->
     <!-- data-contar: o número sobe do zero até o valor quando aparece na tela -->
     <section class="numeros" aria-label="A TopGear em números">
-      <div class="numero" data-revelar>
+      <div class="numero" data-revelar style="--v: 98">
+        <svg class="ponteiro" viewBox="0 0 120 70" aria-hidden="true"><path class="ponteiro-trilho" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/><path class="ponteiro-cor" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/></svg>
         <strong data-contar="4,9">4,9</strong>
         <span>estrelas no Google</span>
       </div>
-      <div class="numero" data-revelar style="--atraso: 0.1s">
+      <div class="numero" data-revelar style="--atraso: 0.1s; --v: 75">
+        <svg class="ponteiro" viewBox="0 0 120 70" aria-hidden="true"><path class="ponteiro-trilho" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/><path class="ponteiro-cor" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/></svg>
         <strong data-contar="376">376</strong>
         <span>avaliações de clientes</span>
       </div>
-      <div class="numero" data-revelar style="--atraso: 0.2s">
+      <div class="numero" data-revelar style="--atraso: 0.2s; --v: 60">
+        <svg class="ponteiro" viewBox="0 0 120 70" aria-hidden="true"><path class="ponteiro-trilho" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/><path class="ponteiro-cor" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/></svg>
         <strong data-contar="6">6</strong>
         <span>elevadores, menos espera</span>
       </div>
-      <div class="numero" data-revelar style="--atraso: 0.3s">
+      <div class="numero" data-revelar style="--atraso: 0.3s; --v: 85">
+        <svg class="ponteiro" viewBox="0 0 120 70" aria-hidden="true"><path class="ponteiro-trilho" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/><path class="ponteiro-cor" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/></svg>
         <strong data-contar="2019">2019</strong>
         <span>empresa familiar de Rio Grande</span>
       </div>
@@ -205,6 +210,7 @@
         <article class="servico servico-destaque" data-revelar>
           <img src="img/topgear/servico-cambio.jpg" alt="" width="720" height="720" loading="lazy">
           <div class="servico-texto">
+            <p class="servico-cod" aria-hidden="true">COD. 01</p>
             <span class="selo">Especialidade</span>
             <h3>Óleo do câmbio automático</h3>
             <p>O fluido velho desgasta o câmbio aos poucos, e um reparo pode passar de R$ 8.000. A troca no tempo certo evita esse susto.</p>
@@ -216,6 +222,7 @@
         <article class="servico servico-destaque" data-revelar style="--atraso: 0.08s">
           <img src="img/topgear/servico-revisao.jpg" alt="" width="720" height="720" loading="lazy">
           <div class="servico-texto">
+            <p class="servico-cod" aria-hidden="true">COD. 02</p>
             <span class="selo">Alta prioridade</span>
             <h3>Revisão completa</h3>
             <p>Mais de 40 itens conferidos, do motor à suspensão. Tu recebe um laudo com fotos de tudo que foi visto.</p>
@@ -227,6 +234,7 @@
         <article class="servico" data-revelar style="--atraso: 0.16s">
           <img src="img/topgear/servico-troca-oleo.jpg" alt="" width="720" height="720" loading="lazy">
           <div class="servico-texto">
+            <p class="servico-cod" aria-hidden="true">COD. 03</p>
             <span class="selo">Referência</span>
             <h3>Troca de óleo</h3>
             <p>Sem fila, com o óleo certo para o teu motor e a troca registrada no histórico do carro.</p>

@@ -2026,3 +2026,179 @@ figure.frase-cliente {
 @media (min-width: 820px) {
   .servicos-grade-3 { grid-template-columns: repeat(3, 1fr); }
 }
+
+
+/* =========================================================
+   17. TOQUES DE PAINEL DE CARRO
+   Um pouco do estilo "painel": o menu vira um câmbio, os números
+   viram ponteiros, os serviços ganham código de peça e o fim das
+   páginas fala em "próxima marcha". O topo (hero) não muda
+   ========================================================= */
+
+.marcha, .servico-cod, .numero span, .proxima .etiqueta {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ----- Menu = câmbio: uma caixinha com as marchas; a página atual "engatada" em vermelho ----- */
+@media (min-width: 981px) {
+  .menu-lista {
+    gap: 4px;
+    padding: 5px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .menu-lista a {
+    display: grid;
+    justify-items: center;
+    min-width: 72px;
+    padding: 4px 10px 6px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    transition: background-color 0.3s, box-shadow 0.3s;
+  }
+  .menu-lista a::after { display: none; }
+  .menu-lista a:hover { background: rgba(255, 255, 255, 0.08); }
+  .menu-lista a[aria-current="page"] {
+    background: var(--tg-vermelho);
+    box-shadow: 0 0 22px rgba(179, 32, 42, 0.7);
+  }
+  .menu.rolou .menu-lista a { padding-top: 2px; padding-bottom: 4px; }
+}
+.marcha {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+/* No celular, a marcha aparece numa bolinha antes do nome */
+@media (max-width: 980px) {
+  .marcha {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin-right: 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+  }
+  .menu-lista a[aria-current="page"] .marcha { background: var(--tg-vermelho); }
+}
+
+/* ----- Números = ponteiros de painel -----
+   O arco cinza é o "trilho"; o dourado enche até --v (de 0 a 100) quando aparece na tela */
+.ponteiro {
+  display: block;
+  width: min(190px, 100%);
+  margin: 0 auto -44px;
+  overflow: visible;
+}
+.ponteiro path { fill: none; stroke-width: 9; stroke-linecap: round; }
+.ponteiro-trilho { stroke: rgba(255, 255, 255, 0.12); }
+.ponteiro-cor {
+  stroke: var(--tg-dourado);
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--v));   /* sem JavaScript: já aparece cheio */
+  filter: drop-shadow(0 0 6px rgba(201, 162, 74, 0.6));
+}
+.numero:nth-child(2) .ponteiro-cor { stroke: #ff6b6b; filter: drop-shadow(0 0 6px rgba(255, 107, 107, 0.6)); }
+.numero:nth-child(3) .ponteiro-cor { stroke: #3ddc84; filter: drop-shadow(0 0 6px rgba(61, 220, 132, 0.6)); }
+.numero:nth-child(4) .ponteiro-cor { stroke: #6aa8ff; filter: drop-shadow(0 0 6px rgba(106, 168, 255, 0.6)); }
+/* Com JavaScript: começa vazio e enche junto com a contagem do número */
+.js .numero .ponteiro-cor { stroke-dashoffset: 100; transition: stroke-dashoffset 1.8s var(--suave) 0.2s; }
+.js .numero.visivel .ponteiro-cor { stroke-dashoffset: calc(100 - var(--v)); }
+.numero strong { position: relative; }
+.numero span {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ----- Serviços: código de peça, como numa etiqueta de estoque ----- */
+.servico-cod {
+  margin-bottom: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--tg-vermelho);
+}
+.servico:nth-child(-n+3) .servico-cod { color: #ff9ea2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .numero .ponteiro-cor { transition: none; stroke-dashoffset: calc(100 - var(--v)); }
+}
+/* Celular: ponteiros menores, cabem dois por linha */
+@media (max-width: 700px) {
+  .ponteiro { width: min(130px, 100%); margin-bottom: -30px; }
+}
+
+/* ----- Scanner nas fotos do topo das páginas internas -----
+   Uma mira verde que pulsa, uma linha que "escaneia" a foto de cima a baixo
+   e etiquetas no estilo da tela de um aparelho de diagnóstico */
+.com-scanner { --verde: #3ddc84; }
+.scanner-tag {
+  position: absolute;
+  z-index: 2;
+  padding: 6px 10px;
+  border: 1px solid rgba(61, 220, 132, 0.55);
+  border-radius: 6px;
+  background: rgba(11, 31, 51, 0.82);
+  color: var(--verde);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+.scanner-tag-1 { top: 22px; left: 22px; }
+.scanner-tag-2 { right: 22px; bottom: 22px; }
+
+.scanner-mira {
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  top: var(--y);
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border: 2px solid var(--verde);
+  border-radius: 50%;
+  animation: mira-pulsa 2.4s ease-in-out infinite;
+}
+.scanner-mira::before, .scanner-mira::after { content: ""; position: absolute; background: var(--verde); }
+.scanner-mira::before { left: 50%; top: -12px; bottom: -12px; width: 2px; margin-left: -1px; }
+.scanner-mira::after { top: 50%; left: -12px; right: -12px; height: 2px; margin-top: -1px; }
+@keyframes mira-pulsa {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0.7; }
+}
+
+/* A linha que desce pela foto (fica dentro da borda branca de 8px) */
+.scanner-linha {
+  position: absolute;
+  z-index: 2;
+  left: 8px;
+  right: 8px;
+  top: 8px;
+  height: 3px;
+  background: var(--verde);
+  box-shadow: 0 0 14px 3px rgba(61, 220, 132, 0.6);
+  opacity: 0.8;
+  animation: escanear 3.6s ease-in-out infinite alternate;
+}
+@keyframes escanear { to { top: calc(100% - 11px); } }
+
+@media (max-width: 600px) {
+  .scanner-tag { font-size: 0.6rem; }
+  .scanner-tag-1 { top: 16px; left: 16px; }
+  .scanner-tag-2 { right: 16px; bottom: 16px; }
+  .scanner-mira { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanner-mira { animation: none; }
+  .scanner-linha { display: none; }
+}

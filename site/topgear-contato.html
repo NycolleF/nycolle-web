@@ -28,7 +28,7 @@
   <!-- Fontes do Google: Fraunces (títulos, serifa elegante) e DM Sans (textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/topgear.css">
@@ -75,7 +75,8 @@
   </div>
 
   <!-- ===================== MENU ===================== -->
-  <!-- O mesmo menu em todas as páginas. Só muda ONDE está o aria-current="page":
+  <!-- O menu é um câmbio: cada página é uma marcha (P = Início, 1, 2, 3, 4).
+       O mesmo menu em todas as páginas. Só muda ONDE está o aria-current="page":
        ele marca a página em que a pessoa está (o CSS deixa esse link sublinhado) -->
   <header class="menu">
     <a href="topgear.html" class="menu-logo">
@@ -90,11 +91,11 @@
 
     <nav aria-label="Menu principal">
       <ul id="menu-lista" class="menu-lista">
-        <li><a href="topgear.html">Início</a></li>
-        <li><a href="topgear-historia.html">Nossa história</a></li>
-        <li><a href="topgear-servicos.html">Serviços</a></li>
-        <li><a href="topgear-espaco.html">Espaço Top</a></li>
-        <li><a href="topgear-contato.html" aria-current="page">Contato</a></li>
+        <li><a href="topgear.html"><b class="marcha" aria-hidden="true">P</b>Início</a></li>
+        <li><a href="topgear-historia.html"><b class="marcha" aria-hidden="true">1</b>Nossa história</a></li>
+        <li><a href="topgear-servicos.html"><b class="marcha" aria-hidden="true">2</b>Serviços</a></li>
+        <li><a href="topgear-espaco.html"><b class="marcha" aria-hidden="true">3</b>Espaço Top</a></li>
+        <li><a href="topgear-contato.html" aria-current="page"><b class="marcha" aria-hidden="true">4</b>Contato</a></li>
       </ul>
     </nav>
 
@@ -118,8 +119,13 @@
         <p class="topo-pagina-sub" data-revelar style="--atraso: 0.4s">Procura essa fachada na Av. Buarque de Macedo, 575. Ou chama no WhatsApp que a gente combina o melhor horário para o teu carro.</p>
         <p class="status" data-status aria-live="polite" data-revelar style="--atraso: 0.5s">Seg a Sex 8h às 18h30 · Sáb 8h às 12h</p>
       </div>
-      <figure class="topo-pagina-foto" data-revelar style="--atraso: 0.2s">
+      <figure class="topo-pagina-foto com-scanner" data-revelar style="--atraso: 0.2s">
         <img src="img/topgear/fachada-900.jpg" alt="Fachada da TopGear Centro Automotivo, com o letreiro vermelho e o portão aberto" width="900" height="589" fetchpriority="high">
+        <!-- Marcações de "scanner" por cima da foto (toque de painel de carro). aria-hidden: são enfeite -->
+        <span class="scanner-linha" aria-hidden="true"></span>
+        <span class="scanner-mira" aria-hidden="true" style="--x: 30%; --y: 46%"></span>
+        <span class="scanner-tag scanner-tag-1" aria-hidden="true">GPS ▸ AV. BUARQUE DE MACEDO, 575</span>
+        <span class="scanner-tag scanner-tag-2" aria-hidden="true">ESTACIONAMENTO ✓</span>
         <figcaption class="nota-mao">é aqui! número 575</figcaption>
       </figure>
     </section>

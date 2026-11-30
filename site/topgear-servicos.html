@@ -28,7 +28,7 @@
   <!-- Fontes do Google: Fraunces (títulos, serifa elegante) e DM Sans (textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/topgear.css">
@@ -48,7 +48,8 @@
   </div>
 
   <!-- ===================== MENU ===================== -->
-  <!-- O mesmo menu em todas as páginas. Só muda ONDE está o aria-current="page":
+  <!-- O menu é um câmbio: cada página é uma marcha (P = Início, 1, 2, 3, 4).
+       O mesmo menu em todas as páginas. Só muda ONDE está o aria-current="page":
        ele marca a página em que a pessoa está (o CSS deixa esse link sublinhado) -->
   <header class="menu">
     <a href="topgear.html" class="menu-logo">
@@ -63,11 +64,11 @@
 
     <nav aria-label="Menu principal">
       <ul id="menu-lista" class="menu-lista">
-        <li><a href="topgear.html">Início</a></li>
-        <li><a href="topgear-historia.html">Nossa história</a></li>
-        <li><a href="topgear-servicos.html" aria-current="page">Serviços</a></li>
-        <li><a href="topgear-espaco.html">Espaço Top</a></li>
-        <li><a href="topgear-contato.html">Contato</a></li>
+        <li><a href="topgear.html"><b class="marcha" aria-hidden="true">P</b>Início</a></li>
+        <li><a href="topgear-historia.html"><b class="marcha" aria-hidden="true">1</b>Nossa história</a></li>
+        <li><a href="topgear-servicos.html" aria-current="page"><b class="marcha" aria-hidden="true">2</b>Serviços</a></li>
+        <li><a href="topgear-espaco.html"><b class="marcha" aria-hidden="true">3</b>Espaço Top</a></li>
+        <li><a href="topgear-contato.html"><b class="marcha" aria-hidden="true">4</b>Contato</a></li>
       </ul>
     </nav>
 
@@ -90,8 +91,13 @@
         <h1 data-palavras>Serviços que protegem <em>teu investimento</em></h1>
         <p class="topo-pagina-sub" data-revelar style="--atraso: 0.4s">Manutenção preventiva e corretiva para carros de passeio. Toca no serviço e já chama a gente com a mensagem pronta.</p>
       </div>
-      <figure class="topo-pagina-foto" data-revelar style="--atraso: 0.2s">
+      <figure class="topo-pagina-foto com-scanner" data-revelar style="--atraso: 0.2s">
         <img src="img/topgear/cambio-1000.jpg" alt="Alavanca de câmbio automático de um carro" width="1000" height="667" fetchpriority="high">
+        <!-- Marcações de "scanner" por cima da foto (toque de painel de carro). aria-hidden: são enfeite -->
+        <span class="scanner-linha" aria-hidden="true"></span>
+        <span class="scanner-mira" aria-hidden="true" style="--x: 42%; --y: 28%"></span>
+        <span class="scanner-tag scanner-tag-1" aria-hidden="true">SCAN ▸ CÂMBIO AUTOMÁTICO</span>
+        <span class="scanner-tag scanner-tag-2" aria-hidden="true">FLUIDO ✓<br>ENGATES ✓</span>
         <figcaption class="nota-mao">especialistas em câmbio automático</figcaption>
       </figure>
     </section>
@@ -105,6 +111,7 @@
         <article class="servico servico-destaque" data-revelar>
           <img src="img/topgear/servico-cambio.jpg" alt="" width="720" height="720" loading="lazy">
           <div class="servico-texto">
+            <p class="servico-cod" aria-hidden="true">COD. 01</p>
             <span class="selo">Especialidade</span>
             <h3>Óleo do câmbio automático</h3>
             <p>O fluido velho desgasta o câmbio aos poucos, e um reparo pode passar de R$ 8.000. A troca no tempo certo evita esse susto.</p>
@@ -116,6 +123,7 @@
         <article class="servico servico-destaque" data-revelar style="--atraso: 0.08s">
           <img src="img/topgear/servico-revisao.jpg" alt="" width="720" height="720" loading="lazy">
           <div class="servico-texto">
+            <p class="servico-cod" aria-hidden="true">COD. 02</p>
             <span class="selo">Alta prioridade</span>
             <h3>Revisão completa</h3>
             <p>Mais de 40 itens conferidos, do motor à suspensão. Tu recebe um laudo com fotos de tudo que foi visto.</p>
@@ -127,6 +135,7 @@
         <article class="servico" data-revelar style="--atraso: 0.16s">
           <img src="img/topgear/servico-troca-oleo.jpg" alt="" width="720" height="720" loading="lazy">
           <div class="servico-texto">
+            <p class="servico-cod" aria-hidden="true">COD. 03</p>
             <span class="selo">Referência</span>
             <h3>Troca de óleo</h3>
             <p>Sem fila, com o óleo certo para o teu motor e a troca registrada no histórico do carro.</p>
@@ -138,6 +147,7 @@
         <article class="servico" data-revelar>
           <img src="img/topgear/servico-pastilha.jpg" alt="" width="720" height="720" loading="lazy">
           <div class="servico-texto">
+            <p class="servico-cod" aria-hidden="true">COD. 04</p>
             <h3>Pastilha de freio</h3>
             <p>Freio fazendo barulho ou demorando para parar? A gente confere pastilhas e discos e mostra o desgaste.</p>
             <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Pastilha%20de%20freio."
@@ -148,6 +158,7 @@
         <article class="servico" data-revelar style="--atraso: 0.08s">
           <img src="img/topgear/servico-fluido-freio.jpg" alt="" width="720" height="720" loading="lazy">
           <div class="servico-texto">
+            <p class="servico-cod" aria-hidden="true">COD. 05</p>
             <h3>Fluido de freio</h3>
             <p>O fluido absorve umidade com o tempo e o pedal fica mais mole. Trocar mantém a frenagem firme.</p>
             <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Fluido%20de%20freio."
@@ -158,6 +169,7 @@
         <article class="servico" data-revelar style="--atraso: 0.16s">
           <img src="img/topgear/servico-correias.jpg" alt="" width="720" height="720" loading="lazy">
           <div class="servico-texto">
+            <p class="servico-cod" aria-hidden="true">COD. 06</p>
             <h3>Troca de correias</h3>
             <p>Correia rompida pode parar o carro na rua e danificar o motor. A gente avisa a hora certa de trocar.</p>
             <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Troca%20de%20correias."
@@ -168,6 +180,7 @@
         <article class="servico" data-revelar>
           <img src="img/topgear/servico-ar.jpg" alt="" width="720" height="720" loading="lazy">
           <div class="servico-texto">
+            <p class="servico-cod" aria-hidden="true">COD. 07</p>
             <h3>Ar-condicionado</h3>
             <p>Ar fraco ou sem gelar? A gente encontra o problema e conserta antes do verão do Cassino.</p>
             <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Ar-condicionado."
@@ -178,6 +191,7 @@
         <article class="servico" data-revelar style="--atraso: 0.08s">
           <img src="img/topgear/servico-radiador.jpg" alt="" width="720" height="720" loading="lazy">
           <div class="servico-texto">
+            <p class="servico-cod" aria-hidden="true">COD. 08</p>
             <h3>Limpeza do radiador</h3>
             <p>Limpa todo o sistema de arrefecimento para o motor não esquentar e durar mais.</p>
             <a href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Limpeza%20do%20radiador."
@@ -259,7 +273,7 @@
 
     <!-- ===================== PRÓXIMA PÁGINA ===================== -->
     <a class="proxima" href="topgear-espaco.html">
-      <span class="etiqueta">Continua em Espaço Top</span>
+      <span class="etiqueta">Próxima marcha ▸ Espaço Top</span>
       <span class="proxima-titulo">Onde tu espera jogando fliperama <span class="proxima-seta" aria-hidden="true">→</span></span>
     </a>
 
