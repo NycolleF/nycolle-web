@@ -181,30 +181,6 @@ main > section > h2 + p {
     radial-gradient(rgba(35, 32, 43, 0.07) 1.2px, transparent 1.6px) 0 0 / 22px 22px;
 }
 
-/* Etiqueta "Sites para pequenos negócios · Rio Grande" */
-.selo-topo {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
-  padding: 6px 14px;
-  border: 1px solid var(--cor-borda);
-  border-radius: 999px;
-  background: var(--cor-superficie);
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--cor-texto-suave);
-}
-
-/* Pontinho verde que "pulsa", como um sinal de "online" */
-.pontinho {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--cor-whats);
-  animation: pulsar 2s infinite;
-}
-
 @keyframes pulsar {
   0%   { box-shadow: 0 0 0 0 rgba(15, 122, 63, 0.5); }
   100% { box-shadow: 0 0 0 10px rgba(15, 122, 63, 0); }
@@ -216,7 +192,7 @@ main > section > h2 + p {
   background: linear-gradient(transparent 85%, rgba(15, 122, 63, 0.22) 85%);
 }
 
-.hero-texto > p:not(.selo-topo) {
+.hero-texto > p {
   font-size: 1.15rem;
   color: var(--cor-texto-suave);
   max-width: 50ch;
