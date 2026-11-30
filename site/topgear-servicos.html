@@ -34,6 +34,8 @@
   <link rel="stylesheet" href="css/topgear.css">
 
   <script src="js/topgear.js" defer></script>
+  <!-- Efeitos 3D (óleo e freio): arquivo separado, só baixa a biblioteca 3D quando a seção chega perto da tela -->
+  <script src="js/topgear-efeitos.js" defer></script>
 </head>
 <body>
 
@@ -230,6 +232,74 @@
         <li>Orçamento gratuito</li>
         <li>Fotos e vídeos em tempo real</li>
       </ul>
+    </section>
+
+    <!-- ===================== FREIO EM 3D ===================== -->
+    <!-- Um disco de freio com pinça vermelha, desenhado em 3D no navegador.
+         Ao rolar, o disco gira e esquenta (fica em brasa), como numa freada forte.
+         Sem 3D, aparece a foto real do serviço de pastilhas no lugar. -->
+    <section class="freio-3d" id="freio-3d" aria-labelledby="freio-3d-titulo">
+      <div class="freio-grade">
+        <div class="freio-cena">
+          <img class="freio-reserva" src="img/topgear/servico-pastilha.jpg"
+               alt="Pastilhas e disco de freio na bancada da TopGear" width="720" height="720" loading="lazy">
+          <canvas class="freio-canvas" aria-hidden="true"></canvas>
+          <p class="freio-dica" aria-hidden="true">↕ rola · ↔ arrasta</p>
+        </div>
+
+        <div class="freio-texto">
+          <p class="etiqueta">Freios · COD. 04</p>
+          <h2 id="freio-3d-titulo">Freio não é lugar <em>pra chute.</em></h2>
+          <p>Barulho, pedal mole ou carro demorando para parar? A gente desmonta, mede pastilhas e discos e te manda a foto do desgaste antes de trocar qualquer peça.</p>
+          <ul class="freio-lista">
+            <li><b>Pastilhas</b> medidas na hora</li>
+            <li><b>Discos</b> conferidos de perto</li>
+            <li><b>Fluido</b> trocado no prazo certo</li>
+          </ul>
+          <!-- O termômetro esquenta junto com o disco (variável --calor, que o JS atualiza) -->
+          <div class="freio-termometro" aria-hidden="true"><span>frio</span><i></i><span>em brasa</span></div>
+          <a class="btn btn-principal"
+             href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Pastilha%20de%20freio."
+             target="_blank" rel="noopener">Agendar revisão dos freios</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ÓLEO EM 3D ===================== -->
+    <!-- O "momento de impacto" da página: um frasco de Motul 8100 desenhado em 3D no navegador.
+         A seção é alta e o palco fica "grudado" na tela (sticky): enquanto a pessoa rola,
+         o frasco gira e as etiquetas aparecem uma por uma.
+         Sem JavaScript ou sem placa de vídeo, aparece a foto real dos frascos no lugar. -->
+    <section class="oleo-3d" id="oleo-3d" aria-labelledby="oleo-3d-titulo" data-passo="0">
+      <div class="oleo-palco">
+        <!-- Palavra gigante ATRÁS do frasco: dá a sensação de profundidade -->
+        <p class="oleo-fundo" aria-hidden="true">0W<span>-20</span></p>
+
+        <div class="oleo-texto">
+          <p class="etiqueta">Troca de óleo</p>
+          <h2 id="oleo-3d-titulo">Cada gota <em>no lugar certo</em>.</h2>
+          <p>Antes de abrir o frasco, a gente confere o que o manual do teu carro pede. Viscosidade, norma e marca: nada de “serve qualquer um”.</p>
+        </div>
+
+        <div class="oleo-cena">
+          <!-- Foto de reserva: some quando o 3D fica pronto -->
+          <img class="oleo-reserva" src="img/topgear/oleo-motul-8100.jpg"
+               alt="Frascos de óleo Motul 8100 Eco-lite 0W-20 sobre um tambor vermelho na TopGear"
+               width="900" height="900" loading="lazy">
+          <canvas class="oleo-canvas" aria-hidden="true"></canvas>
+          <p class="oleo-dica" aria-hidden="true">↔ arrasta para girar</p>
+        </div>
+
+        <!-- As etiquetas que acendem conforme a rolagem (data-n = em que passo aparecem) -->
+        <ul class="oleo-pontos">
+          <li data-n="1"><b>SAE 0W-20</b> flui rápido na partida a frio</li>
+          <li data-n="2"><b>100% sintético</b> protege mais entre uma troca e outra</li>
+          <li data-n="3"><b>Sem fila</b> tu agenda e o elevador já te espera</li>
+          <li data-n="4"><b>No histórico</b> a troca fica registrada no teu carro</li>
+        </ul>
+
+        <div class="oleo-medidor" aria-hidden="true"><i></i></div>
+      </div>
     </section>
 
     <!-- ===================== LUBRIFICANTES ===================== -->

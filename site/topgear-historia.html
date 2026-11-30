@@ -34,6 +34,8 @@
   <link rel="stylesheet" href="css/topgear.css">
 
   <script src="js/topgear.js" defer></script>
+  <!-- Efeito das palavras que passam na frente e atrás das fotos -->
+  <script src="js/topgear-efeitos.js" defer></script>
 </head>
 <body>
 
@@ -139,6 +141,27 @@
           <p class="assinatura">Deborah e Guilherme</p>
         </div>
       </div>
+    </section>
+
+    <!-- ===================== PALAVRAS COM PROFUNDIDADE ===================== -->
+    <!-- Os quatro valores da oficina em letras gigantes, deslizando ao rolar.
+         A linha de cima passa ATRÁS das fotos e a de baixo passa NA FRENTE:
+         é o que dá a sensação de profundidade (como camadas de um cenário).
+         As palavras são enfeite (aria-hidden): os valores já estão escritos na carta acima. -->
+    <section class="profundidade" aria-label="O dia a dia da oficina">
+      <p class="prof-linha prof-tras" aria-hidden="true">Honestidade · Transparência · Honestidade · Transparência ·</p>
+      <div class="prof-fotos">
+        <figure class="prof-foto prof-foto-1">
+          <img src="img/topgear/fachada-900.jpg" alt="Fachada da TopGear Centro Automotivo, com o letreiro vermelho e o portão aberto" width="900" height="589" loading="lazy">
+        </figure>
+        <figure class="prof-foto prof-foto-2">
+          <img src="img/topgear/cambio-1000.jpg" alt="Alavanca de câmbio automático de um carro" width="1000" height="667" loading="lazy">
+        </figure>
+        <figure class="prof-foto prof-foto-3">
+          <img src="img/topgear/sala-espera.jpg" alt="Sala de espera da TopGear com fliperama, poltronas estampadas e cadeiras coloridas" width="760" height="935" loading="lazy">
+        </figure>
+      </div>
+      <p class="prof-linha prof-frente" aria-hidden="true">Cordialidade · <em>Respeito</em> · Cordialidade · <em>Respeito</em> ·</p>
     </section>
 
     <!-- ===================== ATENDIMENTO + COMO FUNCIONA ===================== -->
