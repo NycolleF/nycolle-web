@@ -1,11 +1,12 @@
 /* =========================================================
-   Efeitos especiais da TopGear (páginas de Serviços e de História)
+   Efeitos especiais da TopGear (Início, Serviços e História)
 
    1. Frasco de óleo Motul em 3D, com o rótulo tirado da FOTO REAL
       dos frascos da oficina. Gira conforme a rolagem.
    2. Disco de freio em 3D com pinça vermelha: gira e "esquenta"
       (fica alaranjado) conforme a pessoa rola, como numa freada.
    3. Palavras gigantes que passam na frente e atrás das fotos.
+   4. Raio-X do carro, 5. mural de avaliações e 6. pneu 3D (Início).
 
    O 3D usa a biblioteca Three.js, que só é baixada quando uma cena
    chega perto da tela. Se algo falhar (navegador antigo, sem placa
@@ -440,16 +441,202 @@ if (secaoFreio) {
 
 
 /* =========================================================
-   3. PALAVRAS QUE PASSAM NA FRENTE E ATRÁS DAS FOTOS
-   Só CSS + uma variável: o JS conta quanto a seção já andou na
-   tela (--progresso) e o CSS usa isso para deslizar as palavras
-   e subir as fotos em velocidades diferentes.
+   3. SEÇÕES QUE SÓ PRECISAM SABER "QUANTO JÁ ROLOU"
+   Palavras com profundidade (História), raio-x e guincho (Início).
+   O JS conta quanto a seção já andou na tela (--progresso, de 0 a 1)
+   e o CSS usa isso para mover as coisas.
    ========================================================= */
-document.querySelectorAll('.profundidade').forEach(function (secao) {
+document.querySelectorAll('.profundidade, .raiox, .socorro').forEach(function (secao) {
   if (reduzirMovimento) return;
   aoRolar(function () {
     secao.style.setProperty('--progresso', progressoNaTela(secao).toFixed(3));
   });
 });
+
+
+/* =========================================================
+   4. RAIO-X DO CARRO (Início)
+   ========================================================= */
+const raiox = document.querySelector('.raiox');
+
+if (raiox) {
+  const WHATS = 'https://wa.me/5553991344946?text=';
+  // Um "cadastro" de cada parte do carro: título, texto e o pedido pronto do WhatsApp
+  const partes = {
+    radiador: { num: 1, titulo: 'Radiador', botao: 'Agendar limpeza do radiador', pedido: 'Limpeza do radiador',
+      texto: 'Limpa todo o sistema de arrefecimento para o motor não esquentar e durar mais.' },
+    correias: { num: 2, titulo: 'Correias', botao: 'Agendar troca de correias', pedido: 'Troca de correias',
+      texto: 'Correia rompida pode parar o carro na rua e danificar o motor. A gente avisa a hora certa de trocar.' },
+    oleo: { num: 3, titulo: 'Óleo do motor', botao: 'Agendar troca de óleo', pedido: 'Troca de óleo',
+      texto: 'Sem fila, com o óleo certo para o teu motor e a troca registrada no histórico do carro.' },
+    freios: { num: 4, titulo: 'Freios', botao: 'Agendar revisão dos freios', pedido: 'Pastilha de freio',
+      texto: 'Freio fazendo barulho ou demorando para parar? A gente confere pastilhas e discos e mostra o desgaste.' },
+    cambio: { num: 5, titulo: 'Câmbio automático', botao: 'Agendar óleo do câmbio', pedido: 'Óleo do câmbio automático',
+      texto: 'O fluido velho desgasta o câmbio aos poucos, e um reparo pode passar de R$ 8.000. A troca no tempo certo evita esse susto.' },
+    ar: { num: 6, titulo: 'Ar-condicionado', botao: 'Agendar ar-condicionado', pedido: 'Ar-condicionado',
+      texto: 'Ar fraco ou sem gelar? A gente encontra o problema e conserta antes do verão do Cassino.' }
+  };
+
+  const pontos = raiox.querySelectorAll('.raiox-ponto');
+  const cartao = raiox.querySelector('.raiox-cartao');
+
+  function escolher(nome) {
+    const p = partes[nome];
+    raiox.querySelector('[data-raiox-num]').textContent = p.num;
+    raiox.querySelector('[data-raiox-titulo]').textContent = p.titulo;
+    raiox.querySelector('[data-raiox-texto]').textContent = p.texto;
+    const link = raiox.querySelector('[data-raiox-link]');
+    link.textContent = p.botao;
+    link.href = WHATS + encodeURIComponent('Olá, TopGear! Quero agendar: ' + p.pedido + '.');
+    pontos.forEach(function (b) {
+      const ativo = b.dataset.raiox === nome;
+      b.classList.toggle('escolhido', ativo);
+      b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    });
+    // Reinicia a animação de entrada do cartão
+    cartao.classList.remove('trocou');
+    void cartao.offsetWidth;
+    cartao.classList.add('trocou');
+  }
+  pontos.forEach(function (b) {
+    b.addEventListener('click', function () { escolher(b.dataset.raiox); });
+  });
+  escolher('oleo');
+
+  // Os pontos acendem quando a linha do scanner passa por eles.
+  // O scanner anda de 0% a 100% enquanto o progresso vai de 0,25 a 0,6 (o mesmo cálculo está no CSS).
+  aoRolar(function () {
+    const p = reduzirMovimento ? 1 : progressoNaTela(raiox);
+    const scanner = Math.min(1, Math.max(0, (p - 0.25) / 0.35)) * 100;
+    pontos.forEach(function (b) {
+      b.classList.toggle('aceso', parseFloat(b.style.getPropertyValue('--x')) <= scanner);
+    });
+  });
+}
+
+
+/* =========================================================
+   5. MURAL DE AVALIAÇÕES (Início)
+   Copia cada fileira uma vez, para a faixa parecer infinita
+   ========================================================= */
+document.querySelectorAll('.mural-fileira').forEach(function (fileira) {
+  const trilho = fileira.querySelector('.mural-trilho');
+  const copia = trilho.cloneNode(true);
+  copia.setAttribute('aria-hidden', 'true');
+  copia.removeAttribute('aria-label');
+  fileira.appendChild(copia);
+});
+
+
+/* =========================================================
+   6. PNEU 3D QUE ATRAVESSA A TELA (Início)
+   ========================================================= */
+const secaoPneu = document.getElementById('pneu-3d');
+
+if (secaoPneu) {
+  let progressoPneu = 0.5;
+  aoRolar(function () { progressoPneu = progressoNaTela(secaoPneu); });
+
+  quandoChegarPerto(secaoPneu, async function () {
+    const canvas = secaoPneu.querySelector('.pneu-canvas');
+    if (!canvas || !window.WebGLRenderingContext) return;
+    const THREE = await carregarThree();
+    const palco = prepararCena(THREE, canvas, 9);
+    const cena = palco.cena;
+    palco.camera.fov = 22;
+    palco.camera.position.set(0, 0.3, 9);
+    palco.camera.updateProjectionMatrix();
+
+    cena.add(new THREE.HemisphereLight(0xffffff, 0x443322, 0.7));
+    const principal = new THREE.DirectionalLight(0xffffff, 2);
+    principal.position.set(3, 5, 6);
+    cena.add(principal);
+
+    const RAIO = 1;                       // raio externo do pneu
+    const pneu = new THREE.Group();
+    const giro = new THREE.Group();       // o que gira (pneu + roda)
+    pneu.add(giro);
+
+    // Borracha: o "perfil" do pneu (meio corte) girado em volta do eixo, como num torno
+    const perfil = [];
+    const LARG = 0.36;                    // metade da largura do pneu
+    for (let i = 0; i <= 16; i++) {
+      const a = -Math.PI / 2 + (i / 16) * Math.PI;
+      perfil.push(new THREE.Vector2(0.86 + Math.cos(a) * 0.14, Math.sin(a) * LARG));
+    }
+    perfil.unshift(new THREE.Vector2(0.62, -LARG * 0.9));
+    perfil.push(new THREE.Vector2(0.62, LARG * 0.9));
+    const borracha = new THREE.MeshStandardMaterial({ color: 0x1c1c20, roughness: 0.85, metalness: 0 });
+    const pneuGeo = new THREE.LatheGeometry(perfil, 64);
+    pneuGeo.rotateX(Math.PI / 2);         // deita o eixo para o pneu ficar "de pé" de frente para a câmera
+    giro.add(new THREE.Mesh(pneuGeo, borracha));
+
+    // Gomos da banda de rodagem: blocos em volta, em duas fileiras desencontradas
+    const gomoGeo = new THREE.BoxGeometry(0.06, 0.1, 0.2);
+    for (let i = 0; i < 44; i++) {
+      for (let lado = -1; lado <= 1; lado += 2) {
+        const a = (i / 44) * Math.PI * 2 + (lado > 0 ? Math.PI / 44 : 0);
+        const gomo = new THREE.Mesh(gomoGeo, borracha);
+        gomo.position.set(Math.cos(a) * RAIO, Math.sin(a) * RAIO, lado * 0.15);
+        gomo.rotation.z = a;
+        giro.add(gomo);
+      }
+    }
+
+    // Roda (aro) prateada com 5 raios e a calota vermelha com "TG"
+    const prata = new THREE.MeshStandardMaterial({ color: 0xd9dde3, metalness: 1, roughness: 0.25 });
+    const aro = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.05, 12, 64), prata);
+    aro.position.z = 0.2;
+    giro.add(aro);
+    const fundoRoda = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.05, 64), new THREE.MeshStandardMaterial({ color: 0x2a2c31, metalness: 0.6, roughness: 0.5 }));
+    fundoRoda.rotation.x = Math.PI / 2;
+    fundoRoda.position.z = 0.02;
+    giro.add(fundoRoda);
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      const raioRoda = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.13, 0.08), prata);
+      raioRoda.position.set(Math.cos(a) * 0.36, Math.sin(a) * 0.36, 0.17);
+      raioRoda.rotation.z = a;
+      giro.add(raioRoda);
+    }
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const g = c.getContext('2d');
+    g.fillStyle = '#b3202a';
+    g.beginPath(); g.arc(64, 64, 64, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#fff';
+    g.font = 'italic 700 60px Fraunces, Georgia, serif';
+    g.textAlign = 'center';
+    g.fillText('TG', 64, 84);
+    const calota = new THREE.Mesh(
+      new THREE.CircleGeometry(0.16, 48),
+      new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(c), roughness: 0.3, metalness: 0.2 })
+    );
+    calota.position.z = 0.22;
+    giro.add(calota);
+
+    pneu.rotation.y = -0.35;              // um pouco de lado, para ver que é 3D
+    cena.add(pneu);
+    cena.add(criarSombra(THREE, 2.6, 0.7, -RAIO - 0.01));
+    const sombra = cena.children[cena.children.length - 1];
+
+    function desenhar() {
+      // Largura visível da cena (em unidades 3D) na distância do pneu
+      const cam = palco.camera;
+      const alturaVisivel = 2 * cam.position.z * Math.tan((cam.fov * Math.PI) / 360);
+      const larguraVisivel = alturaVisivel * cam.aspect;
+      // Vai de fora da tela (esquerda) até fora da tela (direita)
+      const p = reduzirMovimento ? 0.5 : progressoPneu;
+      const x = -larguraVisivel / 2 - RAIO * 1.5 + p * (larguraVisivel + RAIO * 3);
+      pneu.position.x = x;
+      sombra.position.x = x;
+      // Rolar sem escorregar: o ângulo é a distância andada dividida pelo raio
+      giro.rotation.z = -x / RAIO;
+      palco.renderizador.render(cena, cam);
+    }
+    animarEnquantoVisivel(secaoPneu, palco.renderizador, desenhar);
+    secaoPneu.classList.add('pronto');
+  });
+}
 
 })();
