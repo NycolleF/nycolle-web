@@ -113,7 +113,8 @@ ligarRelogio();
    O IntersectionObserver "vigia" a tela e avisa quando cada bloco entra nela:
    aí ganha a classe "visivel" e sobe suavemente */
 const blocos = document.querySelectorAll(
-  'main > section:not(.hero):not(.faixa) > :is(.sobre, h2, h2 + p), .trabalho, .cartao, .passos li, #perguntas details, .video-grade'
+  // (os títulos h2 não entram aqui: eles têm o efeito próprio "palavra por palavra", no item 7)
+  'main > section:not(.hero):not(.faixa) > :is(.sobre, h2 + p),.trabalho, .cartao, .passos li, #perguntas details, .video-grade'
 );
 
 if (!reduzirMovimento && 'IntersectionObserver' in window) {
@@ -152,4 +153,376 @@ if (molduraVideo) {
     video.play();
   });
   video.addEventListener('play', function () { molduraVideo.classList.add('tocando'); });
+}
+
+
+
+/* =========================================================
+   EFEITOS "UAU"
+   5. Rolagem suave (Lenis) e barrinha de progresso
+   6. Luz e celular 3D que seguem o mouse no topo
+   7. Títulos que aparecem palavra por palavra
+   8. Cartões que inclinam e brilham
+   9. Preços que contam
+   10. Faixa que acelera quando você rola
+   11. Cursor que muda conforme o que está embaixo
+   12. Botões-ímã
+   13. Confete ao clicar no WhatsApp
+   Quem pediu "menos movimento" no aparelho (acessibilidade) não vê nada disso.
+   ========================================================= */
+
+// "Mouse de verdade": computador com mouse (no celular não existe passar o mouse por cima)
+const temMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// Função pequena para "ir chegando" num valor aos poucos (deixa os movimentos macios)
+function aproximar(de, para, quanto) {
+  return de + (para - de) * quanto;
+}
+
+
+/* ---------- 5. ROLAGEM SUAVE E BARRINHA DE PROGRESSO ---------- */
+let rolagem = null;
+let velocidade = 0;   // o quão rápido a página está sendo rolada (usado na faixa)
+
+if (!reduzirMovimento && typeof Lenis !== 'undefined') {
+  rolagem = new Lenis({ lerp: 0.09 });
+  rolagem.on('scroll', function (e) { velocidade = e.velocity; });
+
+  function quadroLenis(tempo) {
+    rolagem.raf(tempo);
+    requestAnimationFrame(quadroLenis);
+  }
+  requestAnimationFrame(quadroLenis);
+
+  // Links do menu (#pacotes...): desliza até a seção, descontando a altura do menu grudado
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (evento) {
+      const alvo = document.querySelector(link.getAttribute('href'));
+      if (!alvo) return;
+      evento.preventDefault();
+      rolagem.scrollTo(alvo, { offset: -menu.offsetHeight, duration: 1.4 });
+    });
+  });
+}
+
+const progresso = document.querySelector('.progresso');
+function atualizarProgresso() {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  // scaleX vai de 0 (nada lido) a 1 (chegou no fim)
+  progresso.style.transform = 'scaleX(' + (total > 0 ? window.scrollY / total : 0) + ')';
+}
+window.addEventListener('scroll', atualizarProgresso, { passive: true });
+atualizarProgresso();
+
+
+/* ---------- 6. LUZ E CELULAR 3D NO TOPO ----------
+   Uma "lanterna" framboesa acompanha o mouse no fundo do topo,
+   e o celular inclina para o lado do mouse, como se fosse de verdade */
+const hero = document.querySelector('.hero');
+if (temMouse && !reduzirMovimento) {
+  hero.addEventListener('mousemove', function (e) {
+    const caixa = hero.getBoundingClientRect();
+    hero.style.setProperty('--luz-x', (e.clientX - caixa.left) + 'px');
+    hero.style.setProperty('--luz-y', (e.clientY - caixa.top) + 'px');
+
+    const c = celular.getBoundingClientRect();
+    // de -1 a 1: onde o mouse está em relação ao meio do celular
+    const x = Math.max(-1, Math.min(1, (e.clientX - (c.left + c.width / 2)) / (caixa.width / 2)));
+    const y = Math.max(-1, Math.min(1, (e.clientY - (c.top + c.height / 2)) / (caixa.height / 2)));
+    celular.style.setProperty('--giro-x', (-y * 12) + 'deg');
+    celular.style.setProperty('--giro-y', (x * 16) + 'deg');
+  });
+  hero.addEventListener('mouseleave', function () {
+    celular.style.setProperty('--giro-x', '0deg');
+    celular.style.setProperty('--giro-y', '0deg');
+  });
+}
+
+
+/* ---------- 7. TÍTULOS PALAVRA POR PALAVRA ----------
+   Cada palavra do título vira um <span> separado. Quando o título entra na tela,
+   as palavras sobem uma depois da outra, saindo de um desfoque.
+   O <em> (a palavra em itálico) é mantido: a gente só quebra o texto de dentro dele */
+function quebrarEmPalavras(elemento, contador) {
+  Array.from(elemento.childNodes).forEach(function (no) {
+    if (no.nodeType === Node.TEXT_NODE) {
+      const pedacos = no.textContent.split(/(\s+)/);   // separa mantendo os espaços
+      const novo = document.createDocumentFragment();
+      pedacos.forEach(function (pedaco) {
+        if (!pedaco) return;
+        if (/^\s+$/.test(pedaco)) {
+          novo.appendChild(document.createTextNode(pedaco));
+        } else {
+          const span = document.createElement('span');
+          span.className = 'palavra';
+          span.style.setProperty('--i', contador.n++);
+          span.textContent = pedaco;
+          novo.appendChild(span);
+        }
+      });
+      no.replaceWith(novo);
+    } else if (no.nodeType === Node.ELEMENT_NODE) {
+      quebrarEmPalavras(no, contador);   // entra no <em> e faz o mesmo
+    }
+  });
+}
+
+if (!reduzirMovimento && 'IntersectionObserver' in window) {
+  const vigiaTitulos = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (entrada) {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('visivel');
+        vigiaTitulos.unobserve(entrada.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('main > section:not(.hero) > h2').forEach(function (titulo) {
+    quebrarEmPalavras(titulo, { n: 0 });
+    titulo.classList.add('titulo-palavras');
+    vigiaTitulos.observe(titulo);
+  });
+}
+
+
+/* ---------- 8. CARTÕES QUE INCLINAM E BRILHAM ----------
+   O cartão gira um pouquinho em 3D para o lado do mouse,
+   e uma luz (o "brilho") segue a ponta do mouse por cima dele */
+if (temMouse && !reduzirMovimento) {
+  document.querySelectorAll('.cartao, .trabalho-print').forEach(function (cartao) {
+    const brilho = document.createElement('span');
+    brilho.className = 'brilho';
+    brilho.setAttribute('aria-hidden', 'true');
+    cartao.appendChild(brilho);
+
+    cartao.addEventListener('mousemove', function (e) {
+      const caixa = cartao.getBoundingClientRect();
+      const x = (e.clientX - caixa.left) / caixa.width - 0.5;   // de -0,5 a 0,5
+      const y = (e.clientY - caixa.top) / caixa.height - 0.5;
+      cartao.style.setProperty('--brilho-x', (x + 0.5) * 100 + '%');
+      cartao.style.setProperty('--brilho-y', (y + 0.5) * 100 + '%');
+      // "rotate: eixoX eixoY eixoZ ângulo" gira em volta de uma linha inclinada:
+      // é o jeito de girar para cima/baixo e para os lados ao mesmo tempo
+      const ax = -y * 10;
+      const ay = x * 10;
+      const angulo = Math.hypot(ax, ay);
+      cartao.style.rotate = angulo > 0.01 ? ax + ' ' + ay + ' 0 ' + angulo + 'deg' : '';
+    });
+    cartao.addEventListener('mouseleave', function () {
+      cartao.style.rotate = '';
+    });
+  });
+}
+
+
+/* ---------- 9. PREÇOS QUE CONTAM ----------
+   Quando os pacotes aparecem, "R$ 600" conta de 0 até 600 em pouco mais de 1 segundo */
+if (!reduzirMovimento && 'IntersectionObserver' in window) {
+  const formato = new Intl.NumberFormat('pt-BR');
+
+  const vigiaPrecos = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (entrada) {
+      if (!entrada.isIntersecting) return;
+      vigiaPrecos.unobserve(entrada.target);
+      const el = entrada.target;
+      const original = el.textContent;                              // ex.: "R$ 1.500"
+      const numero = parseInt(original.replace(/\D/g, ''), 10);     // tira tudo que não é número: 1500
+      const depois = original.replace(/^R\$\s*[\d.]+/, '');         // o que vem depois, ex.: "/mês"
+      const inicio = performance.now();
+      const duracao = 1300;
+
+      function passo(agora) {
+        const t = Math.min(1, (agora - inicio) / duracao);
+        const suave = 1 - Math.pow(1 - t, 3);   // começa rápido e freia no fim
+        el.textContent = 'R$ ' + formato.format(Math.round(numero * suave)) + depois;
+        if (t < 1) requestAnimationFrame(passo);
+        else el.textContent = original;          // no fim, garante o texto exato
+      }
+      requestAnimationFrame(passo);
+    });
+  }, { threshold: 0.6 });
+
+  document.querySelectorAll('.preco strong').forEach(function (p) { vigiaPrecos.observe(p); });
+}
+
+
+/* ---------- 10. FAIXA QUE ACELERA ----------
+   Quanto mais rápido você rola, mais rápido a faixa corre e mais ela "entorta".
+   Quando para, ela volta ao normal devagar */
+const faixa = document.querySelector('.faixa');
+if (!reduzirMovimento && faixa && faixa.getAnimations) {
+  let torto = 0;
+  let ultimaPosicao = window.scrollY;
+  const trilhos = faixa.querySelectorAll('.faixa-trilho');
+
+  function quadroFaixa() {
+    // Sem a Lenis, calculamos a velocidade pela diferença de posição entre um quadro e outro
+    const v = rolagem ? velocidade : window.scrollY - ultimaPosicao;
+    ultimaPosicao = window.scrollY;
+
+    torto = aproximar(torto, Math.max(-3, Math.min(3, v * 0.15)), 0.1);
+    faixa.style.setProperty('--torto', torto.toFixed(2) + 'deg');
+    const rapidez = 1 + Math.min(6, Math.abs(v) * 0.25);
+    trilhos.forEach(function (trilho) {
+      trilho.getAnimations().forEach(function (a) { a.playbackRate = aproximar(a.playbackRate, rapidez, 0.1); });
+    });
+    requestAnimationFrame(quadroFaixa);
+  }
+  requestAnimationFrame(quadroFaixa);
+}
+
+
+/* ---------- 11. CURSOR ESPECIAL (só no computador) ----------
+   Uma bolinha e um anel seguem o mouse. Em cima de links o anel cresce;
+   em cima dos prints dos sites ele vira uma bola framboesa escrito "Ver" */
+if (temMouse && !reduzirMovimento) {
+  const ponto = document.createElement('div');
+  const anel = document.createElement('div');
+  ponto.className = 'cursor-ponto';
+  anel.className = 'cursor-anel';
+  ponto.setAttribute('aria-hidden', 'true');
+  anel.setAttribute('aria-hidden', 'true');
+  document.body.append(ponto, anel);
+
+  let mx = -100, my = -100, ax = -100, ay = -100;
+  window.addEventListener('mousemove', function (e) {
+    mx = e.clientX;
+    my = e.clientY;
+    document.body.classList.add('cursor-ligado');
+  }, { passive: true });
+  document.addEventListener('mouseleave', function () { document.body.classList.remove('cursor-ligado'); });
+
+  function quadroCursor() {
+    ax = aproximar(ax, mx, 0.18);   // o anel "persegue" o mouse com um pouquinho de atraso
+    ay = aproximar(ay, my, 0.18);
+    ponto.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+    anel.style.transform = 'translate(' + ax + 'px,' + ay + 'px)';
+    requestAnimationFrame(quadroCursor);
+  }
+  requestAnimationFrame(quadroCursor);
+
+  document.addEventListener('mouseover', function (e) {
+    const ver = e.target.closest('.trabalho-print, .previa, .celular');
+    const link = e.target.closest('a, button, summary');
+    anel.classList.toggle('ver', !!ver);
+    anel.classList.toggle('link', !ver && !!link);
+  });
+}
+
+
+/* ---------- 12. BOTÕES-ÍMÃ ----------
+   Quando o mouse passa por cima, o botão é "puxado" um pouquinho na direção dele */
+if (temMouse && !reduzirMovimento) {
+  document.querySelectorAll('.btn, .whats-flutuante').forEach(function (botao) {
+    botao.addEventListener('mousemove', function (e) {
+      const caixa = botao.getBoundingClientRect();
+      const x = e.clientX - (caixa.left + caixa.width / 2);
+      const y = e.clientY - (caixa.top + caixa.height / 2);
+      botao.style.translate = (x * 0.25) + 'px ' + (y * 0.35) + 'px';
+    });
+    botao.addEventListener('mouseleave', function () {
+      botao.style.translate = '';
+    });
+  });
+}
+
+
+/* ---------- 13. CONFETE NO WHATSAPP ----------
+   Clicou em qualquer botão de WhatsApp: estoura um confete colorido de onde foi o clique.
+   (O WhatsApp abre em outra aba normalmente; o confete é só a comemoração) */
+if (!reduzirMovimento && document.body.animate) {
+  const cores = ['#b4235a', '#ffb3cf', '#0f7a3f', '#f4c542', '#23202b'];
+  const enfeites = ['💬', '✨', '💖'];
+
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (botao) {
+    botao.addEventListener('click', function (e) {
+      const caixa = botao.getBoundingClientRect();
+      // Pelo teclado (Enter) não tem posição de clique: usa o meio do botão
+      const x = e.clientX || caixa.left + caixa.width / 2;
+      const y = e.clientY || caixa.top + caixa.height / 2;
+
+      for (let i = 0; i < 34; i++) {
+        const peca = document.createElement('span');
+        peca.className = 'confete';
+        peca.setAttribute('aria-hidden', 'true');
+        if (i % 6 === 0) {
+          peca.textContent = enfeites[i % enfeites.length];
+          peca.classList.add('confete-emoji');
+        } else {
+          peca.style.background = cores[i % cores.length];
+        }
+        peca.style.left = x + 'px';
+        peca.style.top = y + 'px';
+        document.body.appendChild(peca);
+
+        const angulo = Math.random() * Math.PI * 2;
+        const distancia = 70 + Math.random() * 140;
+        const dx = Math.cos(angulo) * distancia;
+        const dy = Math.sin(angulo) * distancia - 60;   // -60: o confete sobe antes de cair
+        const giro = (Math.random() - 0.5) * 720;
+
+        peca.animate([
+          { transform: 'translate(-50%, -50%) rotate(0deg)', opacity: 1 },
+          { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) rotate(' + giro + 'deg)', opacity: 1, offset: 0.6 },
+          { transform: 'translate(calc(-50% + ' + dx * 1.1 + 'px), calc(-50% + ' + (dy + 120) + 'px)) rotate(' + giro * 1.5 + 'deg) scale(0.6)', opacity: 0 }
+        ], { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' })
+          .onfinish = function () { peca.remove(); };
+      }
+    });
+  });
+}
+
+
+
+/* ---------- 14. O SITE QUE SE MONTA AO ROLAR ----------
+   A seção .montagem é alta (5 telas). Enquanto ela passa, o "palco" fica parado na tela.
+   A cada 1/5 do caminho, acende a próxima etapa: o texto da esquerda troca
+   e o pedaço do site com o mesmo número aparece dentro do celular.
+   Funciona igual no celular, porque depende só da rolagem (não do mouse) */
+const montagem = document.querySelector('.montagem');
+if (montagem && !reduzirMovimento) {
+  montagem.classList.add('montagem-ativa');   // só com esta classe o CSS esconde os blocos e gruda o palco
+
+  const etapas = montagem.querySelectorAll('[data-etapa]');
+  const blocosMontagem = montagem.querySelectorAll('[data-bloco]');
+  const barra = montagem.querySelector('.montagem-barra i');
+  const TOTAL = etapas.length;
+  let etapaAtual = -1;
+  let pedido = false;
+
+  function medirMontagem() {
+    pedido = false;
+    const caixa = montagem.getBoundingClientRect();
+    const caminho = caixa.height - window.innerHeight;          // quanto dá para rolar dentro da seção
+    const andou = Math.min(Math.max(-caixa.top, 0), caminho);   // quanto já rolou (entre 0 e o caminho)
+    const progresso = caminho > 0 ? andou / caminho : 1;        // de 0 a 1
+
+    barra.style.transform = 'scaleX(' + progresso + ')';
+
+    // A primeira etapa já aparece quando o palco encosta no topo; a última, um pouco antes do fim
+    const etapa = Math.min(TOTAL - 1, Math.floor(progresso * TOTAL * 1.05));
+    if (etapa === etapaAtual) return;
+    etapaAtual = etapa;
+
+    etapas.forEach(function (el) {
+      const n = Number(el.dataset.etapa);
+      el.classList.toggle('ativa', n === etapa);
+      el.classList.toggle('feita', n < etapa);
+    });
+    blocosMontagem.forEach(function (el) {
+      el.classList.toggle('montado', Number(el.dataset.bloco) <= etapa);
+    });
+    montagem.dataset.etapa = etapa;   // o CSS usa isso para, no fim, fazer o celular "vibrar"
+  }
+
+  // requestAnimationFrame: mede no máximo uma vez por quadro, mesmo rolando rápido
+  function pedirMedida() {
+    if (!pedido) {
+      pedido = true;
+      requestAnimationFrame(medirMontagem);
+    }
+  }
+  window.addEventListener('scroll', pedirMedida, { passive: true });
+  window.addEventListener('resize', pedirMedida);
+  medirMontagem();
 }
