@@ -2555,3 +2555,264 @@ figure.frase-cliente {
   .prof-tras, .prof-frente, .prof-foto { transform: none; }
   .prof-frente { left: -10%; }
 }
+
+/* As seções de efeito controlam o próprio espaço (o "main > section" dá um padding padrão a todas) */
+main > .oleo-3d, main > .profundidade, main > .pneu-faixa { padding: 0; }
+
+
+/* =========================================================
+   21. RAIO-X DO CARRO (Início)
+   Uma "planta técnica" em papel quadriculado. --progresso (0 a 1)
+   vem do JS; a linha do scanner atravessa o carro entre 0,25 e 0,6.
+   ========================================================= */
+.raiox {
+  background:
+    linear-gradient(rgba(19, 49, 79, 0.06) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(19, 49, 79, 0.06) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--tg-creme);
+}
+.raiox-quadro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+.raiox-desenho { position: relative; }
+.raiox-carro { display: block; width: 100%; height: auto; overflow: visible; }
+.raiox-carro * { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.raiox-corpo { stroke: var(--tg-azul); stroke-width: 3; fill: rgba(255, 255, 255, 0.55) !important; }
+.raiox-vidro { stroke: var(--tg-azul-medio); stroke-width: 2; fill: rgba(90, 167, 255, 0.12) !important; }
+.raiox-linha, .raiox-cota { stroke: var(--tg-azul-medio); stroke-width: 1.5; opacity: 0.6; }
+.raiox-cota { stroke-dasharray: 4 6; }
+.raiox-chao { stroke: var(--tg-areia); stroke-width: 3; }
+.raiox-farol { stroke: var(--tg-dourado); stroke-width: 2; fill: rgba(201, 162, 74, 0.35) !important; }
+.raiox-lanterna { stroke: var(--tg-vermelho); stroke-width: 2; fill: rgba(179, 32, 42, 0.3) !important; }
+/* As peças de dentro: tracejadas, como num desenho técnico de "transparência" */
+.raiox-peca { stroke: var(--tg-vermelho); stroke-width: 2; stroke-dasharray: 5 5; opacity: 0.55; }
+.raiox-roda circle { stroke: var(--tg-azul); stroke-width: 2.5; }
+.raiox-roda circle:first-child { fill: rgba(11, 31, 51, 0.08) !important; stroke-width: 3; }
+
+/* A linha verde do scanner */
+.raiox-scanner {
+  position: absolute;
+  top: -6%;
+  bottom: -6%;
+  left: calc(min(1, max(0, (var(--progresso, 1) - 0.25) / 0.35)) * 100%);
+  width: 2px;
+  background: #1f9d55;
+  box-shadow: 0 0 18px 4px rgba(31, 157, 85, 0.45);
+  pointer-events: none;
+}
+.raiox-scanner::before {   /* rastro suave atrás da linha */
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; right: 2px;
+  width: 80px;
+  background: linear-gradient(90deg, transparent, rgba(31, 157, 85, 0.12));
+}
+
+/* Os pontos clicáveis */
+.raiox-ponto {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  border: 2px solid var(--tg-azul);
+  background: #fff;
+  color: var(--tg-azul);
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  opacity: 0.35;
+  transform: scale(0.8);
+  transition: opacity 0.4s, transform 0.4s var(--suave), background-color 0.3s, color 0.3s;
+}
+.raiox-ponto.aceso { opacity: 1; transform: none; }
+/* Anel que pulsa em volta dos pontos acesos */
+.raiox-ponto.aceso::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--tg-vermelho);
+  opacity: 0;
+  animation: raiox-pulso 2.2s ease-out infinite;
+}
+@keyframes raiox-pulso {
+  0% { transform: scale(0.7); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.raiox-ponto:hover, .raiox-ponto:focus-visible { opacity: 1; transform: scale(1.1); }
+.raiox-ponto.escolhido { background: var(--tg-vermelho); border-color: var(--tg-vermelho); color: #fff; opacity: 1; transform: scale(1.1); }
+
+/* O cartão do serviço escolhido */
+.raiox-cartao {
+  padding: 28px;
+  border-radius: var(--raio);
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  box-shadow: var(--sombra);
+}
+.raiox-cartao.trocou { animation: raiox-entra 0.5s var(--suave); }
+@keyframes raiox-entra { from { opacity: 0; transform: translateY(10px); } }
+.raiox-cod {
+  margin: 0 0 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--tg-vermelho);
+}
+.raiox-cartao h3 { font-family: var(--fonte-titulo); font-size: 1.7rem; color: var(--tg-azul); margin: 0 0 10px; }
+.raiox-cartao p:not(.raiox-cod) { color: var(--tg-texto-suave); line-height: 1.6; margin: 0 0 20px; }
+.raiox-cartao .link-seta { display: block; margin-top: 16px; }
+
+@media (max-width: 860px) {
+  .raiox-quadro { grid-template-columns: minmax(0, 1fr); }
+  .raiox-ponto { width: 32px; height: 32px; margin: -16px 0 0 -16px; font-size: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .raiox-scanner { display: none; }
+  .raiox-ponto.aceso::after, .raiox-cartao.trocou { animation: none; }
+}
+
+
+/* =========================================================
+   22. PNEU 3D (faixa no Início)
+   ========================================================= */
+.pneu-faixa {
+  position: relative;
+  height: clamp(200px, 26vw, 300px);
+  overflow: hidden;
+  background: linear-gradient(var(--tg-creme), var(--tg-areia));
+}
+.pneu-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+.pneu-frase {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  line-height: 1.05;
+  color: rgba(11, 31, 51, 0.16);
+}
+.pneu-frase em { color: rgba(179, 32, 42, 0.3); }
+/* Asfalto com faixa tracejada embaixo (o pneu "pisa" na borda de cima, a 87% da altura) */
+.pneu-chao {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 13%;
+  background: #3a3d44;
+}
+.pneu-chao::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: repeating-linear-gradient(90deg, var(--tg-dourado) 0 30px, transparent 30px 60px);
+}
+
+
+/* =========================================================
+   23. MURAL DE AVALIAÇÕES (Início)
+   Duas fileiras andando sozinhas, em sentidos opostos. Cada fileira
+   tem o conteúdo duas vezes; a animação anda exatamente uma cópia
+   (-50%) e recomeça, sem emenda visível.
+   ========================================================= */
+.mural {
+  display: grid;
+  gap: 18px;
+  margin: 0 calc(-1 * max(16px, (100vw - var(--largura-max)) / 2)) 32px;   /* ocupa a largura toda da tela */
+  /* bordas que somem suavemente */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.mural-fileira {
+  display: flex;
+  width: max-content;
+  animation: mural-anda 70s linear infinite;
+}
+.mural-volta { animation-direction: reverse; animation-duration: 50s; }
+.mural-fileira:hover, .mural-fileira:focus-within, .mural-fileira:active { animation-play-state: paused; }
+@keyframes mural-anda { to { transform: translateX(-50%); } }
+
+.mural-trilho {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0 10px;
+  list-style: none;
+}
+.mural .depoimento { flex: 0 0 440px; }
+.mural .depoimento blockquote { font-size: 1rem; }
+
+.mural-frases li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--tg-azul);
+  color: #fff;
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+.mural-frases small {
+  font-family: var(--fonte);
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--tg-dourado);
+}
+
+@media (max-width: 600px) {
+  .mural .depoimento { flex-basis: 300px; padding: 24px; }
+}
+/* Menos movimento: vira uma faixa que a pessoa arrasta com o dedo */
+@media (prefers-reduced-motion: reduce) {
+  .mural-fileira { animation: none; width: auto; overflow-x: auto; }
+  .mural-fileira > .mural-trilho[aria-hidden] { display: none; }
+}
+
+
+/* =========================================================
+   24. GUINCHO NO AUTO SOCORRO (Início)
+   ========================================================= */
+.socorro { padding-bottom: clamp(150px, 16vw, 210px) !important; }
+.guincho {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  width: clamp(260px, 34vw, 460px);
+  height: auto;
+  z-index: 1;
+  /* atravessa da esquerda para a direita conforme rola */
+  transform: translateX(calc(-100% + var(--progresso, 0.5) * (100vw + 100%)));
+}
+/* As rodas giram em volta do próprio centro */
+.guincho-roda {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(calc(var(--progresso, 0) * 1440deg));
+}
+/* O giroflex pisca */
+.guincho-giroflex { animation: giroflex 0.8s steps(2) infinite; }
+@keyframes giroflex { 50% { fill: #b3202a; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .guincho { transform: none; left: auto; right: 5%; }
+  .guincho-giroflex { animation: none; }
+}

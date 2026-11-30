@@ -34,6 +34,8 @@
   <link rel="stylesheet" href="css/topgear.css">
 
   <script src="js/topgear.js" defer></script>
+  <!-- Efeitos especiais (raio-x, pneu 3D, mural de avaliações, guincho) -->
+  <script src="js/topgear-efeitos.js" defer></script>
 
   <!-- Dados estruturados: explicam ao Google que isto é uma oficina, onde fica e quando abre.
        É isso que ajuda a aparecer no mapa e na busca "oficina em Rio Grande" -->
@@ -195,6 +197,67 @@
       </ul>
     </section>
 
+    <!-- ===================== RAIO-X DO CARRO ===================== -->
+    <!-- Um carro desenhado como planta técnica (SVG). Ao rolar, a linha do scanner atravessa o carro
+         e os pontos acendem quando ela passa. Tocar num ponto mostra o serviço daquela parte
+         e o botão de agendar. Os pontos são <button>: funcionam com teclado e leitor de tela. -->
+    <section class="raiox" id="raio-x" aria-labelledby="raiox-titulo">
+      <div class="cabeca-secao">
+        <p class="etiqueta" data-revelar>Raio-X do carro</p>
+        <h2 id="raiox-titulo" data-revelar style="--atraso: 0.1s">Onde está <em>o problema?</em></h2>
+        <p data-revelar style="--atraso: 0.2s">Toca na parte do carro que está te preocupando e vê o que a gente faz nela.</p>
+      </div>
+
+      <div class="raiox-quadro">
+        <div class="raiox-desenho">
+          <svg class="raiox-carro" viewBox="0 0 800 280" aria-hidden="true">
+            <!-- Chão -->
+            <line class="raiox-chao" x1="10" y1="252" x2="790" y2="252"/>
+            <!-- Carroceria, com os dois arcos das rodas recortados -->
+            <path class="raiox-corpo" d="M50 200 L50 160 Q52 138 80 134 L200 126 Q250 78 320 70 L470 68 Q530 70 575 118 L690 132 Q745 140 752 172 L752 200 L690 200 A62 62 0 0 0 566 200 L252 200 A62 62 0 0 0 128 200 Z"/>
+            <!-- Vidros -->
+            <path class="raiox-vidro" d="M228 124 Q266 86 326 80 L396 79 L396 124 Z"/>
+            <path class="raiox-vidro" d="M410 79 L466 79 Q514 82 546 120 L410 124 Z"/>
+            <!-- Portas, farol e lanterna -->
+            <path class="raiox-linha" d="M403 80 L403 196 M262 128 L262 196 M548 124 L548 196 M430 150 L460 150 M290 150 L320 150"/>
+            <path class="raiox-farol" d="M732 150 L750 156 L748 168 L728 164 Z"/>
+            <path class="raiox-lanterna" d="M52 146 L66 144 L66 160 L51 162 Z"/>
+            <!-- Por dentro (o "raio-x"): motor, câmbio, eixo, radiador -->
+            <rect class="raiox-peca" x="590" y="132" width="90" height="48" rx="8"/>
+            <rect class="raiox-peca" x="700" y="142" width="18" height="44" rx="4"/>
+            <rect class="raiox-peca" x="500" y="160" width="80" height="28" rx="10"/>
+            <line class="raiox-peca" x1="190" y1="200" x2="500" y2="178"/>
+            <!-- Rodas -->
+            <g class="raiox-roda"><circle cx="190" cy="200" r="50"/><circle cx="190" cy="200" r="30"/><circle cx="190" cy="200" r="6"/></g>
+            <g class="raiox-roda"><circle cx="628" cy="200" r="50"/><circle cx="628" cy="200" r="30"/><circle cx="628" cy="200" r="6"/></g>
+            <!-- Cotas de planta técnica -->
+            <path class="raiox-cota" d="M50 268 L752 268 M50 262 L50 274 M752 262 L752 274"/>
+          </svg>
+
+          <!-- A linha do scanner que atravessa o carro ao rolar -->
+          <span class="raiox-scanner" aria-hidden="true"></span>
+
+          <!-- Os pontos: --x e --y em % da largura/altura do desenho -->
+          <button type="button" class="raiox-ponto" style="--x: 93.6%; --y: 59%" data-raiox="radiador" aria-label="Radiador">1</button>
+          <button type="button" class="raiox-ponto" style="--x: 84%; --y: 50%" data-raiox="correias" aria-label="Correias">2</button>
+          <button type="button" class="raiox-ponto" style="--x: 73%; --y: 44%" data-raiox="oleo" aria-label="Óleo do motor">3</button>
+          <button type="button" class="raiox-ponto" style="--x: 78.5%; --y: 71.4%" data-raiox="freios" aria-label="Freios">4</button>
+          <button type="button" class="raiox-ponto" style="--x: 64%; --y: 62%" data-raiox="cambio" aria-label="Câmbio automático">5</button>
+          <button type="button" class="raiox-ponto" style="--x: 41%; --y: 36%" data-raiox="ar" aria-label="Ar-condicionado">6</button>
+        </div>
+
+        <!-- O cartão que muda conforme o ponto escolhido (aria-live: o leitor de tela anuncia a troca) -->
+        <div class="raiox-cartao" aria-live="polite">
+          <p class="raiox-cod">PEÇA <span data-raiox-num>3</span> / 6</p>
+          <h3 data-raiox-titulo>Óleo do motor</h3>
+          <p data-raiox-texto>Sem fila, com o óleo certo para o teu motor e a troca registrada no histórico do carro.</p>
+          <a class="btn btn-principal" data-raiox-link target="_blank" rel="noopener"
+             href="https://wa.me/5553991344946?text=Ol%C3%A1%2C%20TopGear!%20Quero%20agendar%3A%20Troca%20de%20%C3%B3leo.">Agendar troca de óleo</a>
+          <a class="link-seta" href="topgear-servicos.html">Ver todos os serviços</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== PRÉVIA DOS SERVIÇOS ===================== -->
     <!-- Só as 3 especialidades. A lista completa fica na página Serviços -->
     <section class="servicos" id="servicos">
@@ -245,6 +308,15 @@
       </div>
     </section>
 
+    <!-- ===================== PNEU 3D ===================== -->
+    <!-- Uma faixa entre as seções: um pneu com roda em 3D atravessa a tela rolando
+         enquanto a pessoa desce a página (e gira na medida certa para "andar" no chão). -->
+    <section class="pneu-faixa" id="pneu-3d" aria-hidden="true">
+      <canvas class="pneu-canvas"></canvas>
+      <p class="pneu-frase"><span>Rodando com Rio Grande <em>desde 2019</em></span></p>
+      <span class="pneu-chao"></span>
+    </section>
+
     <!-- ===================== POR AÍ × AQUI ===================== -->
     <!-- Comparação bem-humorada com o que o cliente já viveu em outras oficinas.
          Sem citar ninguém: é a experiência comum, e o jeito TopGear de resolver -->
@@ -284,7 +356,7 @@
 
     <!-- ===================== AVALIAÇÕES ===================== -->
     <!-- Avaliações em TEXTO (não mais print): o Google lê, o leitor de tela lê, e fica nítido no celular.
-         O carrossel avança sozinho a cada 6 segundos e pausa quando a pessoa encosta -->
+         Viram um mural que anda sozinho em duas fileiras -->
     <section class="avaliacoes" id="avaliacoes">
       <div class="cabeca-secao">
         <p class="etiqueta" data-revelar>Avaliações</p>
@@ -292,28 +364,41 @@
         <p class="nota-google" data-revelar style="--atraso: 0.2s"><span class="estrelas" aria-hidden="true">★★★★★</span> <strong>4,9</strong> de 5 · 376 avaliações no Google</p>
       </div>
 
-      <div class="carrossel" data-carrossel>
-        <ul class="carrossel-trilho" tabindex="0" aria-label="Avaliações de clientes">
-          <li class="depoimento">
-            <p class="estrelas" aria-label="5 estrelas">★★★★★</p>
-            <blockquote>Fiquei impressionado com a qualidade do atendimento. Fiz a troca do óleo da caixa de transmissão do meu Civic 2014. E fui acompanhando as etapas via link que eles te passam. Então colocaram alguns vídeos do que estavam executando e isso é sensacional. No final ainda peguei o carro lavado. Parabéns pelo profissionalismo, ganharam mais um cliente. Sucesso!!!</blockquote>
-            <p class="autor"><span class="avatar" aria-hidden="true">CD</span> Cristian Duarte <small>Civic 2014</small></p>
-          </li>
-          <li class="depoimento">
-            <p class="estrelas" aria-label="5 estrelas">★★★★★</p>
-            <blockquote>Top gear é uma referência na cidade, sem dúvidas, seu atendimento é o melhor. Acompanhamento em tempo real de tudo que está acontecendo em seu veículo. Colaboradores extremamente educados com foco no comprometimento e na melhor entrega. Eu não troco por nada! Lugar certo para seu veículo.</blockquote>
-            <p class="autor"><span class="avatar" aria-hidden="true">CP</span> Christiane Pires</p>
-          </li>
-          <li class="depoimento">
-            <p class="estrelas" aria-label="5 estrelas">★★★★★</p>
-            <blockquote>Excelente atendimento, ambiente amplo e bem organizado e a sala de espera, essa sim é um show à parte. Não é todo dia que consigo cuidar de meu carro enquanto jogo uma partida de street fighter com minha filha. Nota MIL.</blockquote>
-            <p class="autor"><span class="avatar" aria-hidden="true">AX</span> Alex Xavier</p>
-          </li>
-        </ul>
-        <div class="carrossel-controles">
-          <button type="button" class="seta" data-trilho-carrossel="-1" aria-label="Avaliação anterior">←</button>
-          <div class="pontinhos" aria-hidden="true"></div>
-          <button type="button" class="seta" data-trilho-carrossel="1" aria-label="Próxima avaliação">→</button>
+      <!-- Duas fileiras que andam sozinhas, uma para cada lado (só CSS).
+           Cada fileira aparece DUAS vezes seguidas: a cópia preenche o buraco e a faixa parece não ter fim.
+           As cópias têm aria-hidden para o leitor de tela não ler tudo duas vezes.
+           Passou o mouse ou encostou o dedo: para. -->
+      <div class="mural">
+        <div class="mural-fileira">
+          <ul class="mural-trilho" aria-label="Avaliações de clientes">
+            <li class="depoimento">
+              <p class="estrelas" aria-label="5 estrelas">★★★★★</p>
+              <blockquote>Fiquei impressionado com a qualidade do atendimento. Fiz a troca do óleo da caixa de transmissão do meu Civic 2014. E fui acompanhando as etapas via link que eles te passam. Então colocaram alguns vídeos do que estavam executando e isso é sensacional. No final ainda peguei o carro lavado. Parabéns pelo profissionalismo, ganharam mais um cliente. Sucesso!!!</blockquote>
+              <p class="autor"><span class="avatar" aria-hidden="true">CD</span> Cristian Duarte <small>Civic 2014</small></p>
+            </li>
+            <li class="depoimento">
+              <p class="estrelas" aria-label="5 estrelas">★★★★★</p>
+              <blockquote>Top gear é uma referência na cidade, sem dúvidas, seu atendimento é o melhor. Acompanhamento em tempo real de tudo que está acontecendo em seu veículo. Colaboradores extremamente educados com foco no comprometimento e na melhor entrega. Eu não troco por nada! Lugar certo para seu veículo.</blockquote>
+              <p class="autor"><span class="avatar" aria-hidden="true">CP</span> Christiane Pires</p>
+            </li>
+            <li class="depoimento">
+              <p class="estrelas" aria-label="5 estrelas">★★★★★</p>
+              <blockquote>Excelente atendimento, ambiente amplo e bem organizado e a sala de espera, essa sim é um show à parte. Não é todo dia que consigo cuidar de meu carro enquanto jogo uma partida de street fighter com minha filha. Nota MIL.</blockquote>
+              <p class="autor"><span class="avatar" aria-hidden="true">AX</span> Alex Xavier</p>
+            </li>
+          </ul>
+          <!-- a cópia é preenchida pelo JS (topgear-efeitos.js) para não repetir o texto aqui -->
+        </div>
+        <!-- Segunda fileira: frases curtas tiradas das MESMAS avaliações acima (nada inventado) -->
+        <div class="mural-fileira mural-volta">
+          <ul class="mural-trilho mural-frases" aria-label="Trechos das avaliações">
+            <li>“No final ainda peguei o carro lavado.” <small>Cristian D.</small></li>
+            <li>“Eu não troco por nada!” <small>Christiane P.</small></li>
+            <li>“A sala de espera, essa sim é um show à parte.” <small>Alex X.</small></li>
+            <li>“Colocaram alguns vídeos do que estavam executando e isso é sensacional.” <small>Cristian D.</small></li>
+            <li>“Acompanhamento em tempo real de tudo que está acontecendo em seu veículo.” <small>Christiane P.</small></li>
+            <li>“Nota MIL.” <small>Alex X.</small></li>
+          </ul>
         </div>
       </div>
 
@@ -351,6 +436,27 @@
 
     <!-- ===================== AUTO SOCORRO ===================== -->
     <section class="socorro">
+      <!-- O guincho da Top puxando um carro: atravessa a parte de baixo da seção conforme a pessoa rola.
+           As rodas giram junto (variável --progresso, que o topgear-efeitos.js atualiza) -->
+      <svg class="guincho" viewBox="0 0 520 140" aria-hidden="true">
+        <!-- Carro rebocado, com a frente levantada -->
+        <g class="guincho-carro" transform="rotate(-7 220 100)">
+          <path d="M30 100 L30 82 Q32 72 48 70 L80 66 Q100 46 130 44 L170 44 Q192 46 205 66 L215 70 Q220 74 220 84 L220 100 Z" fill="#13314f"/>
+          <path d="M92 66 Q108 52 130 50 L146 50 L146 66 Z M154 50 L168 50 Q186 52 196 66 L154 66 Z" fill="#cfe0f2"/>
+          <g class="guincho-roda"><circle cx="65" cy="102" r="16" fill="#23202b"/><circle cx="65" cy="102" r="7" fill="#c9ced6"/><path d="M65 88 L65 116 M51 102 L79 102" stroke="#23202b" stroke-width="3"/></g>
+          <g class="guincho-roda"><circle cx="185" cy="102" r="16" fill="#23202b"/><circle cx="185" cy="102" r="7" fill="#c9ced6"/><path d="M185 88 L185 116 M171 102 L199 102" stroke="#23202b" stroke-width="3"/></g>
+        </g>
+        <!-- Braço do reboque -->
+        <path d="M222 92 L262 84" stroke="#e8dccb" stroke-width="6" stroke-linecap="round"/>
+        <!-- Guincho -->
+        <rect x="255" y="66" width="175" height="30" rx="4" fill="#b3202a"/>
+        <path d="M420 96 L420 40 Q422 30 432 30 L470 30 Q480 30 488 44 L505 70 Q512 74 512 84 L512 96 Z" fill="#b3202a"/>
+        <path d="M432 38 L466 38 L482 64 L432 64 Z" fill="#cfe0f2"/>
+        <rect x="440" y="23" width="24" height="7" rx="3" fill="#ffb020" class="guincho-giroflex"/>
+        <text x="342" y="87" text-anchor="middle" fill="#fff" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="700" font-size="17">TopGear · Socorro</text>
+        <g class="guincho-roda"><circle cx="295" cy="100" r="18" fill="#23202b"/><circle cx="295" cy="100" r="8" fill="#c9ced6"/><path d="M295 84 L295 116 M279 100 L311 100" stroke="#23202b" stroke-width="3"/></g>
+        <g class="guincho-roda"><circle cx="472" cy="100" r="18" fill="#23202b"/><circle cx="472" cy="100" r="8" fill="#c9ced6"/><path d="M472 84 L472 116 M456 100 L488 100" stroke="#23202b" stroke-width="3"/></g>
+      </svg>
       <img class="socorro-fundo" src="img/topgear/garagem-escura.jpg" alt="" width="703" height="547" loading="lazy">
       <div class="socorro-texto" data-revelar>
         <p class="etiqueta etiqueta-clara">Auto Socorro</p>
