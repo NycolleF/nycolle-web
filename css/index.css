@@ -643,23 +643,25 @@ main > section > h2 + p {
   align-items: center;
 }
 
-.video-espaco {
-  display: grid;
-  place-items: center;     /* centraliza o conteúdo na horizontal e na vertical */
-  align-content: center;
-  gap: 12px;
-  aspect-ratio: 16 / 9;    /* formato de vídeo */
-  border-radius: var(--raio);
-  background: linear-gradient(135deg, #3a2240, var(--cor-marca));
-  color: #f3dce6;
-  text-align: center;
-  padding: 16px;
+/* O vídeo é em pé (formato de celular): fica numa "moldura" escura de cantos redondos */
+.video-apresentacao {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 340px);
+  margin: 0;
+  overflow: hidden;
+  border: 8px solid #23202b;
+  border-radius: 34px;
+  background: #0d0b10;
   box-shadow: var(--sombra);
 }
 
-.video-espaco p {
-  margin: 0;
-  font-size: 0.9rem;
+.video-apresentacao video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #0d0b10;
 }
 
 /* Botão de "play" redondo no meio */
@@ -675,6 +677,23 @@ main > section > h2 + p {
   font-size: 1.4rem;
 }
 
+/* O play grande fica no meio da capa; o JS põe a classe "tocando" na moldura e ele some */
+.play-video {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 76px;
+  height: 76px;
+  border: 0;
+  transform: translate(-50%, -50%);
+  font-size: 1.6rem;
+  cursor: pointer;
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.25);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.play-video:hover { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 0 0 14px rgba(255, 255, 255, 0.3); }
+.video-apresentacao.tocando .play-video { display: none; }
+
 .video-texto p {
   font-size: 1.1rem;
   color: var(--cor-texto-suave);
@@ -682,7 +701,8 @@ main > section > h2 + p {
 
 @media (min-width: 800px) {
   .video-grade {
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(280px, 340px) 1fr;
+    gap: 56px;
   }
 }
 

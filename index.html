@@ -281,11 +281,21 @@
       <p class="sobre">Quem faz</p>
       <h2>Prazer, eu sou a <em>Nycolle</em></h2>
       <div class="video-grade">
-        <!-- Espaço reservado. Quando você gravar o vídeo (30 a 60 s), ele entra aqui -->
-        <div class="video-espaco">
-          <span class="play" aria-hidden="true">▶</span>
-          <p>[Vídeo de apresentação aqui: 30 a 60 segundos]</p>
-        </div>
+        <!-- Vídeo de apresentação (em pé, como de celular, 25 s).
+             poster = a "capa" que aparece antes do play.
+             preload="none" = o vídeo só baixa quando a pessoa der play (a página abre mais rápido).
+             playsinline = no iPhone toca dentro da página, sem abrir em tela cheia -->
+        <figure class="video-apresentacao">
+          <video controls playsinline preload="none" width="1080" height="1920"
+                 poster="img/apresentacao-capa.jpg"
+                 aria-label="Vídeo de apresentação da Nycolle, da Nyweb">
+            <source src="video/apresentacao.mp4" type="video/mp4">
+            <!-- Aparece só se o navegador não conseguir tocar o vídeo -->
+            <a href="video/apresentacao.mp4">Assistir ao vídeo de apresentação</a>
+          </video>
+          <!-- Botão grande de play por cima da capa. O JS esconde ele quando o vídeo começa -->
+          <button class="play play-video" type="button" aria-label="Assistir ao vídeo de apresentação">▶</button>
+        </figure>
         <div class="video-texto">
           <p>Sou de Rio Grande e trabalho todo dia com vendas e atendimento pelo WhatsApp. Sei o que faz um cliente parar, confiar e chamar.</p>
           <p>Por isso os meus sites são diretos: mostram o que você faz, quanto custa e levam o cliente até a sua conversa em um toque.</p>

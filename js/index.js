@@ -140,3 +140,16 @@ if (!reduzirMovimento && 'IntersectionObserver' in window) {
     vigia.observe(bloco);
   });
 }
+
+
+/* ---------- VÍDEO DE APRESENTAÇÃO ----------
+   O botão grande de play começa o vídeo. Quando o vídeo toca, o botão some
+   (e os controles normais do vídeo ficam para pausar, volume e tela cheia) */
+const molduraVideo = document.querySelector('.video-apresentacao');
+if (molduraVideo) {
+  const video = molduraVideo.querySelector('video');
+  molduraVideo.querySelector('.play-video').addEventListener('click', function () {
+    video.play();
+  });
+  video.addEventListener('play', function () { molduraVideo.classList.add('tocando'); });
+}
