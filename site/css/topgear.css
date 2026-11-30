@@ -2202,3 +2202,6 @@ figure.frase-cliente {
   .scanner-mira { animation: none; }
   .scanner-linha { display: none; }
 }
+
+/* Espaço Top: a foto da sala é em pé; enquadra o canto de cima à esquerda, onde está o fliperama */
+.topo-pagina-foto img[src*="sala-espera"] { object-position: 0% 12%; }
