@@ -115,6 +115,40 @@
   <!-- <main> = o conteúdo principal. Só existe um por página -->
   <main>
 
+    <!-- ===================== 1B. ABERTURA CINEMATOGRÁFICA ===================== -->
+    <!-- Um vídeo (feito com IA) que "toca" conforme a pessoa rola a página.
+         Não é um <video>: são 144 fotos (quadros) do vídeo, e o JavaScript desenha
+         no <canvas> a foto que corresponde a quanto a pessoa já rolou.
+         Por isso dá para ir para a frente e para trás, como se a rolagem fosse o "play".
+         A seção é bem alta e o "palco" fica grudado na tela (sticky) enquanto ela passa.
+         Os 3 textos (data-de / data-ate) aparecem em cada terço do vídeo:
+         o rascunho, o notebook e o celular.
+         Sem JavaScript ou com "menos movimento": aparece a última foto, parada, com os textos. -->
+    <section class="cine" aria-label="Do rascunho ao cliente no seu WhatsApp">
+      <div class="cine-palco">
+        <!-- A foto de capa: aparece enquanto o canvas não está pronto (e sem JavaScript) -->
+        <img class="cine-capa" src="img/abertura/desktop/f_0001.webp" alt="" width="1600" height="900">
+        <canvas class="cine-canvas" aria-hidden="true"></canvas>
+        <div class="cine-veu" aria-hidden="true"></div>
+
+        <div class="cine-momentos">
+          <div class="momento" data-de="0" data-ate="0.3">
+            <p class="sobre">Do rascunho</p>
+            <p class="momento-titulo">Todo bom negócio começa com <em>uma ideia</em>.</p>
+          </div>
+          <!-- O terceiro momento ("o cliente chama no WhatsApp") agora é o próprio topo logo abaixo:
+               o vídeo termina no celular e "derrete" direto no título principal, sem repetir a ideia -->
+          <div class="momento" data-de="0.36" data-ate="0.78">
+            <p class="sobre">Ao site</p>
+            <p class="momento-titulo">Eu transformo a sua em um site <em>bonito e rápido</em>.</p>
+          </div>
+        </div>
+
+        <!-- Dica de "role para baixo", que some assim que a pessoa começa a rolar -->
+        <p class="cine-dica" aria-hidden="true">Role para ver <span>↓</span></p>
+      </div>
+    </section>
+
     <!-- ===================== 2. HERO ===================== -->
     <!-- "Hero" (herói, em inglês) é o nome que se dá à primeira área grande da página -->
     <section class="hero" id="topo">
@@ -216,50 +250,64 @@
 
     <!-- ===================== 3B. SITES NO AR ===================== -->
     <!-- Trabalhos de verdade, de clientes reais. A imagem é um print do início de cada site -->
-    <!-- ===== O MOMENTO "UAU": UM SITE SE MONTANDO ENQUANTO A PESSOA ROLA =====
+    <!-- ===== O MOMENTO "UAU": UM SITE SENDO CRIADO ENQUANTO A PESSOA ROLA =====
          A seção é bem alta, e o "palco" fica grudado na tela (sticky) enquanto ela passa.
-         O JavaScript mede quanto da seção já foi rolado e acende uma etapa por vez:
-         o texto grande da esquerda troca e um pedaço do site aparece no celular.
-         Sem JavaScript (ou com "menos movimento"), tudo aparece pronto, de uma vez.
-         O site dentro do celular é o modelo do salão (Studio Aurora), com os preços dele -->
+         O JavaScript mede quanto da seção já foi rolado e avança uma fase por vez:
+         0 rascunho cinza → 1 cores e textos sendo digitados → 2 a foto → 3 preços e botão → 4 a mensagem chega.
+         Os botões "Escolha o seu negócio" trocam o site que está sendo montado
+         (os textos, preços, cores e fotos de cada negócio ficam no index.js, item 14).
+         Sem JavaScript (ou com "menos movimento"), o site do salão aparece pronto, de uma vez. -->
     <section class="montagem" id="montagem" aria-label="Como o seu site fica pronto">
       <div class="montagem-palco">
         <div class="montagem-textos">
           <p class="sobre">Do zero ao WhatsApp</p>
           <ol class="etapas">
-            <li data-etapa="0"><span class="etapa-num">01</span> Começa pelo <em>seu nome</em>.</li>
-            <li data-etapa="1"><span class="etapa-num">02</span> Uma foto que <em>vende</em>.</li>
-            <li data-etapa="2"><span class="etapa-num">03</span> Serviços e preços, <em>claros</em>.</li>
-            <li data-etapa="3"><span class="etapa-num">04</span> Um botão direto pro seu <em>WhatsApp</em>.</li>
+            <li data-etapa="0"><span class="etapa-num">01</span> Começa no <em>rascunho</em>.</li>
+            <li data-etapa="1"><span class="etapa-num">02</span> Ganha as cores e o <em>seu nome</em>.</li>
+            <li data-etapa="2"><span class="etapa-num">03</span> Uma foto que <em>vende</em>.</li>
+            <li data-etapa="3"><span class="etapa-num">04</span> Preços claros e um botão pro <em>WhatsApp</em>.</li>
             <li data-etapa="4"><span class="etapa-num">05</span> E o cliente <em>te chama</em>.</li>
           </ol>
           <div class="montagem-barra" aria-hidden="true"><i></i></div>
+
+          <!-- Escolha do negócio: só aparece com JavaScript (classe so-js) -->
+          <div class="montagem-escolha so-js" role="group" aria-label="Escolha um tipo de negócio para ver o site sendo montado">
+            <p>Veja com o seu negócio:</p>
+            <button type="button" aria-pressed="true" data-negocio="salao">💇 Salão</button>
+            <button type="button" aria-pressed="false" data-negocio="padaria">🥖 Padaria</button>
+            <button type="button" aria-pressed="false" data-negocio="oficina">🔧 Oficina</button>
+            <button type="button" aria-pressed="false" data-negocio="petshop">🐾 Pet shop</button>
+          </div>
         </div>
 
         <div class="montagem-cena" aria-hidden="true">
           <div class="mini-celular">
-            <div class="mini-tela">
-              <div class="mini-bloco mini-menu" data-bloco="0">
-                <strong>Studio Aurora</strong><span>☰</span>
+            <span class="mini-ilha"></span>
+            <div class="mini-tela" data-fase="4">
+              <div class="mini-bloco mini-menu">
+                <strong data-campo="nome">Studio Aurora</strong><span>☰</span>
               </div>
-              <div class="mini-bloco mini-titulo" data-bloco="0">
-                <small>Salão de beleza · Rio Grande</small>
-                <p>Seu cabelo do jeito <em>que você sonhou</em></p>
+              <div class="mini-bloco mini-titulo">
+                <small data-campo="sub">Salão de beleza · Rio Grande</small>
+                <p><span data-campo="titulo">Seu cabelo do jeito</span> <em data-campo="destaque">que você sonhou</em></p>
               </div>
-              <div class="mini-bloco mini-foto" data-bloco="1"><span>✂︎</span></div>
-              <div class="mini-bloco mini-precos" data-bloco="2">
-                <p><span>Corte feminino</span><b>R$ 60</b></p>
-                <p><span>Escova</span><b>R$ 45</b></p>
-                <p><span>Mão e pé</span><b>R$ 60</b></p>
+              <div class="mini-bloco mini-foto">
+                <img data-campo="foto" src="img/montagem/salao.webp" alt="" width="640" height="640" loading="lazy">
               </div>
-              <div class="mini-bloco mini-botao" data-bloco="3">💬 Agendar pelo WhatsApp</div>
+              <div class="mini-bloco mini-precos">
+                <p><span data-campo="p0">Corte feminino</span><b data-campo="v0">R$ 60</b></p>
+                <p><span data-campo="p1">Escova</span><b data-campo="v1">R$ 45</b></p>
+                <p><span data-campo="p2">Mão e pé</span><b data-campo="v2">R$ 60</b></p>
+              </div>
+              <div class="mini-bloco mini-botao">💬 <span data-campo="botao">Agendar pelo WhatsApp</span></div>
             </div>
+            <span class="mini-reflexo"></span>
           </div>
-          <div class="mini-notificacao" data-bloco="4">
+          <div class="mini-notificacao">
             <span class="notif-icone">💬</span>
             <div>
               <p class="notif-topo"><strong>Nova mensagem</strong> · agora</p>
-              <p class="notif-texto">Oi! Vi o site. Tem horário pra escova no sábado?</p>
+              <p class="notif-texto" data-campo="msg">Oi! Vi o site. Tem horário pra escova no sábado?</p>
             </div>
           </div>
         </div>
@@ -279,7 +327,7 @@
           <div class="trabalho-texto">
             <p class="trabalho-tipo">Centro automotivo · Rio Grande</p>
             <h3>TopGear Centro Automotivo</h3>
-            <p>Um site de 5 páginas com cara de oficina de família: a história dos sócios, os serviços, a sala de espera com fliperama, vídeos do Instagram e agendamento direto pelo WhatsApp.</p>
+            <p>Um site de 5 páginas com abertura de cinema: a câmera entra na oficina conforme a pessoa rola. Tem a história dos sócios, os serviços, a sala de espera com fliperama e agendamento direto pelo WhatsApp.</p>
             <a class="link-trabalho" href="topgear.html">Ver o site →</a>
           </div>
         </article>
@@ -471,34 +519,31 @@
     <section id="por-que">
       <p class="sobre">Diferenciais</p>
       <h2>Por que fazer comigo</h2>
-      <div class="cartoes">
-        <!-- O emoji dentro de .icone vira um "selinho" redondo no CSS -->
-        <article class="cartao">
-          <span class="icone" aria-hidden="true">💬</span>
+      <!-- Sem cartões: três colunas abertas, separadas só por uma linha fina em cima -->
+      <ol class="diferenciais">
+        <li>
           <h3>Eu entendo de vender</h3>
           <p>Trabalho todo dia com vendas e atendimento pelo WhatsApp. Sei o que faz o cliente chamar.</p>
-        </article>
-        <article class="cartao">
-          <span class="icone" aria-hidden="true">📱</span>
+        </li>
+        <li>
           <h3>Feito para celular</h3>
           <p>A maioria dos seus clientes vai abrir o site pelo celular. Ele é pensado para isso desde o início.</p>
-        </article>
-        <article class="cartao">
-          <span class="icone" aria-hidden="true">🤝</span>
+        </li>
+        <li>
           <h3>Preço fechado</h3>
           <p>Você sabe quanto vai pagar antes de começar.</p>
-        </article>
-      </div>
+        </li>
+      </ol>
 
       <!-- Antes aqui tinha a lista de ferramentas (HTML, CSS...). O dono do negócio não sabe
            o que é isso, então agora mostramos o que ele GANHA, em palavras do dia a dia -->
       <h3>Todo site que eu faço vem com</h3>
       <ul class="tecnologias">
-        <li>⚡ Abre rápido no celular</li>
-        <li>🔎 Preparado para aparecer no Google</li>
-        <li>🔒 Endereço seguro, com cadeado</li>
-        <li>💬 Botão direto para o seu WhatsApp</li>
-        <li>🏠 Hospedagem sem mensalidade</li>
+        <li>Abre rápido no celular</li>
+        <li>Preparado para aparecer no Google</li>
+        <li>Endereço seguro, com cadeado</li>
+        <li>Botão direto para o seu WhatsApp</li>
+        <li>Hospedagem sem mensalidade</li>
       </ul>
     </section>
 

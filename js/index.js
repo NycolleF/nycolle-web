@@ -114,7 +114,7 @@ ligarRelogio();
    aí ganha a classe "visivel" e sobe suavemente */
 const blocos = document.querySelectorAll(
   // (os títulos h2 não entram aqui: eles têm o efeito próprio "palavra por palavra", no item 7)
-  'main > section:not(.hero):not(.faixa) > :is(.sobre, h2 + p),.trabalho, .cartao, .passos li, #perguntas details, .video-grade'
+  'main > section:not(.hero):not(.faixa) > :is(.sobre, h2 + p),.trabalho, .cartao, .passos li, .diferenciais li, .tecnologias, #perguntas details, .video-grade'
 );
 
 if (!reduzirMovimento && 'IntersectionObserver' in window) {
@@ -134,7 +134,7 @@ if (!reduzirMovimento && 'IntersectionObserver' in window) {
     // Cartões lado a lado aparecem um pouquinho depois do outro (efeito "cascata")
     const irmaos = Array.from(bloco.parentElement.children);
     const posicao = irmaos.indexOf(bloco);
-    if (bloco.matches('.cartao, .passos li')) {
+    if (bloco.matches('.cartao, .passos li, .diferenciais li')) {
       bloco.style.transitionDelay = (posicao * 0.08) + 's';
     }
     bloco.classList.add('revelar');
@@ -289,7 +289,8 @@ if (!reduzirMovimento && 'IntersectionObserver' in window) {
    O cartão gira um pouquinho em 3D para o lado do mouse,
    e uma luz (o "brilho") segue a ponta do mouse por cima dele */
 if (temMouse && !reduzirMovimento) {
-  document.querySelectorAll('.cartao, .trabalho-print').forEach(function (cartao) {
+  // Só nas imagens (prints): os pacotes e diferenciais não são mais cartões
+  document.querySelectorAll('.trabalho-print, #modelos .previa').forEach(function (cartao) {
     const brilho = document.createElement('span');
     brilho.className = 'brilho';
     brilho.setAttribute('aria-hidden', 'true');
@@ -474,55 +475,321 @@ if (!reduzirMovimento && document.body.animate) {
 
 
 
-/* ---------- 14. O SITE QUE SE MONTA AO ROLAR ----------
+/* ---------- 14. O SITE QUE É CRIADO AO ROLAR ----------
    A seção .montagem é alta (5 telas). Enquanto ela passa, o "palco" fica parado na tela.
-   A cada 1/5 do caminho, acende a próxima etapa: o texto da esquerda troca
-   e o pedaço do site com o mesmo número aparece dentro do celular.
+   A cada 1/5 do caminho, avança uma fase da criação do site dentro do celular:
+     0 rascunho cinza → 1 cores, nome e título sendo digitados → 2 a foto
+     → 3 preços e botão → 4 a mensagem do cliente chega.
+   Os botões "Veja com o seu negócio" trocam o site que está sendo criado.
    Funciona igual no celular, porque depende só da rolagem (não do mouse) */
+
+// Os sites de exemplo. Para mudar um texto, preço, cor ou foto, é só mexer aqui
+const NEGOCIOS = {
+  salao: {
+    nome: 'Studio Aurora', sub: 'Salão de beleza · Rio Grande',
+    titulo: 'Seu cabelo do jeito', destaque: 'que você sonhou',
+    foto: 'img/montagem/salao.webp',
+    precos: [['Corte feminino', 'R$ 60'], ['Escova', 'R$ 45'], ['Mão e pé', 'R$ 60']],
+    botao: 'Agendar pelo WhatsApp',
+    msg: 'Oi! Vi o site. Tem horário pra escova no sábado?',
+    cores: { fundo: '#fff8f6', cor: '#a8325e', texto: '#2b2228', suave: '#7a6b73' }
+  },
+  padaria: {
+    nome: 'Forno da Vila', sub: 'Padaria e confeitaria · Rio Grande',
+    titulo: 'Pão quentinho', destaque: 'saindo do forno',
+    foto: 'img/montagem/padaria.webp',
+    precos: [['Pão francês (kg)', 'R$ 18'], ['Cuca de uva', 'R$ 32'], ['Bolo de festa', 'R$ 90']],
+    botao: 'Fazer pedido no WhatsApp',
+    msg: '10 pães e 1 cuca de uva, para buscar às 17h 🥖',
+    cores: { fundo: '#f8f1e5', cor: '#9a4a1c', texto: '#33200f', suave: '#6d5643' }
+  },
+  oficina: {
+    nome: 'Garagem Sul', sub: 'Mecânica e revisão · Rio Grande',
+    titulo: 'Seu carro em', destaque: 'boas mãos',
+    foto: 'img/montagem/oficina.webp',
+    precos: [['Troca de óleo', 'R$ 120'], ['Alinhamento', 'R$ 80'], ['Revisão completa', 'R$ 350']],
+    botao: 'Agendar revisão',
+    msg: 'Oi! Dá para revisar o carro amanhã de manhã?',
+    cores: { fundo: '#f4f5f7', cor: '#c0392b', texto: '#1d2026', suave: '#5c6370' }
+  },
+  petshop: {
+    nome: 'Amigo Fiel', sub: 'Rações e pet shop · Rio Grande',
+    titulo: 'Tudo para o seu', destaque: 'melhor amigo',
+    foto: 'img/montagem/petshop.webp',
+    precos: [['Ração 15 kg', 'R$ 189'], ['Banho e tosa', 'R$ 70'], ['Entrega no bairro', 'Grátis']],
+    botao: 'Pedir pelo WhatsApp',
+    msg: 'Oi! Vocês entregam ração no Cassino hoje?',
+    cores: { fundo: '#fffaf0', cor: '#c2551a', texto: '#2b2118', suave: '#6b5a4a' }
+  }
+};
+
 const montagem = document.querySelector('.montagem');
-if (montagem && !reduzirMovimento) {
-  montagem.classList.add('montagem-ativa');   // só com esta classe o CSS esconde os blocos e gruda o palco
+if (montagem) {
+  const miniCelular = montagem.querySelector('.mini-celular');
+  const miniTela = montagem.querySelector('.mini-tela');
+  const campo = function (nome) { return montagem.querySelector('[data-campo="' + nome + '"]'); };
+  const botoesNegocio = montagem.querySelectorAll('[data-negocio]');
+  let negocio = NEGOCIOS.salao;
+  let fase = -1;             // em que fase da criação o celular está (-1 = tela vazia)
+  let digitacao = 0;         // número da digitação atual: se mudar, a anterior para
 
-  const etapas = montagem.querySelectorAll('[data-etapa]');
-  const blocosMontagem = montagem.querySelectorAll('[data-bloco]');
-  const barra = montagem.querySelector('.montagem-barra i');
-  const TOTAL = etapas.length;
-  let etapaAtual = -1;
-  let pedido = false;
-
-  function medirMontagem() {
-    pedido = false;
-    const caixa = montagem.getBoundingClientRect();
-    const caminho = caixa.height - window.innerHeight;          // quanto dá para rolar dentro da seção
-    const andou = Math.min(Math.max(-caixa.top, 0), caminho);   // quanto já rolou (entre 0 e o caminho)
-    const progresso = caminho > 0 ? andou / caminho : 1;        // de 0 a 1
-
-    barra.style.transform = 'scaleX(' + progresso + ')';
-
-    // A primeira etapa já aparece quando o palco encosta no topo; a última, um pouco antes do fim
-    const etapa = Math.min(TOTAL - 1, Math.floor(progresso * TOTAL * 1.05));
-    if (etapa === etapaAtual) return;
-    etapaAtual = etapa;
-
-    etapas.forEach(function (el) {
-      const n = Number(el.dataset.etapa);
-      el.classList.toggle('ativa', n === etapa);
-      el.classList.toggle('feita', n < etapa);
+  // Coloca no celular os textos, a foto e as cores do negócio escolhido
+  function preencher(n) {
+    negocio = n;
+    campo('nome').textContent = n.nome;
+    campo('sub').textContent = n.sub;
+    campo('titulo').textContent = n.titulo;
+    campo('destaque').textContent = n.destaque;
+    campo('foto').src = n.foto;
+    n.precos.forEach(function (item, i) {
+      campo('p' + i).textContent = item[0];
+      campo('v' + i).textContent = item[1];
     });
-    blocosMontagem.forEach(function (el) {
-      el.classList.toggle('montado', Number(el.dataset.bloco) <= etapa);
-    });
-    montagem.dataset.etapa = etapa;   // o CSS usa isso para, no fim, fazer o celular "vibrar"
+    campo('botao').textContent = n.botao;
+    campo('msg').textContent = n.msg;
+    miniCelular.style.setProperty('--m-fundo', n.cores.fundo);
+    miniCelular.style.setProperty('--m-cor', n.cores.cor);
+    miniCelular.style.setProperty('--m-texto', n.cores.texto);
+    miniCelular.style.setProperty('--m-suave', n.cores.suave);
   }
 
-  // requestAnimationFrame: mede no máximo uma vez por quadro, mesmo rolando rápido
-  function pedirMedida() {
-    if (!pedido) {
-      pedido = true;
-      requestAnimationFrame(medirMontagem);
+  // Digita o nome e o título letra por letra, com o cursor piscando
+  function digitar() {
+    const esta = ++digitacao;
+    const partes = [
+      [campo('nome'), negocio.nome],
+      [campo('titulo'), negocio.titulo],
+      [campo('destaque'), negocio.destaque]
+    ];
+    partes.forEach(function (p) { p[0].textContent = ''; });
+    let parte = 0, letra = 0;
+    (function proximaLetra() {
+      if (esta !== digitacao) return;              // começou outra digitação: esta para
+      if (parte >= partes.length) return;
+      const el = partes[parte][0], texto = partes[parte][1];
+      el.classList.add('digitando');
+      letra++;
+      el.textContent = texto.slice(0, letra);
+      if (letra >= texto.length) {                 // terminou esta parte: passa para a próxima
+        el.classList.remove('digitando');
+        parte++;
+        letra = 0;
+      }
+      setTimeout(proximaLetra, 38);
+    })();
+  }
+
+  // Termina a digitação na hora (texto completo), por exemplo ao voltar a rolagem
+  function pararDigitacao() {
+    digitacao++;
+    montagem.querySelectorAll('.digitando').forEach(function (el) { el.classList.remove('digitando'); });
+    campo('nome').textContent = negocio.nome;
+    campo('titulo').textContent = negocio.titulo;
+    campo('destaque').textContent = negocio.destaque;
+  }
+
+  // Os botões "Salão / Padaria / Oficina / Pet shop"
+  botoesNegocio.forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      botoesNegocio.forEach(function (b) { b.setAttribute('aria-pressed', String(b === botao)); });
+      preencher(NEGOCIOS[botao.dataset.negocio]);
+      reiniciarAnimacao(miniTela, 'trocando');
+      if (fase >= 1 && !reduzirMovimento) digitar();
+    });
+  });
+
+  if (!reduzirMovimento) {
+    montagem.classList.add('montagem-ativa');   // só com esta classe o CSS esconde os blocos e gruda o palco
+
+    const etapas = montagem.querySelectorAll('[data-etapa]');
+    const barra = montagem.querySelector('.montagem-barra i');
+    const TOTAL = etapas.length;
+    let pedido = false;
+    let mouseX = 0, mouseY = 0;   // de -1 a 1: onde está o mouse em relação ao meio do celular
+    let progressoAtual = 0;
+
+    // O celular começa virado de lado e vai ficando de frente conforme a criação avança.
+    // O mouse (no computador) inclina mais um pouquinho
+    function girarCelular() {
+      const resta = 1 - Math.min(1, progressoAtual / 0.55);   // 1 no começo, 0 a partir de 55%
+      miniCelular.style.setProperty('--giro-y', (-24 * resta + mouseX * 10) + 'deg');
+      miniCelular.style.setProperty('--giro-x', (8 * resta - mouseY * 8) + 'deg');
+      miniCelular.style.setProperty('--giro-z', (-3 * resta) + 'deg');
     }
+
+    function mudarFase(nova) {
+      if (nova === fase) return;
+      const anterior = fase;
+      fase = nova;
+      // Classes somadas: na fase 2 a tela tem "f0 f1 f2"
+      for (let f = 0; f <= 4; f++) miniTela.classList.toggle('f' + f, f <= fase);
+      if (fase >= 1 && anterior < 1) digitar();        // chegou nas cores: digita o nome e o título
+      else if (fase < 1) pararDigitacao();
+    }
+
+    function medirMontagem() {
+      pedido = false;
+      const caixa = montagem.getBoundingClientRect();
+      const caminho = caixa.height - window.innerHeight;          // quanto dá para rolar dentro da seção
+      const andou = Math.min(Math.max(-caixa.top, 0), caminho);   // quanto já rolou (entre 0 e o caminho)
+      const progresso = caminho > 0 ? andou / caminho : 1;        // de 0 a 1
+      progressoAtual = progresso;
+
+      barra.style.transform = 'scaleX(' + progresso + ')';
+      girarCelular();
+
+      // Enquanto a seção ainda está chegando na tela, o celular fica em branco (fase -1);
+      // a primeira fase começa quando o palco encosta no topo; a última, um pouco antes do fim
+      const etapa = Math.min(TOTAL - 1, Math.floor(progresso * TOTAL * 1.05));
+      mudarFase(caixa.top > window.innerHeight * 0.25 ? -1 : etapa);
+
+      etapas.forEach(function (el) {
+        const n = Number(el.dataset.etapa);
+        el.classList.toggle('ativa', n === etapa);
+        el.classList.toggle('feita', n < etapa);
+      });
+      montagem.dataset.etapa = fase;   // o CSS usa isso para, no fim, mostrar a mensagem e "vibrar" o celular
+    }
+
+    // requestAnimationFrame: mede no máximo uma vez por quadro, mesmo rolando rápido
+    function pedirMedida() {
+      if (!pedido) {
+        pedido = true;
+        requestAnimationFrame(medirMontagem);
+      }
+    }
+    window.addEventListener('scroll', pedirMedida, { passive: true });
+    window.addEventListener('resize', pedirMedida);
+
+    if (temMouse) {
+      const cena = montagem.querySelector('.montagem-palco');
+      cena.addEventListener('mousemove', function (e) {
+        const c = miniCelular.getBoundingClientRect();
+        mouseX = Math.max(-1, Math.min(1, (e.clientX - (c.left + c.width / 2)) / (window.innerWidth / 2)));
+        mouseY = Math.max(-1, Math.min(1, (e.clientY - (c.top + c.height / 2)) / (window.innerHeight / 2)));
+        girarCelular();
+      });
+      cena.addEventListener('mouseleave', function () {
+        mouseX = 0;
+        mouseY = 0;
+        girarCelular();
+      });
+    }
+
+    medirMontagem();
   }
-  window.addEventListener('scroll', pedirMedida, { passive: true });
-  window.addEventListener('resize', pedirMedida);
-  medirMontagem();
+}
+
+
+/* ---------- 15. ABERTURA CINEMATOGRÁFICA: O VÍDEO QUE ANDA COM A ROLAGEM ----------
+   O vídeo foi cortado em 144 fotos (pasta img/abertura). Conforme a pessoa rola,
+   medimos quanto da seção .cine já passou (de 0 a 1) e desenhamos no <canvas>
+   a foto correspondente. Rolou para cima? O vídeo volta.
+   No celular usamos as fotos da pasta "mobile", menores e mais leves */
+const cine = document.querySelector('.cine');
+if (cine && !reduzirMovimento) {
+  const canvas = cine.querySelector('.cine-canvas');
+  const pincel = canvas.getContext('2d');
+  const TOTAL_QUADROS = 144;
+  const pasta = window.matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop';
+  // Quadro 7 -> "img/abertura/desktop/f_0007.webp" (padStart completa com zeros na frente)
+  const endereco = function (i) {
+    return 'img/abertura/' + pasta + '/f_' + String(i + 1).padStart(4, '0') + '.webp';
+  };
+  const quadros = new Array(TOTAL_QUADROS);
+  const momentos = cine.querySelectorAll('.momento');
+  let alvoQuadro = 0;      // o quadro que a rolagem pede
+  let quadroAtual = 0;     // o quadro que está sendo mostrado (vai "chegando" no alvo, fica macio)
+  let desenhado = -1;      // o último quadro desenhado (para não redesenhar o mesmo)
+
+  cine.classList.add('cine-ativa');
+
+  function carregar(i) {
+    if (quadros[i]) return;
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = endereco(i);
+    img.onload = function () {
+      if (desenhado === -1) desenhar(Math.round(quadroAtual), true);
+    };
+    quadros[i] = img;
+  }
+
+  // Carrega em "passadas": 1 a cada 8 fotos, depois 1 a cada 4, a cada 2 e o resto.
+  // Assim o filme inteiro fica "rascunhado" logo, mesmo se a pessoa rolar rápido
+  const fila = [];
+  [8, 4, 2, 1].forEach(function (passo) {
+    for (let i = 0; i < TOTAL_QUADROS; i += passo) if (!fila.includes(i)) fila.push(i);
+  });
+  let posFila = 0;
+  (function lote() {
+    for (let n = 0; n < 6 && posFila < fila.length; n++) carregar(fila[posFila++]);
+    if (posFila < fila.length) setTimeout(lote, 40);
+  })();
+
+  function pronto(i) {
+    return quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
+  }
+  // Se a foto pedida ainda não chegou, usa a mais próxima que já chegou
+  function maisProximo(i) {
+    for (let d = 0; d < TOTAL_QUADROS; d++) {
+      if (i - d >= 0 && pronto(i - d)) return i - d;
+      if (i + d < TOTAL_QUADROS && pronto(i + d)) return i + d;
+    }
+    return -1;
+  }
+
+  function desenhar(i, forcar) {
+    const j = maisProximo(i);
+    if (j < 0 || (j === desenhado && !forcar)) return;
+    const img = quadros[j];
+    const cw = canvas.width, ch = canvas.height;
+    // "cover": aumenta a foto até cobrir o canvas inteiro e centraliza (corta o que sobra)
+    const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+    const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
+    // Na vertical, corta mais embaixo que em cima (0.35 em vez de 0.5):
+    // o texto já cobre a parte de baixo, e assim o topo do celular aparece inteiro
+    pincel.drawImage(img, (cw - w) / 2, (ch - h) * 0.35, w, h);
+    // Primeira foto desenhada: o canvas aparece por cima da capa
+    if (desenhado === -1) cine.classList.add('pronto');
+    desenhado = j;
+  }
+
+  // O canvas tem o tamanho da tela (vezes a densidade da tela, para ficar nítido)
+  function ajustarCanvas() {
+    document.documentElement.style.setProperty('--altura-menu', menu.offsetHeight + 'px');
+    const densidade = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(canvas.clientWidth * densidade);
+    canvas.height = Math.round(canvas.clientHeight * densidade);
+    desenhar(Math.round(quadroAtual), true);
+  }
+
+  function progressoCine() {
+    // O palco gruda logo abaixo do menu: por isso descontamos a altura dele
+    const alturaMenu = menu.offsetHeight;
+    const caixa = cine.getBoundingClientRect();
+    const caminho = cine.offsetHeight - (window.innerHeight - alturaMenu);
+    return Math.min(1, Math.max(0, (alturaMenu - caixa.top) / (caminho || 1)));
+  }
+
+  function quadroCine() {
+    const p = progressoCine();
+    alvoQuadro = p * (TOTAL_QUADROS - 1);
+    quadroAtual = aproximar(quadroAtual, alvoQuadro, 0.18);
+    if (Math.abs(alvoQuadro - quadroAtual) < 0.05) quadroAtual = alvoQuadro;
+    desenhar(Math.round(quadroAtual));
+
+    // Acende o texto do trecho atual (data-de / data-ate, de 0 a 1)
+    const andou = quadroAtual / (TOTAL_QUADROS - 1);
+    momentos.forEach(function (m) {
+      const de = parseFloat(m.dataset.de), ate = parseFloat(m.dataset.ate);
+      m.classList.toggle('ativo', andou >= de && (andou < ate || ate >= 1));
+    });
+    cine.classList.toggle('andou', p > 0.02);
+    requestAnimationFrame(quadroCine);
+  }
+
+  window.addEventListener('resize', ajustarCanvas);
+  ajustarCanvas();
+  requestAnimationFrame(quadroCine);
 }
