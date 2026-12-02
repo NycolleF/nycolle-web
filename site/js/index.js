@@ -526,3 +526,117 @@ if (montagem && !reduzirMovimento) {
   window.addEventListener('resize', pedirMedida);
   medirMontagem();
 }
+
+
+/* ---------- 15. ABERTURA CINEMATOGRÁFICA: O VÍDEO QUE ANDA COM A ROLAGEM ----------
+   O vídeo foi cortado em 144 fotos (pasta img/abertura). Conforme a pessoa rola,
+   medimos quanto da seção .cine já passou (de 0 a 1) e desenhamos no <canvas>
+   a foto correspondente. Rolou para cima? O vídeo volta.
+   No celular usamos as fotos da pasta "mobile", menores e mais leves */
+const cine = document.querySelector('.cine');
+if (cine && !reduzirMovimento) {
+  const canvas = cine.querySelector('.cine-canvas');
+  const pincel = canvas.getContext('2d');
+  const TOTAL_QUADROS = 144;
+  const pasta = window.matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop';
+  // Quadro 7 -> "img/abertura/desktop/f_0007.webp" (padStart completa com zeros na frente)
+  const endereco = function (i) {
+    return 'img/abertura/' + pasta + '/f_' + String(i + 1).padStart(4, '0') + '.webp';
+  };
+  const quadros = new Array(TOTAL_QUADROS);
+  const momentos = cine.querySelectorAll('.momento');
+  let alvoQuadro = 0;      // o quadro que a rolagem pede
+  let quadroAtual = 0;     // o quadro que está sendo mostrado (vai "chegando" no alvo, fica macio)
+  let desenhado = -1;      // o último quadro desenhado (para não redesenhar o mesmo)
+
+  cine.classList.add('cine-ativa');
+
+  function carregar(i) {
+    if (quadros[i]) return;
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = endereco(i);
+    img.onload = function () {
+      if (desenhado === -1) desenhar(Math.round(quadroAtual), true);
+    };
+    quadros[i] = img;
+  }
+
+  // Carrega em "passadas": 1 a cada 8 fotos, depois 1 a cada 4, a cada 2 e o resto.
+  // Assim o filme inteiro fica "rascunhado" logo, mesmo se a pessoa rolar rápido
+  const fila = [];
+  [8, 4, 2, 1].forEach(function (passo) {
+    for (let i = 0; i < TOTAL_QUADROS; i += passo) if (!fila.includes(i)) fila.push(i);
+  });
+  let posFila = 0;
+  (function lote() {
+    for (let n = 0; n < 6 && posFila < fila.length; n++) carregar(fila[posFila++]);
+    if (posFila < fila.length) setTimeout(lote, 40);
+  })();
+
+  function pronto(i) {
+    return quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
+  }
+  // Se a foto pedida ainda não chegou, usa a mais próxima que já chegou
+  function maisProximo(i) {
+    for (let d = 0; d < TOTAL_QUADROS; d++) {
+      if (i - d >= 0 && pronto(i - d)) return i - d;
+      if (i + d < TOTAL_QUADROS && pronto(i + d)) return i + d;
+    }
+    return -1;
+  }
+
+  function desenhar(i, forcar) {
+    const j = maisProximo(i);
+    if (j < 0 || (j === desenhado && !forcar)) return;
+    const img = quadros[j];
+    const cw = canvas.width, ch = canvas.height;
+    // "cover": aumenta a foto até cobrir o canvas inteiro e centraliza (corta o que sobra)
+    const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+    const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
+    // Na vertical, corta mais embaixo que em cima (0.35 em vez de 0.5):
+    // o texto já cobre a parte de baixo, e assim o topo do celular aparece inteiro
+    pincel.drawImage(img, (cw - w) / 2, (ch - h) * 0.35, w, h);
+    // Primeira foto desenhada: o canvas aparece por cima da capa
+    if (desenhado === -1) cine.classList.add('pronto');
+    desenhado = j;
+  }
+
+  // O canvas tem o tamanho da tela (vezes a densidade da tela, para ficar nítido)
+  function ajustarCanvas() {
+    document.documentElement.style.setProperty('--altura-menu', menu.offsetHeight + 'px');
+    const densidade = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(canvas.clientWidth * densidade);
+    canvas.height = Math.round(canvas.clientHeight * densidade);
+    desenhar(Math.round(quadroAtual), true);
+  }
+
+  function progressoCine() {
+    // O palco gruda logo abaixo do menu: por isso descontamos a altura dele
+    const alturaMenu = menu.offsetHeight;
+    const caixa = cine.getBoundingClientRect();
+    const caminho = cine.offsetHeight - (window.innerHeight - alturaMenu);
+    return Math.min(1, Math.max(0, (alturaMenu - caixa.top) / (caminho || 1)));
+  }
+
+  function quadroCine() {
+    const p = progressoCine();
+    alvoQuadro = p * (TOTAL_QUADROS - 1);
+    quadroAtual = aproximar(quadroAtual, alvoQuadro, 0.18);
+    if (Math.abs(alvoQuadro - quadroAtual) < 0.05) quadroAtual = alvoQuadro;
+    desenhar(Math.round(quadroAtual));
+
+    // Acende o texto do trecho atual (data-de / data-ate, de 0 a 1)
+    const andou = quadroAtual / (TOTAL_QUADROS - 1);
+    momentos.forEach(function (m) {
+      const de = parseFloat(m.dataset.de), ate = parseFloat(m.dataset.ate);
+      m.classList.toggle('ativo', andou >= de && (andou < ate || ate >= 1));
+    });
+    cine.classList.toggle('andou', p > 0.02);
+    requestAnimationFrame(quadroCine);
+  }
+
+  window.addEventListener('resize', ajustarCanvas);
+  ajustarCanvas();
+  requestAnimationFrame(quadroCine);
+}

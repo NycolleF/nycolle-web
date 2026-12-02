@@ -1693,3 +1693,177 @@ html.lenis body {
     width: min(72vw, calc((100svh - 330px) * 0.47));
   }
 }
+
+
+/* =========================================================
+   ABERTURA CINEMATOGRÁFICA
+   O vídeo que anda com a rolagem (as fotos são desenhadas no <canvas> pelo index.js).
+   Sem a classe "cine-ativa" (sem JavaScript ou com "menos movimento"),
+   a seção vira uma foto parada com os três textos.
+   ========================================================= */
+main > section.cine {
+  padding: 0;          /* o vídeo vai de ponta a ponta, sem as margens das outras seções */
+  position: relative;
+}
+
+.cine-palco {
+  position: relative;
+  min-height: 100svh;  /* svh = altura da tela "de verdade" no celular (sem contar a barra do navegador) */
+  overflow: hidden;
+  background: var(--cor-fundo);
+  display: flex;
+  align-items: flex-end;
+}
+
+/* A capa e o canvas ocupam o palco inteiro, recortando o que sobrar ("cover") */
+.cine-capa,
+.cine-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cine-canvas {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.cine.pronto .cine-canvas { opacity: 1; }
+
+/* Véu creme embaixo: o texto sempre tem um fundo calmo para ser lido,
+   e o fim do vídeo "derrete" na cor do site */
+.cine-veu {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, var(--cor-fundo) 0%, rgba(251, 247, 242, 0.75) 18%, transparent 45%),
+    linear-gradient(to bottom, rgba(251, 247, 242, 0.5), transparent 20%);
+}
+
+/* ----- Os três textos ----- */
+.cine-momentos {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  gap: 16px;
+  padding: 0 max(16px, (100% - var(--largura-max)) / 2) 48px;
+}
+
+.momento {
+  max-width: 34rem;
+  padding: 22px 26px;
+  background: rgba(251, 247, 242, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 225, 217, 0.9);
+  border-radius: var(--raio);
+  box-shadow: 0 18px 50px rgba(35, 32, 43, 0.12);
+}
+
+.momento .sobre { margin-bottom: 6px; }
+
+.momento-titulo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 2.6vw + 0.9rem, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.momento-titulo em {
+  font-family: var(--fonte-enfeite);
+  font-weight: 400;
+  font-size: 1.15em;
+  letter-spacing: 0;
+  color: var(--cor-marca);
+}
+
+.momento-final .btn { margin-top: 18px; }
+
+.cine-dica { display: none; }
+
+/* ----- Com JavaScript: a seção fica alta e o palco gruda na tela ----- */
+.cine.cine-ativa {
+  height: 340vh;       /* quanto mais alto, mais devagar o vídeo anda */
+}
+
+.cine-ativa .cine-palco {
+  position: sticky;
+  /* gruda logo abaixo do menu (o index.js mede a altura do menu e guarda em --altura-menu) */
+  top: var(--altura-menu, 64px);
+  height: calc(100vh - var(--altura-menu, 64px));
+  height: calc(100svh - var(--altura-menu, 64px));
+  min-height: 0;
+}
+
+/* Os textos ficam um em cima do outro, e só o "ativo" aparece */
+.cine-ativa .cine-momentos {
+  grid-template-areas: "m";
+}
+
+.cine-ativa .momento {
+  grid-area: m;
+  align-self: end;
+  opacity: 0;
+  translate: 0 28px;
+  filter: blur(6px);
+  pointer-events: none;
+  transition: opacity 0.6s ease, translate 0.8s cubic-bezier(.2, .8, .2, 1), filter 0.6s ease;
+}
+
+.cine-ativa .momento.ativo {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+  pointer-events: auto;
+}
+
+.cine-ativa .cine-dica {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: max(16px, (100% - var(--largura-max)) / 2);
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cor-texto);
+  transition: opacity 0.4s;
+}
+
+.cine-dica span {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--cor-marca);
+  animation: dica-desce 1.4s ease-in-out infinite;
+}
+
+@keyframes dica-desce {
+  50% { translate: 0 6px; }
+}
+
+.cine.andou .cine-dica { opacity: 0; }
+
+@media (max-width: 760px) {
+  .cine.cine-ativa { height: 300vh; }
+  .cine-momentos { padding-bottom: 88px; }   /* espaço para o botão flutuante do WhatsApp não cobrir o texto */
+  .momento { padding: 18px 20px; }
+  .cine-ativa .cine-dica {
+    top: auto;
+    bottom: 50%;
+    right: 12px;
+  }
+}
+
+/* Sem animação: o canvas nunca aparece, fica só a capa */
+@media (prefers-reduced-motion: reduce) {
+  .cine-canvas { display: none; }
+}

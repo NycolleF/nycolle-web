@@ -115,6 +115,45 @@
   <!-- <main> = o conteúdo principal. Só existe um por página -->
   <main>
 
+    <!-- ===================== 1B. ABERTURA CINEMATOGRÁFICA ===================== -->
+    <!-- Um vídeo (feito com IA) que "toca" conforme a pessoa rola a página.
+         Não é um <video>: são 144 fotos (quadros) do vídeo, e o JavaScript desenha
+         no <canvas> a foto que corresponde a quanto a pessoa já rolou.
+         Por isso dá para ir para a frente e para trás, como se a rolagem fosse o "play".
+         A seção é bem alta e o "palco" fica grudado na tela (sticky) enquanto ela passa.
+         Os 3 textos (data-de / data-ate) aparecem em cada terço do vídeo:
+         o rascunho, o notebook e o celular.
+         Sem JavaScript ou com "menos movimento": aparece a última foto, parada, com os textos. -->
+    <section class="cine" aria-label="Do rascunho ao cliente no seu WhatsApp">
+      <div class="cine-palco">
+        <!-- A foto de capa: aparece enquanto o canvas não está pronto (e sem JavaScript) -->
+        <img class="cine-capa" src="img/abertura/desktop/f_0001.webp" alt="" width="1600" height="900">
+        <canvas class="cine-canvas" aria-hidden="true"></canvas>
+        <div class="cine-veu" aria-hidden="true"></div>
+
+        <div class="cine-momentos">
+          <div class="momento" data-de="0" data-ate="0.3">
+            <p class="sobre">Do rascunho</p>
+            <p class="momento-titulo">Todo bom negócio começa com <em>uma ideia</em>.</p>
+          </div>
+          <div class="momento" data-de="0.36" data-ate="0.66">
+            <p class="sobre">Ao site</p>
+            <p class="momento-titulo">Eu transformo a sua em um site <em>bonito e rápido</em>.</p>
+          </div>
+          <div class="momento momento-final" data-de="0.74" data-ate="1">
+            <p class="sobre">Ao cliente</p>
+            <p class="momento-titulo">E o cliente chama você <em>no WhatsApp</em>.</p>
+            <a class="btn btn-principal"
+               href="https://wa.me/5553992032750?text=Ol%C3%A1%2C%20Nycolle!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento."
+               target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </div>
+
+        <!-- Dica de "role para baixo", que some assim que a pessoa começa a rolar -->
+        <p class="cine-dica" aria-hidden="true">Role para ver <span>↓</span></p>
+      </div>
+    </section>
+
     <!-- ===================== 2. HERO ===================== -->
     <!-- "Hero" (herói, em inglês) é o nome que se dá à primeira área grande da página -->
     <section class="hero" id="topo">
