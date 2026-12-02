@@ -2070,3 +2070,212 @@ main > section.cine {
 @media (prefers-reduced-motion: reduce) {
   .cine-canvas { display: none; }
 }
+
+
+/* =========================================================
+   VERSÃO SUAVE (dez/2026)
+   Menos caixas: os textos ficam direto sobre o fundo, separados por linhas finas.
+   Fica no fim do arquivo de propósito, para ajustar o que veio antes.
+   ========================================================= */
+
+/* Mais respiro entre as seções da segunda metade */
+#trabalhos, #modelos, #pacotes, #como-funciona, #por-que, #perguntas {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+/* ----- Abertura: textos sem cartão, sobre um véu creme mais forte no canto ----- */
+.momento {
+  max-width: 40rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.momento-titulo { font-size: clamp(2rem, 3.2vw + 1rem, 3.6rem); }
+.cine-veu {
+  background:
+    radial-gradient(ellipse 70% 60% at 0% 100%, rgba(251, 247, 242, 0.95) 0%, rgba(251, 247, 242, 0.7) 35%, transparent 70%),
+    linear-gradient(to top, var(--cor-fundo) 0%, rgba(251, 247, 242, 0.6) 18%, transparent 45%),
+    linear-gradient(to bottom, rgba(251, 247, 242, 0.5), transparent 20%);
+}
+.cine.cine-ativa { height: 300vh; }
+@media (max-width: 760px) { .cine.cine-ativa { height: 270vh; } }
+
+/* ----- Portfólio: o print flutua, sem moldura de caixa ----- */
+.trabalho-print {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 34px 80px -34px rgba(35, 32, 43, 0.45);
+}
+.trabalhos { gap: clamp(56px, 8vw, 96px); }
+
+/* ----- Modelos: imagem + texto, sem cartão em volta ----- */
+#modelos .cartoes { gap: 44px 36px; }
+#modelos .cartao {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+#modelos .cartao:hover { transform: none; box-shadow: none; }
+#modelos .cartao .previa {
+  position: relative;
+  margin: 0 0 20px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 28px 60px -30px rgba(35, 32, 43, 0.4);
+}
+
+/* ----- Pacotes: colunas abertas, divididas por linha fina ----- */
+#pacotes .cartoes { gap: 0; }
+.pacote {
+  padding: 26px 26px 30px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--cor-borda);
+  box-shadow: none !important;
+}
+.pacote:hover { transform: none; }
+.pacote h3 { margin-top: 0; }
+.preco strong {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.9rem, 2vw + 1rem, 2.4rem);
+  letter-spacing: -0.02em;
+  margin: 4px 0 14px;
+}
+.pacote ul { color: var(--cor-texto-suave); }
+.pacote li { margin-bottom: 6px; }
+.pacote-destaque {
+  background: linear-gradient(to bottom, var(--cor-marca-clara), rgba(251, 228, 236, 0) 92%);
+  border-top: 3px solid var(--cor-marca);
+  border-radius: 0;
+  color: var(--cor-texto);
+}
+.pacote-destaque .preco, .pacote-destaque li { color: var(--cor-texto-suave); }
+.pacote-destaque .preco strong, .pacote-destaque li strong { color: var(--cor-texto); }
+.pacote-destaque .link-exemplo { color: var(--cor-marca); }
+.selo-pacote {
+  position: static;
+  display: inline-block;
+  margin: 0 0 12px;
+}
+@media (min-width: 900px) {
+  #pacotes .cartoes { grid-template-columns: repeat(4, 1fr); }
+  .pacote { border-top: 0; border-left: 1px solid var(--cor-borda); }
+  .pacote:first-child { border-left: 0; padding-left: 0; }
+  .pacote-destaque, .pacote-destaque:hover { transform: none; border-left-color: transparent; }
+  .pacote-destaque + .pacote { border-left-color: transparent; }
+}
+
+/* ----- Como funciona: números grandes em itálico, ligados por uma linha fina ----- */
+.passos li::before {
+  content: "0" counter(passo);
+  display: block;
+  width: auto;
+  height: auto;
+  margin-bottom: 14px;
+  border-radius: 0;
+  background: none;
+  color: var(--cor-marca);
+  font-family: var(--fonte-enfeite);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 3.2rem;
+  line-height: 1;
+}
+@media (min-width: 900px) {
+  .passos li:not(:last-child)::after {
+    top: 30px;
+    left: 78px;
+    right: 18px;
+    border-top: 1px solid var(--cor-borda);
+  }
+}
+
+/* ----- Por que fazer comigo: colunas abertas com número ----- */
+.diferenciais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 36px 52px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: dif;
+}
+.diferenciais li {
+  counter-increment: dif;
+  padding-top: 22px;
+  border-top: 1px solid var(--cor-borda);
+}
+.diferenciais li::before {
+  content: "0" counter(dif);
+  display: block;
+  margin-bottom: 10px;
+  color: var(--cor-marca);
+  font-family: var(--fonte-enfeite);
+  font-style: italic;
+  font-size: 1.4rem;
+}
+.diferenciais h3 { margin: 0 0 8px; }
+.diferenciais p { margin: 0; color: var(--cor-texto-suave); }
+
+#por-que > h3 { margin-top: 64px; }
+.tecnologias { gap: 12px 30px; }
+.tecnologias li {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-weight: 600;
+}
+.tecnologias li::before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--cor-whats);
+  font-weight: 800;
+}
+
+/* ----- Dúvidas: só linhas, e abre deslizando ----- */
+:root { interpolate-size: allow-keywords; }
+#perguntas details {
+  margin: 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--cor-borda);
+  border-radius: 0;
+}
+#perguntas details:last-of-type { border-bottom: 1px solid var(--cor-borda); }
+#perguntas summary {
+  padding: 22px 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.12rem;
+}
+#perguntas summary::after { transition: rotate 0.4s ease; }
+#perguntas details[open] summary::after { content: "+"; rotate: 45deg; }
+#perguntas details p { padding: 0 40px 22px 0; }
+#perguntas details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.45s cubic-bezier(.2, .8, .2, 1), content-visibility 0.45s allow-discrete;
+}
+#perguntas details[open]::details-content { block-size: auto; }
+
+/* ----- Emenda vídeo → topo: o vídeo derrete no creme e o topo nasce dele, sem corte ----- */
+.hero {
+  background:
+    linear-gradient(to bottom, var(--cor-fundo) 0, rgba(251, 247, 242, 0) 220px),
+    radial-gradient(circle at 85% 30%, rgba(180, 35, 90, 0.14), transparent 42%),
+    radial-gradient(circle at 5% 95%, rgba(15, 122, 63, 0.10), transparent 40%),
+    radial-gradient(rgba(35, 32, 43, 0.06) 1.2px, transparent 1.6px) 0 0 / 22px 22px;
+}
+.cine-veu {
+  background:
+    radial-gradient(ellipse 70% 60% at 0% 100%, rgba(251, 247, 242, 0.95) 0%, rgba(251, 247, 242, 0.7) 35%, transparent 70%),
+    linear-gradient(to top, var(--cor-fundo) 0%, var(--cor-fundo) 4%, rgba(251, 247, 242, 0.6) 22%, transparent 48%),
+    linear-gradient(to bottom, rgba(251, 247, 242, 0.5), transparent 20%);
+}
+
+.selo-pacote { align-self: flex-start; }

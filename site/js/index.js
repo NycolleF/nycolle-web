@@ -114,7 +114,7 @@ ligarRelogio();
    aí ganha a classe "visivel" e sobe suavemente */
 const blocos = document.querySelectorAll(
   // (os títulos h2 não entram aqui: eles têm o efeito próprio "palavra por palavra", no item 7)
-  'main > section:not(.hero):not(.faixa) > :is(.sobre, h2 + p),.trabalho, .cartao, .passos li, #perguntas details, .video-grade'
+  'main > section:not(.hero):not(.faixa) > :is(.sobre, h2 + p),.trabalho, .cartao, .passos li, .diferenciais li, .tecnologias, #perguntas details, .video-grade'
 );
 
 if (!reduzirMovimento && 'IntersectionObserver' in window) {
@@ -134,7 +134,7 @@ if (!reduzirMovimento && 'IntersectionObserver' in window) {
     // Cartões lado a lado aparecem um pouquinho depois do outro (efeito "cascata")
     const irmaos = Array.from(bloco.parentElement.children);
     const posicao = irmaos.indexOf(bloco);
-    if (bloco.matches('.cartao, .passos li')) {
+    if (bloco.matches('.cartao, .passos li, .diferenciais li')) {
       bloco.style.transitionDelay = (posicao * 0.08) + 's';
     }
     bloco.classList.add('revelar');
@@ -289,7 +289,8 @@ if (!reduzirMovimento && 'IntersectionObserver' in window) {
    O cartão gira um pouquinho em 3D para o lado do mouse,
    e uma luz (o "brilho") segue a ponta do mouse por cima dele */
 if (temMouse && !reduzirMovimento) {
-  document.querySelectorAll('.cartao, .trabalho-print').forEach(function (cartao) {
+  // Só nas imagens (prints): os pacotes e diferenciais não são mais cartões
+  document.querySelectorAll('.trabalho-print, #modelos .previa').forEach(function (cartao) {
     const brilho = document.createElement('span');
     brilho.className = 'brilho';
     brilho.setAttribute('aria-hidden', 'true');
