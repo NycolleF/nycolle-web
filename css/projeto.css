@@ -1,0 +1,74 @@
+/* =========================================================
+   PROJETO.CSS
+   Página que apresenta um projeto do portfólio (estudo de caso).
+   As cores e os botões vêm do base.css.
+   ========================================================= */
+:root { --fonte-titulo: "Bricolage Grotesque", var(--fonte); }
+
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5vw + 1rem, 5rem); line-height: 1; margin: 0; }
+p { max-width: 62ch; text-wrap: pretty; }
+
+.limite { width: min(1180px, 100% - 44px); margin-inline: auto; }
+
+.menu { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; }
+.marca { font: 800 1.5rem/1 var(--fonte-titulo); color: var(--cor-texto); text-decoration: none; }
+
+/* Início: nome de um lado, resumo e botão do outro */
+.inicio { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px 64px; align-items: end; padding: clamp(40px, 6vw, 84px) 0 clamp(36px, 4vw, 56px); }
+.inicio p { color: var(--cor-texto-suave); }
+.inicio .btn { margin-top: 8px; }
+
+/* O print grande abre a demonstração. Os celulares ficam por cima dele */
+.vitrine { position: relative; padding-bottom: clamp(60px, 9vw, 130px); }
+.vitrine img { width: 100%; }
+.vitrine a { display: block; overflow: hidden; border-radius: 14px; box-shadow: 0 40px 90px -36px rgba(35, 32, 43, 0.55); }
+.vitrine a img { transition: scale 0.8s cubic-bezier(.2, .7, .2, 1); }
+.vitrine a:hover img { scale: 1.02; }
+.vitrine .celulares { position: absolute; right: 5%; bottom: 0; display: flex; gap: 18px; width: 32%; pointer-events: none; }
+.vitrine .celulares img { width: calc(50% - 9px); border: 5px solid #23202b; border-radius: 22px; box-shadow: 0 26px 50px -20px rgba(0, 0, 0, 0.6); }
+.vitrine .celulares img:first-child { translate: 0 -26px; }
+
+.bloco { padding: clamp(56px, 8vw, 110px) 0; }
+.dupla { display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px 64px; }
+.dupla p { color: var(--cor-texto-suave); }
+
+/* Paleta: a largura de cada cor é mais ou menos o quanto ela aparece no site */
+.paleta { display: flex; margin: 40px 0 0; padding: 0; list-style: none; border-radius: 14px; overflow: hidden; }
+.paleta li { flex: var(--peso); min-width: 0; min-height: 210px; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; font-size: 0.9rem; line-height: 1.4; }
+.paleta strong { display: block; }
+.letras { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px 64px; margin-top: 56px; align-items: end; }
+.letras p { margin: 0; color: var(--cor-texto); }
+.letras span { display: block; margin-top: 12px; font: 400 0.95rem/1.5 var(--fonte); color: var(--cor-texto-suave); letter-spacing: 0; }
+.letra-titulo { font: 400 clamp(2.4rem, 5vw, 4.4rem)/1 "Instrument Serif", Georgia, serif; letter-spacing: -0.015em; }
+.letra-texto { font: 400 1.2rem/1.6 "Manrope", sans-serif; }
+
+/* Funcionalidades: imagem e texto, alternando os lados */
+.recurso { display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px 56px; align-items: center; margin-top: clamp(44px, 6vw, 84px); }
+.recurso:nth-of-type(even) img { order: 2; }
+.recurso:nth-of-type(even) { grid-template-columns: 1fr 1.45fr; }
+.recurso img { border-radius: 12px; }
+.recurso p { color: var(--cor-texto-suave); margin: 0; }
+.recurso h3 { font-size: 1.6rem; }
+
+.tecnico { margin: 0; }
+.tecnico div { display: grid; grid-template-columns: 10em 1fr; gap: 6px 24px; padding: 18px 0; border-top: 1px solid var(--cor-borda); }
+.tecnico div:last-child { border-bottom: 1px solid var(--cor-borda); }
+.tecnico dt { font-weight: 700; }
+.tecnico dd { margin: 0; color: var(--cor-texto-suave); }
+
+.fim { background: var(--cor-marca-clara); }
+.fim .botoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+footer { padding: 32px 0 48px; font-size: 0.95rem; color: var(--cor-texto-suave); }
+footer p { margin: 0 0 0.6em; }
+
+@media (max-width: 820px) {
+  .inicio, .dupla, .letras, .recurso, .recurso:nth-of-type(even) { grid-template-columns: 1fr; }
+  .recurso:nth-of-type(even) img { order: 0; }
+  .vitrine .celulares { position: static; width: 78%; margin: -34px auto 0; }
+  .vitrine .celulares img { position: relative; }
+  .vitrine .celulares img:first-child { translate: none; }
+  .paleta { flex-direction: column; }
+  .paleta li { flex: none; min-height: calc(46px + var(--peso) * 12px); padding: 14px 18px; }
+  .tecnico div { grid-template-columns: 1fr; }
+}
