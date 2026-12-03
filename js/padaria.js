@@ -232,7 +232,7 @@ document.querySelector('.itens').addEventListener('click', function (evento) {
   const quanto = botao.dataset.acao === 'mais' ? 1 : -1;
   const eraNovo = !acharLinha(item.dataset.id);
   mudarQuantidade(item.dataset.id, quanto, dados);
-  if (quanto > 0) avisar(dados.nome + ' no pedido ✓');
+  if (quanto > 0) avisar(dados.nome + ' no pedido');
   // Depois de redesenhar, devolve o foco para o botão certo (para quem usa teclado)
   const novoBotao = item.querySelector(eraNovo ? '[data-acao="mais"]' : '[data-acao="' + botao.dataset.acao + '"]') ||
     item.querySelector('[data-acao]');
@@ -292,7 +292,7 @@ formBolo.addEventListener('submit', function (evento) {
   if (bolo.escrita) detalhe += ' · escrita: "' + bolo.escrita + '"';
   // Cada bolo é uma linha única (id com a hora exata), mesmo que seja igual a outro
   mudarQuantidade('bolo-' + Date.now(), 1, { nome: 'Bolo de ' + bolo.tamanho, detalhe: detalhe, preco: bolo.preco });
-  avisar('Bolo no pedido ✓');
+  avisar('Bolo no pedido');
   abrirPedido();
 });
 
@@ -377,7 +377,7 @@ function desenharComanda(c) {
   const falta = CONFIG.entregaGratisAcima - c.subtotal;
   document.querySelector('[data-frete-texto]').textContent = falta > 0
     ? 'Faltam ' + dinheiro(falta) + ' para a entrega grátis'
-    : 'Oba! A entrega é grátis 🎉';
+    : 'A entrega é grátis';
   document.querySelector('[data-frete-barra]').style.width =
     Math.min(100, (c.subtotal / CONFIG.entregaGratisAcima) * 100) + '%';
 

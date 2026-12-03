@@ -1,18 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="sem-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.replace('sem-js', 'js');</script>
 
-  <!-- Página 4 de 4 do modelo "Site simples": entrega, endereço e contato -->
+  <!-- MODELO de demonstração: o negócio é inventado e as fotos foram feitas com IA.
+       Para um cliente de verdade, troque nome, textos, preços, fotos e o número do WhatsApp -->
   <title>Entrega e contato | Amigo Fiel Rações</title>
   <meta name="description" content="Como funciona a entrega, bairros atendidos, endereço e horário da Amigo Fiel Rações em Rio Grande.">
-
-  <!-- Endereço oficial desta página: evita que o Google ache que existem duas páginas iguais -->
   <link rel="canonical" href="https://sounyweb.com/casa-de-racao-contato.html">
-  <!-- Ícone da aba -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- Open Graph: a "prévia" (imagem + título) que aparece quando alguém cola o link no WhatsApp, Instagram ou Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Nyweb">
@@ -22,119 +20,63 @@
   <meta property="og:image" content="https://sounyweb.com/img/portfolio/modelo-casa-de-racao.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="css/base.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;600&display=swap">
+  <!-- modelos.css = o que os três modelos dividem. O outro = as cores e o layout deste -->
+  <link rel="stylesheet" href="css/modelos.css">
   <link rel="stylesheet" href="css/casa-de-racao.css">
+  <script src="js/modelos.js" defer></script>
 </head>
 <body>
+  <p class="aviso">Modelo de demonstração da Nyweb, pacote Site simples. <a href="index.html#modelos">Ver outros modelos</a></p>
 
-  <div class="aviso-modelo">
-    <p>Este é um <strong>modelo de demonstração</strong> da Nyweb (pacote Site simples).
-      <a href="index.html#modelos">Ver outros modelos</a></p>
-  </div>
-
-  <header class="menu">
-    <a href="casa-de-racao.html" class="marca"><span aria-hidden="true">🐾</span> Amigo Fiel</a>
-    <nav aria-label="Menu da loja">
-      <ul>
-        <li><a href="casa-de-racao.html">Início</a></li>
-        <li><a href="casa-de-racao-produtos.html">Produtos</a></li>
-        <li><a href="casa-de-racao-banho-e-tosa.html">Banho e tosa</a></li>
-        <li><a href="casa-de-racao-contato.html" aria-current="page">Entrega e contato</a></li>
-      </ul>
+  <header class="topo">
+    <a class="marca" href="casa-de-racao.html">Amigo Fiel</a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <a href="casa-de-racao.html">Início</a>
+      <a href="casa-de-racao-produtos.html">Produtos</a>
+      <a href="casa-de-racao-banho-e-tosa.html">Banho e tosa</a>
+      <a href="casa-de-racao-contato.html" aria-current="page">Entrega e contato</a>
     </nav>
-    <a class="btn btn-principal"
-       href="https://wa.me/5553992032750?text=Ol%C3%A1%2C%20Nycolle!%20Vi%20o%20modelo%20de%20casa%20de%20ra%C3%A7%C3%A3o%20e%20quero%20um%20site%20assim."
-       target="_blank" rel="noopener">Fazer pedido</a>
+    <a class="botao" href="https://wa.me/5553992032750?text=Ol%C3%A1%2C%20Nycolle!%20Vi%20o%20modelo%20de%20casa%20de%20ra%C3%A7%C3%A3o%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Fazer pedido</a>
   </header>
 
   <main>
-
-    <!-- ===================== ENTREGA ===================== -->
-    <section id="entrega" class="topo-pagina">
-      <p class="sobretitulo">Entrega e contato</p>
+    <section class="capa">
       <h1>Pediu até as 16h, chega hoje</h1>
-      <p>Entregamos de segunda a sábado nos bairros abaixo. Pague na entrega com Pix, cartão ou dinheiro.</p>
-
-      <!-- <ol>: lista numerada, porque a ordem importa -->
+      <p>Entregamos de segunda a sábado.</p>
+    </section>
+    <section class="secao" style="padding-top: 0">
       <ol class="passos">
-        <li>
-          <h2>Mande o pedido</h2>
-          <p>Pelo WhatsApp, com o nome da ração e o seu endereço.</p>
-        </li>
-        <li>
-          <h2>A gente confirma</h2>
-          <p>Respondemos com o valor total e o horário de entrega.</p>
-        </li>
-        <li>
-          <h2>Chega na sua porta</h2>
-          <p>Pague na entrega com Pix, cartão ou dinheiro.</p>
-        </li>
+        <li><h3>Mande o pedido</h3><p>Pelo WhatsApp, com o nome da ração e o seu endereço.</p></li>
+        <li><h3>A gente confirma</h3><p>Você recebe o valor total e o horário da entrega.</p></li>
+        <li><h3>Chega na sua porta</h3><p>Pague na hora com Pix, cartão ou dinheiro.</p></li>
       </ol>
-
-      <div class="bairros">
+    </section>
+    <section class="lado escuro">
+      <img src="img/modelos/pet/entrega.webp" alt="Saco de ração na soleira da porta e um cachorro curioso" loading="lazy">
+      <div>
         <h2>Bairros atendidos</h2>
-        <ul>
-          <li>Centro</li>
-          <li>Cidade Nova</li>
-          <li>Parque Marinha</li>
-          <li>Cassino</li>
-          <li>Vila da Quinta</li>
-          <li>Junção</li>
-        </ul>
-        <p><small>Taxa de R$ 5 para pedidos abaixo de R$ 150. Outros bairros: consulte.</small></p>
+        <p>Centro, Cidade Nova, Parque Marinha, Cassino, Vila da Quinta e Junção.</p>
+        <p>A taxa é de R$ 5 para pedidos abaixo de R$ 150.</p>
+        <a class="botao botao--cheio" href="https://wa.me/5553992032750?text=Ol%C3%A1%2C%20Nycolle!%20Vi%20o%20modelo%20de%20casa%20de%20ra%C3%A7%C3%A3o%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
       </div>
     </section>
-
-    <!-- ===================== ONDE ESTAMOS ===================== -->
-    <section id="onde">
+    <section class="secao">
       <h2>Venha conhecer a loja</h2>
       <div class="onde">
-        <div>
-          <h3>Endereço</h3>
-          <address>Rua Exemplo, 456 · Cidade Nova<br>Rio Grande, RS</address>
-        </div>
-        <div>
-          <h3>Horário</h3>
-          <p>Segunda a sexta: 8h às 19h<br>Sábado: 8h às 13h<br>Domingo: fechado</p>
-        </div>
-        <div>
-          <h3>WhatsApp</h3>
-          <p>(53) 9 0000-0000<br>Respondemos em poucos minutos</p>
-        </div>
+        <div><h3>Endereço</h3><address>Rua Exemplo, 456, Cidade Nova<br>Rio Grande, RS</address></div>
+        <div><h3>Horário</h3><p>Segunda a sexta, 8h às 19h<br>Sábado, 8h às 13h</p></div>
+        <div><h3>WhatsApp</h3><p>(53) 90000-0000</p></div>
       </div>
-      <!-- Num site real, aqui entra o mapa do Google (Compartilhar > Incorporar um mapa) -->
-      <div class="foto foto-mapa" role="img" aria-label="Espaço do mapa"><span aria-hidden="true">📍</span></div>
     </section>
-
-    <!-- ===================== CHAMADA FINAL ===================== -->
-    <section id="chamada">
-      <h2>Bora pedir a ração do seu pet?</h2>
-      <p>Mande o nome da ração e o seu endereço. A gente faz o resto.</p>
-      <a class="btn btn-principal"
-         href="https://wa.me/5553992032750?text=Ol%C3%A1%2C%20Nycolle!%20Vi%20o%20modelo%20de%20casa%20de%20ra%C3%A7%C3%A3o%20e%20quero%20um%20site%20assim."
-         target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
-    </section>
-
   </main>
 
-  <footer>
-    <div class="rodape">
-      <div>
-        <p class="marca"><span aria-hidden="true">🐾</span> Amigo Fiel</p>
-        <address>Rua Exemplo, 456 · Cidade Nova · Rio Grande, RS</address>
-        <p>Seg a sex 8h às 19h · Sáb 8h às 13h</p>
-      </div>
-      <nav aria-label="Páginas">
-        <ul>
-          <li><a href="casa-de-racao.html">Início</a></li>
-          <li><a href="casa-de-racao-produtos.html">Produtos</a></li>
-          <li><a href="casa-de-racao-banho-e-tosa.html">Banho e tosa</a></li>
-          <li><a href="casa-de-racao-contato.html">Entrega e contato</a></li>
-        </ul>
-      </nav>
-    </div>
-    <p class="credito">Modelo criado por <a href="index.html">Nyweb</a></p>
+  <footer class="rodape">
+    <div><address>Rua Exemplo, 456, Cidade Nova, Rio Grande, RS</address><p>Segunda a sexta, 8h às 19h. Sábado, 8h às 13h</p><p>Loja fictícia. Fotos ilustrativas.</p></div>
+    <p>Modelo criado por <a href="index.html">Nyweb</a></p>
   </footer>
-
 </body>
 </html>
