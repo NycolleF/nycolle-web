@@ -1,129 +1,79 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="sem-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.replace('sem-js', 'js');</script>
 
-  <!-- Página 3 de 4 do modelo "Site simples": o serviço de banho e tosa -->
+  <!-- MODELO de demonstração: o negócio é inventado e as fotos foram feitas com IA.
+       Para um cliente de verdade, troque nome, textos, preços, fotos e o número do WhatsApp -->
   <title>Banho e tosa | Amigo Fiel Rações</title>
-  <meta name="description" content="Banho e tosa com hora marcada em Rio Grande. Preços por porte e busca e leva em casa.">
-
-  <!-- Endereço oficial desta página: evita que o Google ache que existem duas páginas iguais -->
+  <meta name="description" content="Preços de banho e tosa, o que está incluso e busca em casa, com agendamento pelo WhatsApp.">
   <link rel="canonical" href="https://sounyweb.com/casa-de-racao-banho-e-tosa.html">
-  <!-- Ícone da aba -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- Open Graph: a "prévia" (imagem + título) que aparece quando alguém cola o link no WhatsApp, Instagram ou Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Nyweb">
   <meta property="og:url" content="https://sounyweb.com/casa-de-racao-banho-e-tosa.html">
   <meta property="og:title" content="Banho e tosa | Amigo Fiel Rações">
-  <meta property="og:description" content="Banho e tosa com hora marcada em Rio Grande. Preços por porte e busca e leva em casa.">
+  <meta property="og:description" content="Preços de banho e tosa, o que está incluso e busca em casa, com agendamento pelo WhatsApp.">
   <meta property="og:image" content="https://sounyweb.com/img/portfolio/modelo-casa-de-racao.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="css/base.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;600&display=swap">
+  <!-- modelos.css = o que os três modelos dividem. O outro = as cores e o layout deste -->
+  <link rel="stylesheet" href="css/modelos.css">
   <link rel="stylesheet" href="css/casa-de-racao.css">
+  <script src="js/modelos.js" defer></script>
 </head>
 <body>
+  <p class="aviso">Modelo de demonstração da Nyweb, pacote Site simples. <a href="index.html#modelos">Ver outros modelos</a></p>
 
-  <div class="aviso-modelo">
-    <p>Este é um <strong>modelo de demonstração</strong> da Nyweb (pacote Site simples).
-      <a href="index.html#modelos">Ver outros modelos</a></p>
-  </div>
-
-  <header class="menu">
-    <a href="casa-de-racao.html" class="marca"><span aria-hidden="true">🐾</span> Amigo Fiel</a>
-    <nav aria-label="Menu da loja">
-      <ul>
-        <li><a href="casa-de-racao.html">Início</a></li>
-        <li><a href="casa-de-racao-produtos.html">Produtos</a></li>
-        <li><a href="casa-de-racao-banho-e-tosa.html" aria-current="page">Banho e tosa</a></li>
-        <li><a href="casa-de-racao-contato.html">Entrega e contato</a></li>
-      </ul>
+  <header class="topo">
+    <a class="marca" href="casa-de-racao.html">Amigo Fiel</a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <a href="casa-de-racao.html">Início</a>
+      <a href="casa-de-racao-produtos.html">Produtos</a>
+      <a href="casa-de-racao-banho-e-tosa.html" aria-current="page">Banho e tosa</a>
+      <a href="casa-de-racao-contato.html">Entrega e contato</a>
     </nav>
-    <a class="btn btn-principal"
-       href="https://wa.me/5553992032750?text=Ol%C3%A1%2C%20Nycolle!%20Vi%20o%20modelo%20de%20casa%20de%20ra%C3%A7%C3%A3o%20e%20quero%20um%20site%20assim."
-       target="_blank" rel="noopener">Fazer pedido</a>
+    <a class="botao" href="https://wa.me/5553992032750?text=Ol%C3%A1%2C%20Nycolle!%20Vi%20o%20modelo%20de%20casa%20de%20ra%C3%A7%C3%A3o%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Fazer pedido</a>
   </header>
 
   <main>
-
-    <!-- ===================== PREÇOS ===================== -->
-    <section id="banho-tosa">
-      <div class="banho-texto">
-        <p class="sobretitulo">Banho e tosa</p>
-        <h1>Seu pet cheiroso e sem estresse</h1>
-        <p>Atendemos com hora marcada, um pet por vez, sem gaiola cheia e sem barulho. A gente busca e leva em casa por R$ 10.</p>
-
-        <!-- Mesma tabela de preços do salão: <dl> com nome (dt) e preço (dd) -->
-        <dl class="tabela-precos">
-          <div><dt>Banho porte pequeno</dt><dd>R$ 45</dd></div>
-          <div><dt>Banho porte médio</dt><dd>R$ 60</dd></div>
-          <div><dt>Banho porte grande</dt><dd>R$ 80</dd></div>
-          <div><dt>Banho e tosa higiênica</dt><dd>+ R$ 20</dd></div>
-          <div><dt>Tosa completa</dt><dd>a partir de R$ 70</dd></div>
-          <div><dt>Busca e leva</dt><dd>R$ 10</dd></div>
-        </dl>
-
-        <a class="btn btn-principal"
-           href="https://wa.me/5553992032750?text=Ol%C3%A1%2C%20Nycolle!%20Vi%20o%20modelo%20de%20casa%20de%20ra%C3%A7%C3%A3o%20e%20quero%20um%20site%20assim."
-           target="_blank" rel="noopener">Agendar banho</a>
+    <section class="lado lado--inverso">
+      <img src="img/modelos/pet/banho.webp" alt="Cachorro caramelo tomando banho com espuma">
+      <div>
+        <h1 style="font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.6rem)">Um banho de cada vez</h1>
+        <p>Com hora marcada, sem gaiola cheia e sem barulho.</p>
+        <dl class="precos"><div><dt>Banho, porte pequeno</dt><dd>R$ 45</dd></div><div><dt>Banho, porte médio</dt><dd>R$ 60</dd></div><div><dt>Banho, porte grande</dt><dd>R$ 80</dd></div><div><dt>Tosa higiênica</dt><dd>+ R$ 20</dd></div><div><dt>Tosa completa</dt><dd>desde R$ 70</dd></div><div><dt>Busca e leva</dt><dd>R$ 10</dd></div></dl>
+        <a class="botao botao--cheio" href="https://wa.me/5553992032750?text=Ol%C3%A1%2C%20Nycolle!%20Vi%20o%20modelo%20de%20casa%20de%20ra%C3%A7%C3%A3o%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Agendar banho</a>
       </div>
-      <div class="foto foto-banho" role="img" aria-label="Foto de um cachorro tomando banho"><span aria-hidden="true">🛁</span></div>
     </section>
-
-    <!-- ===================== O QUE INCLUI ===================== -->
-    <section id="inclui">
-      <h2>O que vem em todo banho</h2>
-      <p>Sem cobrar nada a mais por isso.</p>
-      <!-- Lista com "ícones" (emojis). Cada item é um cartãozinho -->
-      <ul class="inclui">
-        <li><span aria-hidden="true">🧴</span> Shampoo e condicionador próprios para pets</li>
-        <li><span aria-hidden="true">👂</span> Limpeza de ouvidos</li>
-        <li><span aria-hidden="true">✂️</span> Corte de unhas</li>
-        <li><span aria-hidden="true">🎀</span> Lacinho ou bandana de presente</li>
-      </ul>
+    <section class="secao escuro">
+      <div class="dupla">
+        <h2>O que vem em todo banho</h2>
+        <ul><li>Shampoo e condicionador próprios para pets</li><li>Limpeza de ouvidos</li><li>Corte de unhas</li><li>Bandana de presente</li></ul>
+      </div>
     </section>
-
-    <!-- ===================== PERGUNTAS ===================== -->
-    <section id="perguntas">
-      <h2>Dúvidas sobre o banho</h2>
-      <!-- <details> + <summary> abrem e fecham sozinhos, sem JavaScript -->
-      <details>
-        <summary>Quanto tempo demora?</summary>
-        <p>Entre 1h30 e 3h, dependendo do porte e da tosa. Avisamos no WhatsApp quando ficar pronto.</p>
-      </details>
-      <details>
-        <summary>Precisa de carteira de vacinação?</summary>
-        <p>Sim, pedimos a vacina V8 ou V10 (cães) e V4 (gatos) em dia, para a segurança de todos os bichinhos.</p>
-      </details>
-      <details>
-        <summary>Atendem gatos?</summary>
-        <p>Sim, com horário separado dos cães para eles ficarem mais tranquilos.</p>
-      </details>
+    <section class="secao">
+      <div class="dupla">
+        <h2>Dúvidas sobre o banho</h2>
+        <div>
+          <details><summary>Quanto tempo demora?</summary><p>Entre 1h30 e 3h, dependendo do porte e da tosa. Avisamos no WhatsApp quando ficar pronto.</p></details>
+          <details><summary>Precisa de carteira de vacinação?</summary><p>Sim. Pedimos a vacina V8 ou V10 (cães) e V4 (gatos) em dia.</p></details>
+          <details><summary>Atendem gatos?</summary><p>Sim, em horário separado dos cães.</p></details>
+        </div>
+      </div>
     </section>
-
   </main>
 
-  <footer>
-    <div class="rodape">
-      <div>
-        <p class="marca"><span aria-hidden="true">🐾</span> Amigo Fiel</p>
-        <address>Rua Exemplo, 456 · Cidade Nova · Rio Grande, RS</address>
-        <p>Seg a sex 8h às 19h · Sáb 8h às 13h</p>
-      </div>
-      <nav aria-label="Páginas">
-        <ul>
-          <li><a href="casa-de-racao.html">Início</a></li>
-          <li><a href="casa-de-racao-produtos.html">Produtos</a></li>
-          <li><a href="casa-de-racao-banho-e-tosa.html">Banho e tosa</a></li>
-          <li><a href="casa-de-racao-contato.html">Entrega e contato</a></li>
-        </ul>
-      </nav>
-    </div>
-    <p class="credito">Modelo criado por <a href="index.html">Nyweb</a></p>
+  <footer class="rodape">
+    <div><address>Rua Exemplo, 456, Cidade Nova, Rio Grande, RS</address><p>Segunda a sexta, 8h às 19h. Sábado, 8h às 13h</p><p>Loja fictícia. Fotos ilustrativas.</p></div>
+    <p>Modelo criado por <a href="index.html">Nyweb</a></p>
   </footer>
-
 </body>
 </html>
