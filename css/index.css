@@ -2278,3 +2278,25 @@ main > section.cine {
 }
 
 .selo-pacote { align-self: flex-start; }
+
+/* ----- Modelos em dois grupos. No celular, cada grupo desliza para o lado ----- */
+.grupo-modelos { margin: 48px 0 24px; }
+.grupo-modelos h3 { margin: 0; font-size: 1.5rem; }
+.grupo-modelos p { margin: 4px 0 0; color: var(--cor-texto-suave); }
+#modelos .cartoes + .grupo-modelos { margin-top: 72px; }
+@media (min-width: 1000px) {
+  #modelos .cartoes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  #modelos .cartoes {
+    display: flex;
+    gap: 20px;
+    margin-inline: -16px;          /* encosta na borda da tela */
+    padding: 0 16px 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+  }
+  #modelos .cartao { flex: 0 0 78%; scroll-snap-align: start; }
+  #modelos .cartoes + .grupo-modelos { margin-top: 28px; }
+}

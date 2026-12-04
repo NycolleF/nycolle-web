@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- MODELO de demonstração: o negócio é inventado.
+       Para um cliente de verdade, troque nome, textos, preços e o número do WhatsApp (no fim do arquivo) -->
+  <title>Pizzaria Dois Sabores | Modelo de site para pizzaria</title>
+  <meta name="description" content="Modelo de site para pizzaria: o cliente monta a pizza meio a meio, escolhe as bebidas, vê o total com a entrega e pede pelo WhatsApp.">
+  <link rel="canonical" href="https://sounyweb.com/pizzaria.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Nyweb">
+  <meta property="og:url" content="https://sounyweb.com/pizzaria.html">
+  <meta property="og:title" content="Pizzaria Dois Sabores | Modelo de site para pizzaria">
+  <meta property="og:description" content="Modelo de site para pizzaria: o cliente monta a pizza meio a meio, escolhe as bebidas, vê o total com a entrega e pede pelo WhatsApp.">
+  <meta property="og:image" content="https://sounyweb.com/img/portfolio/modelo-pizzaria.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Karla:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Karla:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/simples.css">
+  <style>
+    :root { --verm: #d3301d; --cafe: #2a1712; --amar: #ffc93c; --topo: #d3301d; --lado: clamp(20px, 5vw, 72px); }
+    body { background: var(--verm); color: #fff; font: 400 1.0625rem/1.5 Karla, sans-serif; }
+    h2 { font: 400 clamp(2rem, 4vw, 3.25rem)/1.05 Shrikhand, serif; }
+    .marca { font: 400 1.5rem/1 Shrikhand, serif; }
+
+    /* Montar a pizza */
+    .montar { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px clamp(32px, 5vw, 80px); align-items: center; padding: 16px var(--lado) 64px; }
+    h1 { font: 400 clamp(2.5rem, 5vw, 4.5rem)/1 Shrikhand, serif; }
+    .mesa svg { width: min(100%, 520px); margin: 20px auto 0; overflow: visible; }
+    .metade { cursor: pointer; }
+    .mesa .item { animation: cair .35s both cubic-bezier(.2, .8, .3, 1.2); transform-box: fill-box; transform-origin: center; }
+    @keyframes cair { from { opacity: 0; scale: 1.9; } }
+    #recheio-borda { transition: stroke .3s; }
+    .painel { background: #fff; color: var(--cafe); padding: clamp(20px, 2.2vw, 30px); border-radius: 6px; }
+    .fila { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+    .fila button { min-height: 50px; padding: 5px 8px; border: 2px solid var(--cafe); border-radius: 6px; background: none; line-height: 1.2; }
+    .fila button[aria-pressed=true] { background: var(--cafe); color: #fff; }
+    .fila b { display: block; }
+    .tipos { display: flex; gap: 20px; margin: 14px 0 6px; }
+    .tipos button { min-height: 40px; padding: 0; border: 0; background: none; border-bottom: 3px solid transparent; }
+    .tipos button[aria-pressed=true] { border-color: var(--verm); font-weight: 700; }
+    .sabores { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; min-height: 226px; margin-bottom: 14px; }
+    .sabores button { min-height: 52px; padding: 5px 10px; border: 0; border-radius: 6px; background: #f8efe6; text-align: left; line-height: 1.2; }
+    .sabores button:hover { background: #fde9b0; }
+    .sabores button[aria-pressed=true] { background: var(--amar); font-weight: 700; }
+    .sabores small { display: block; font-size: .9375rem; }
+    .bordas { margin-top: 8px; }
+    .total { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 16px 0 12px; }
+    .total strong { font: 400 2.25rem/1 Shrikhand, serif; white-space: nowrap; }
+    .verde { display: block; width: 100%; padding: 15px; border: 0; border-radius: 6px; background: #14663a; color: #fff; font-weight: 700; text-align: center; text-decoration: none; }
+    .verde:hover { background: #0e4f2c; }
+
+    /* Cardápio */
+    .cardapio { padding: 72px var(--lado); background: #fff; color: var(--cafe); }
+    .cardapio h2, .cardapio h3 { color: var(--verm); }
+    .cardapio h3 { margin-top: 56px; font: 400 1.75rem/1.1 Shrikhand, serif; }
+    .pizzas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; margin-top: 28px; }
+    .pizzas svg { width: 100%; margin-bottom: 14px; transition: rotate .6s cubic-bezier(.2, .7, .2, 1); }
+    .pizzas li:hover svg { rotate: 40deg; }
+    .pizzas li { display: flex; flex-direction: column; }
+    .pizzas p { flex: 1; margin: 2px 0 12px; line-height: 1.4; }
+    .pizzas b { font-size: 1.1875rem; line-height: 1.2; }
+    .pizzas button, .bebidas button { min-height: 46px; padding: 8px 12px; border: 2px solid var(--verm); border-radius: 6px; background: none; color: var(--verm); font-weight: 700; }
+    .pizzas button:hover { background: var(--verm); color: #fff; }
+
+    /* Bebidas */
+    .bebidas { display: grid; grid-template-columns: 1fr 2.4fr; gap: 32px 64px; align-items: end; padding: 56px var(--lado) 0; background: var(--amar); color: var(--cafe); }
+    .bebidas > div { align-self: center; padding-bottom: 40px; }
+    .bebidas ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; align-items: end; }
+    .bebidas li { text-align: center; line-height: 1.25; }
+    .bebidas button { margin: 10px 0 14px; border-color: var(--cafe); color: var(--cafe); width: 100%; }
+    .bebidas button:hover { background: var(--cafe); color: #fff; }
+    .bebidas svg { width: auto; margin: auto; max-width: 100%; }
+
+    /* Forno */
+    .forno { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px clamp(32px, 6vw, 96px); align-items: center; padding: 72px var(--lado); background: var(--cafe); }
+    .forno p { max-width: 52ch; margin-top: 16px; }
+    .forno svg { width: 100%; }
+    .chama { animation: chama 1.1s infinite alternate ease-in-out; transform-box: fill-box; transform-origin: 50% 100%; }
+    .chama + .chama { animation-duration: .8s; }
+    @keyframes chama { to { transform: scaleY(1.16) skewX(3deg); } }
+
+    /* Fechar o pedido */
+    .fechar { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 6vw, 96px); padding: 72px var(--lado); }
+    .fechar h2 { margin-bottom: 20px; }
+    .itens li { display: grid; grid-template-columns: 1fr auto 5.5ch; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #ef8577; line-height: 1.3; }
+    .itens li > b { text-align: right; white-space: nowrap; }
+    .qtd { display: flex; align-items: center; gap: 8px; }
+    .qtd button { width: 40px; height: 40px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: none; font-size: 1.25rem; line-height: 1; }
+    .vazio { font-size: 1.25rem; max-width: 30ch; }
+    .dados { align-self: start; }
+    .dados label { display: block; margin-top: 14px; font-weight: 700; }
+    .dados input, .dados select { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 8px 12px; border: 2px solid var(--cafe); border-radius: 6px; background: #fff; font: inherit; font-weight: 400; color: inherit; }
+    .soma { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; margin: 20px 0 14px; }
+    .soma b { font-size: 1.375rem; }
+    .soma :nth-child(even) { text-align: right; }
+
+    .info { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 40px clamp(32px, 5vw, 72px); padding: 64px var(--lado); background: #fff; color: var(--cafe); }
+    .info h2 { font-size: 1.625rem; margin-bottom: 12px; }
+    .rodape { background: var(--cafe); }
+
+    /* Barra que aparece quando o pedido tem alguma coisa */
+    .barra { position: fixed; inset: auto 0 0; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px var(--lado); background: var(--cafe); color: #fff; box-shadow: 0 -2px 0 #fff; }
+    .barra a { padding: 12px 20px; border-radius: 6px; background: var(--amar); color: var(--cafe); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .barra[hidden] { display: none; }
+    body:has(.barra:not([hidden])) { padding-bottom: 74px; }
+
+    @media (max-width: 860px) {
+      .montar, .bebidas, .forno, .fechar, .info { grid-template-columns: minmax(0, 1fr); }
+      .montar { padding-inline: 0; padding-bottom: 0; }
+      .mesa { text-align: center; padding-inline: 20px; }
+      .mesa svg { width: 250px; margin-top: 14px; }
+      .painel { border-radius: 0; }
+      .cardapio, .forno, .fechar { padding-block: 48px; }
+      .pizzas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+      .bebidas > div { padding: 0; }
+      .bebidas { padding-inline: 0; }
+      .bebidas > div { padding-inline: 20px; }
+      .bebidas ul { display: flex; overflow-x: auto; padding-inline: 20px; }
+      .bebidas li { flex: 0 0 118px; }
+    }
+  </style>
+</head>
+<body>
+  <p class="aviso">Este é um modelo da Nyweb. <a href="index.html#modelos">Ver outros modelos</a></p>
+
+  <header class="topo"><a class="marca" href="pizzaria.html">Dois Sabores</a>
+    <nav><a href="#montar">Montar</a><a href="#cardapio">Cardápio</a><a href="#pedido">Pedido</a><a href="#entrega">Entrega</a></nav>
+  </header>
+
+  <main>
+    <section class="montar" id="montar">
+      <div class="mesa">
+        <h1>Monte a sua pizza</h1>
+        <!-- A pizza é desenhada pelo JavaScript: cada metade recebe os ingredientes do sabor escolhido -->
+        <svg viewBox="-170 -170 340 340" role="img" aria-label="Desenho da pizza com os dois sabores escolhidos">
+          <circle r="168" fill="#b32414"/>
+          <circle r="156" fill="#d99445"/><circle r="153" fill="none" stroke="#b86f2a" stroke-width="5" stroke-dasharray="26 40 9 31"/>
+          <circle r="138" fill="#c63a20"/>
+          <g class="metade" data-lado="0"><path d="M0-133A133 133 0 0 0 0 133Z"/><g></g></g>
+          <g class="metade" data-lado="1"><path d="M0-133A133 133 0 0 1 0 133Z"/><g></g></g>
+          <path d="M0-156V156" stroke="#a85a22" stroke-width="2.5"/>
+          <circle id="recheio-borda" r="143" fill="none" stroke="transparent" stroke-width="13" stroke-linecap="round" stroke-dasharray="34 15"/>
+        </svg>
+      </div>
+
+      <div class="painel">
+        <div class="fila lados" role="group" aria-label="Qual metade você está escolhendo">
+          <button type="button" data-lado="0"><b>Metade esquerda</b><span></span></button>
+          <button type="button" data-lado="1"><b>Metade direita</b><span></span></button>
+        </div>
+        <div class="tipos" role="group" aria-label="Tipo de sabor"><button type="button">Salgadas</button><button type="button">Doces</button></div>
+        <div class="sabores" role="group" aria-label="Sabores"></div>
+        <div class="fila tamanhos" role="group" aria-label="Tamanho">
+          <button type="button"><b>Broto</b>4 fatias</button>
+          <button type="button"><b>Média</b>6 fatias</button>
+          <button type="button"><b>Grande</b>8 fatias</button>
+        </div>
+        <div class="fila bordas" role="group" aria-label="Borda">
+          <button type="button">Borda comum</button>
+          <button type="button">Requeijão <span>+ R$ 12</span></button>
+          <button type="button">Cheddar <span>+ R$ 12</span></button>
+        </div>
+        <div class="total"><span>Vale o preço do sabor mais caro.</span><strong aria-live="polite"></strong></div>
+        <button type="button" class="verde" id="por">Colocar no pedido</button>
+      </div>
+    </section>
+
+    <section class="cardapio" id="cardapio">
+      <h2>Cardápio</h2>
+      <p>Aqui a pizza vai inteira, no tamanho grande. Para dividir em dois sabores, <a href="#montar">monte a sua</a>.</p>
+      <h3>Salgadas</h3><ul class="pizzas"></ul>
+      <h3>Doces</h3><ul class="pizzas"></ul>
+    </section>
+
+    <section class="bebidas">
+      <div><h2>E para beber?</h2><p>Tudo sai gelado.</p></div>
+      <ul></ul>
+    </section>
+
+    <section class="forno">
+      <svg viewBox="0 0 560 380" aria-hidden="true">
+        <path d="M30 350V250A250 235 0 0 1 530 250V350Z" fill="#b5502f"/>
+        <path d="M56 350V252A224 210 0 0 1 504 252V350" fill="none" stroke="#8d3a20" stroke-width="4"/>
+        <path d="M106 350V256A174 162 0 0 1 454 256V350" fill="none" stroke="#e08a5c" stroke-width="30" stroke-dasharray="34 5"/>
+        <path d="M122 350V258A158 146 0 0 1 438 258V350Z" fill="#160a07"/>
+        <path class="chama" d="M150 330Q136 270 172 226Q176 258 194 246Q190 204 216 178Q218 226 240 240Q256 270 240 330Z" fill="#f2711c"/>
+        <path class="chama" d="M168 330Q160 292 180 268Q188 284 198 274Q202 252 214 240Q222 276 224 330Z" fill="#ffc93c"/>
+        <path d="M146 334l100-12M150 318l92 16" stroke="#6b3a22" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="346" cy="326" rx="74" ry="15" fill="#d99445"/><ellipse cx="346" cy="322" rx="62" ry="10" fill="#ffd773"/>
+        <path d="M310 321h16M340 325h18M352 318h18M374 323h12" stroke="#cb4a2e" stroke-width="6" stroke-linecap="round"/>
+        <path d="M0 350H560V380H0Z" fill="#e9ddd0"/>
+      </svg>
+      <div>
+        <h2>Dois dias de massa, três minutos de forno</h2>
+        <p>A massa descansa 48 horas na geladeira. Por isso ela cresce devagar e não pesa.</p>
+        <p>O forno é a lenha e passa dos 400 graus. A borda incha, o queijo derrete e a pizza sai na caixa ainda borbulhando.</p>
+      </div>
+    </section>
+
+    <section class="fechar" id="pedido">
+      <div>
+        <h2>Seu pedido</h2>
+        <ul class="itens"></ul>
+        <p class="vazio">Ainda não tem nada aqui. <a href="#montar">Monte uma pizza</a> ou escolha no <a href="#cardapio">cardápio</a>.</p>
+      </div>
+      <form class="painel dados">
+        <div class="fila modo" role="group" aria-label="Como você quer receber">
+          <button type="button"><b>Entrega</b>uns 50 minutos</button>
+          <button type="button"><b>Retirada</b>uns 30 minutos</button>
+        </div>
+        <div class="endereco">
+          <label>Bairro <select name="bairro"></select></label>
+          <label>Rua e número <input name="rua" autocomplete="off" placeholder="Rua Exemplo, 123"></label>
+        </div>
+        <label>Pagamento <select name="pagamento"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select></label>
+        <label>Observação <input name="obs" autocomplete="off" placeholder="Sem cebola, por favor"></label>
+        <div class="soma" aria-live="polite"></div>
+        <a class="verde" id="enviar" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      </form>
+    </section>
+
+    <section class="info" id="entrega">
+      <div><h2>Horário</h2>
+        <table class="horario">
+          <tr><th>Segunda</th><td>fechado</td></tr><tr><th>Terça</th><td>18h30 às 23h</td></tr><tr><th>Quarta</th><td>18h30 às 23h</td></tr><tr><th>Quinta</th><td>18h30 às 23h</td></tr><tr><th>Sexta</th><td>18h30 à 0h</td></tr><tr><th>Sábado</th><td>18h30 à 0h</td></tr><tr><th>Domingo</th><td>18h30 às 23h</td></tr>
+        </table></div>
+      <div><h2>Taxa de entrega</h2><table class="horario taxas"></table><p>Retirada: Rua Exemplo, 123, Centro.</p></div>
+      <div class="perguntas"><h2>Perguntas comuns</h2>
+        <details><summary>Dá para pedir três sabores?</summary><p>Na grande, dá. Escreva o terceiro sabor na observação.</p></details>
+        <details><summary>Tem massa sem glúten?</summary><p>Não. A cozinha usa farinha de trigo o tempo todo.</p></details>
+        <details><summary>Posso marcar a hora da entrega?</summary><p>Pode. Peça até as 18h e diga a hora na observação.</p></details>
+        <details><summary>Vocês fazem festa?</summary><p>Sim, a partir de 10 pizzas. Combine com três dias de antecedência.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <div class="barra" hidden><span aria-live="polite"></span><a href="#pedido">Ver pedido</a></div>
+
+  <footer class="rodape">
+    <p>A Pizzaria Dois Sabores é um negócio fictício.</p>
+    <p>Modelo criado por <a href="index.html">Nyweb</a></p>
+  </footer>
+
+  <script>
+    // O botão abre o WhatsApp com o pedido já escrito.
+    // Aqui vai para a Nyweb, porque é um modelo. No site do cliente, troque o número e a saudação.
+    const zap = (texto) => 'https://wa.me/5553992032750?text=' + encodeURIComponent(
+      'Olá, Nycolle! Vi o modelo de pizzaria e quero um site assim. Testei com: ' + texto);
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => [...document.querySelectorAll(s)];
+    // Deixa em negrito o dia de hoje na tabela de horário
+    $$('.horario:not(.taxas) tr')[(new Date().getDay() + 6) % 7]?.classList.add('hoje');
+
+    // SABORES: nome, preço da grande, ingredientes do desenho, descrição e a cor da base
+    const queijo = '#ffd773', choco = '#5b2c1a';
+    const sabores = [
+      ['Calabresa com cebola', 58, ['calabresa', 'cebola'], 'Calabresa fatiada, cebola roxa e orégano', queijo],
+      ['Margherita', 60, ['tomate', 'manjericao'], 'Tomate, muçarela e manjericão fresco', queijo],
+      ['Frango com requeijão', 62, ['frango', 'requeijao'], 'Frango desfiado e requeijão cremoso', queijo],
+      ['Portuguesa', 66, ['ovo', 'azeitona', 'presunto'], 'Presunto, ovo, azeitona preta e muçarela', queijo],
+      ['Milho com bacon', 62, ['milho', 'bacon'], 'Milho verde e bacon bem tostado', queijo],
+      ['Quatro queijos', 64, ['requeijao', 'gorgonzola'], 'Muçarela, provolone, gorgonzola e requeijão', queijo],
+      ['Coração', 68, ['coracao', 'cebola'], 'Coração de galinha na chapa e cebola', queijo],
+      ['Camarão', 82, ['camarao', 'requeijao'], 'Camarão da Lagoa dos Patos e requeijão', queijo],
+      ['Chocolate e morango', 60, ['morango', 'granulado'], 'Chocolate ao leite, morango e granulado', choco],
+      ['Banana com canela', 54, ['banana'], 'Banana, açúcar, canela e muçarela', '#f0b95a'],
+      ['Romeu e Julieta', 56, ['goiabada', 'requeijao'], 'Goiabada derretida e queijo', queijo],
+      ['Chocolate com coco', 60, ['coco', 'granulado'], 'Chocolate ao leite, coco ralado e granulado', choco],
+    ];
+    const doces = 8;   // a partir deste sabor, é doce
+    const tamanhos = [['broto', -22], ['média', -10], ['grande', 0]];   // quanto muda no preço da grande
+    const bordas = [['', 0, 'transparent'], ['borda de requeijão', 12, '#fff6df'], ['borda de cheddar', 12, '#f79a1c']];
+    const bebidas = [['Guaraná 2 litros', 14, '#1d7a3a', '#d3301d', 170], ['Cola 2 litros', 15, '#3a1a12', '#d3301d', 170], ['Suco de uva 1 litro', 18, '#5a1f5c', '#fff', 140], ['Cerveja 600 ml', 16, '#8a4a12', '#fff', 130], ['Água 500 ml', 5, '#a9d8ee', '#1f6fb0', 105]];
+    const bairros = { Centro: 6, 'Cidade Nova': 7, Parque: 9, Junção: 10, Cassino: 15 };
+
+    const desenho = {
+      calabresa: '<circle r="15" fill="#b5321d"/><circle r="12" fill="#cb4a2e"/><circle cx="-4" cy="-3" r="2" fill="#eba183"/><circle cx="5" cy="3" r="2" fill="#eba183"/><circle cx="-1" cy="6" r="1.5" fill="#eba183"/>',
+      cebola: '<path d="M-13 4A13 11 0 0 1 13 4M-8 5A8 7 0 0 1 8 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M-13 4A13 11 0 0 1 13 4" fill="none" stroke="#a5518a"/>',
+      tomate: '<circle r="16" fill="#d8351f"/><circle r="13" fill="#ee6a4d"/><path d="M0-11V11M-10-5L10 5M-10 5L10-5" stroke="#d8351f" stroke-width="3"/>',
+      manjericao: '<path d="M-17 0Q0-14 17 0Q0 14-17 0Z" fill="#2c7a3c"/><path d="M-14 0H13" stroke="#7cb968" stroke-width="1.5"/>',
+      frango: '<path d="M-13 3Q-4-8 13-3" stroke="#c98d4a" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M-11 1Q-3-8 11-4" stroke="#f3cf98" stroke-width="5" stroke-linecap="round" fill="none"/>',
+      requeijao: '<path d="M-15 2Q-13-11 0-10Q15-12 15 1Q13 13 1 10Q-13 14-15 2Z" fill="#fffaf0" stroke="#f0d9a8" stroke-width="1.5"/>',
+      ovo: '<ellipse rx="17" ry="14" fill="#fff"/><circle r="8" fill="#f5a300"/>',
+      azeitona: '<circle r="6" fill="none" stroke="#2e2a36" stroke-width="5"/>',
+      presunto: '<rect x="-11" y="-9" width="22" height="18" rx="3" fill="#ee8f93"/><path d="M-7-4H6M-5 3H8" stroke="#f9c2c2" stroke-width="2"/>',
+      milho: '<g fill="#f2a200" stroke="#cf7f00" stroke-width=".8"><circle cx="-8" cy="-3" r="4.5"/><circle cx="1" cy="-8" r="4.5"/><circle cx="8" cy="1" r="4.5"/><circle cx="-2" cy="6" r="4.5"/></g>',
+      bacon: '<path d="M-16 2Q-8-8 0 0T16-2" fill="none" stroke="#9c2b1d" stroke-width="9"/><path d="M-16 2Q-8-8 0 0T16-2" fill="none" stroke="#f3b39a" stroke-width="3"/>',
+      gorgonzola: '<path d="M-12-6L4-12L13 3L-3 12Z" fill="#f4ecc9"/><path d="M-6-3l5 2M3 2l4 2M-2 6l3-1" stroke="#4d7f86" stroke-width="3" stroke-linecap="round"/>',
+      coracao: '<path d="M0 15Q-15 3-10-8Q-5-14 0-8Q5-14 10-8Q15 3 0 15Z" fill="#7a3a24"/><path d="M-6-5Q-7 1-3 6" fill="none" stroke="#b97350" stroke-width="3" stroke-linecap="round"/>',
+      camarao: '<path d="M-9 10A12 12 0 1 1 11 6" fill="none" stroke="#f0794b" stroke-width="10" stroke-linecap="round"/><path d="M-13-1l7 1M-7-12l4 6M5-13l-2 7M13-4l-7 2" stroke="#ffd0b5" stroke-width="2"/><path d="M11 6l7 6M11 6l0 10" stroke="#d1532a" stroke-width="4" stroke-linecap="round"/>',
+      morango: '<path d="M0 16Q-16 4-12-7Q0-14 12-7Q16 4 0 16Z" fill="#e0263a"/><path d="M0 11Q-9 3-7-4Q0-8 7-4Q9 3 0 11Z" fill="#ff8d8d"/>',
+      granulado: '<path d="M-10-4l6 4M2-9l5 4M-4 7l7-2M8 5l3 5" stroke="#c98a5a" stroke-width="3.5" stroke-linecap="round"/>',
+      banana: '<circle r="15" fill="#fff0b8" stroke="#e0a53c" stroke-width="2"/><circle cx="-3" cy="-2" r="1.5" fill="#8a5a24"/><circle cx="3" cy="-2" r="1.5" fill="#8a5a24"/><circle cy="4" r="1.5" fill="#8a5a24"/>',
+      goiabada: '<rect x="-12" y="-9" width="24" height="18" rx="3" fill="#a81c30"/><path d="M-8-4H6" stroke="#e0677a" stroke-width="3" stroke-linecap="round"/>',
+      coco: '<path d="M-12-3l8 5M-2-10l7 6M3 4l9-3M-7 10l8-2" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+    };
+    // Onde cada ingrediente cai: três arcos dentro da metade (distância do centro e quantos cabem)
+    const lugares = [[38, 2], [76, 3], [112, 6]].flatMap(([raio, n]) =>
+      Array.from({ length: n }, (_, i) => [raio, (-90 + 180 * (i + .5) / n) * Math.PI / 180]));
+    const recheio = (itens, l) => lugares.map(([raio, ang], i) => {
+      const x = Math.cos(ang) * raio * (l ? 1 : -1), y = Math.sin(ang) * raio * (l ? -1 : 1);
+      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${i * 67 % 360})"><g class="item" style="animation-delay:${i * 22}ms">${desenho[itens[i % itens.length]]}</g></g>`;
+    }).join('');
+    const reais = (v) => 'R$ ' + v;
+
+    // ── Montar a pizza ──
+    let lado = 0, tam = 2, borda = 0, doce = false;
+    const escolha = [0, 1];
+    const marcar = (sel, n) => $$(sel).forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+    const precoPizza = () => Math.max(...escolha.map((s) => sabores[s][1])) + tamanhos[tam][1] + bordas[borda][1];
+
+    function rechear(l) {
+      const metade = $('.metade[data-lado="' + l + '"]'), s = sabores[escolha[l]];
+      metade.querySelector('path').setAttribute('fill', s[4]);
+      metade.querySelector('g').innerHTML = recheio(s[2], l);
+    }
+    function atualizar() {
+      $$('.lados span').forEach((b, i) => b.textContent = sabores[escolha[i]][0]);
+      marcar('.lados button', lado); marcar('.tamanhos button', tam); marcar('.bordas button', borda); marcar('.tipos button', +doce);
+      $$('.sabores button').forEach((b, i) => {
+        b.hidden = (i >= doces) !== doce;
+        b.setAttribute('aria-pressed', i === escolha[lado]);
+        b.lastChild.textContent = reais(sabores[i][1] + tamanhos[tam][1]);
+      });
+      $('#recheio-borda').setAttribute('stroke', bordas[borda][2]);
+      $('.total strong').textContent = reais(precoPizza());
+    }
+    $('.sabores').innerHTML = sabores.map((s) => `<button type="button">${s[0]}<small></small></button>`).join('');
+    $$('.sabores button').forEach((b, i) => b.onclick = () => { escolha[lado] = i; rechear(lado); atualizar(); });
+    $$('[data-lado]').forEach((b) => b.onclick = () => { lado = +b.dataset.lado; doce = escolha[lado] >= doces; atualizar(); });
+    $$('.tipos button').forEach((b, i) => b.onclick = () => { doce = i === 1; atualizar(); });
+    $$('.tamanhos button').forEach((b, i) => b.onclick = () => { tam = i; atualizar(); });
+    $$('.bordas button').forEach((b, i) => b.onclick = () => { borda = i; atualizar(); });
+    $('#por').onclick = (e) => {
+      const [a, b] = escolha.map((s) => sabores[s][0]);
+      colocar(`Pizza ${tamanhos[tam][0]}, ${a === b ? a : 'metade ' + a + ', metade ' + b}${borda ? ', ' + bordas[borda][0] : ''}`, precoPizza(), e.target);
+    };
+
+    // ── Cardápio e bebidas ──
+    $$('.pizzas').forEach((ul, d) => ul.innerHTML = sabores.map((s, i) => (i >= doces) !== !!d ? '' : `<li>
+      <svg viewBox="-160 -160 320 320" aria-hidden="true"><circle r="156" fill="#d99445"/><circle r="153" fill="none" stroke="#b86f2a" stroke-width="5" stroke-dasharray="26 40 9 31"/><circle r="138" fill="${d ? '#b5793a' : '#c63a20'}"/><circle r="133" fill="${s[4]}"/><path d="M0-156V156M-156 0H156M-110-110L110 110M-110 110L110-110" stroke="#a85a22" stroke-width="2"/>${recheio(s[2], 0) + recheio(s[2], 1)}</svg>
+      <b>${s[0]}</b><p>${s[3]}</p><button type="button" data-sabor="${i}">Pedir por ${reais(s[1])}</button></li>`).join(''));
+    $$('[data-sabor]').forEach((b) => b.onclick = () => { const s = sabores[b.dataset.sabor]; colocar('Pizza grande, ' + s[0], s[1], b); });
+
+    $('.bebidas ul').innerHTML = bebidas.map(([nome, preco, cor, rotulo, alt]) => `<li>${nome}<br><b>${reais(preco)}</b><button type="button">Colocar</button>
+      <svg viewBox="0 0 60 ${alt}" height="${alt * 1.15}" aria-hidden="true"><path d="M22 10H38V${alt * .2}Q56 ${alt * .3} 56 ${alt * .42}V${alt}H4V${alt * .42}Q4 ${alt * .3} 22 ${alt * .2}Z" fill="${cor}"/><rect x="20" width="20" height="12" rx="2" fill="${rotulo}"/><rect x="4" y="${alt * .5}" width="52" height="${alt * .26}" fill="${rotulo}"/><path d="M12 ${alt * .42}V${alt * .48}M12 ${alt * .8}V${alt * .93}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg></li>`).join('');
+    $$('.bebidas button').forEach((b, i) => b.onclick = () => colocar(bebidas[i][0], bebidas[i][1], b));
+
+    // ── O pedido ──
+    const pedido = [];   // cada linha: { nome, preco, qtd }
+    let entrega = true;
+
+    function colocar(nome, preco, botao) {
+      const linha = pedido.find((p) => p.nome === nome);
+      linha ? linha.qtd++ : pedido.push({ nome, preco, qtd: 1 });
+      mostrar();
+      // O botão confirma por um instante que entrou no pedido
+      botao.dataset.texto ??= botao.textContent;
+      botao.textContent = 'Está no pedido';
+      clearTimeout(botao.volta);
+      botao.volta = setTimeout(() => botao.textContent = botao.dataset.texto, 1400);
+    }
+    function mostrar() {
+      const f = $('.dados').elements, cheio = pedido.length > 0;
+      const itens = pedido.reduce((t, p) => t + p.preco * p.qtd, 0), quantos = pedido.reduce((t, p) => t + p.qtd, 0);
+      const taxa = entrega ? bairros[f.bairro.value] : 0, total = itens + taxa;
+      $('.vazio').hidden = cheio;
+      $('.itens').innerHTML = pedido.map((p, i) => `<li><span>${p.nome}</span><span class="qtd"><button type="button" data-i="${i}" data-mais="-1" aria-label="Tirar um">−</button>${p.qtd}<button type="button" data-i="${i}" data-mais="1" aria-label="Colocar mais um">+</button></span><b>${reais(p.preco * p.qtd)}</b></li>`).join('');
+      marcar('.modo button', entrega ? 0 : 1);
+      $('.endereco').hidden = !entrega;
+      $('.soma').hidden = $('#enviar').hidden = !cheio;
+      $('.soma').innerHTML = `<span>Itens</span><span>${reais(itens)}</span>${entrega ? `<span>Entrega em ${f.bairro.value}</span><span>${reais(taxa)}</span>` : ''}<b>Total</b><b>${reais(total)}</b>`;
+      $('.barra').hidden = !cheio;
+      $('.barra span').textContent = `${quantos} ${quantos === 1 ? 'item' : 'itens'}, ${reais(itens)}`;
+      $('#enviar').href = zap('\n' + pedido.map((p) => `${p.qtd}x ${p.nome}`).join('\n')
+        + `\n${entrega ? `Entrega: ${f.bairro.value}${f.rua.value ? ', ' + f.rua.value : ''}` : 'Retirada no balcão'}\nPagamento: ${f.pagamento.value}${f.obs.value ? '\nObservação: ' + f.obs.value : ''}\nTotal: ${reais(total)}`);
+    }
+    $('.itens').onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const p = pedido[b.dataset.i];
+      p.qtd += +b.dataset.mais;
+      if (!p.qtd) pedido.splice(b.dataset.i, 1);
+      mostrar();
+    };
+    $('[name=bairro]').innerHTML = Object.keys(bairros).map((b) => `<option>${b}</option>`).join('');
+    $('.taxas').innerHTML = Object.entries(bairros).map(([b, t]) => `<tr><th>${b}</th><td>${reais(t)}</td></tr>`).join('');
+    $$('.modo button').forEach((b, i) => b.onclick = () => { entrega = i === 0; mostrar(); });
+    $('.dados').oninput = mostrar;
+    $('.dados').onsubmit = (e) => e.preventDefault();
+
+    rechear(0); rechear(1); atualizar(); mostrar();
+  </script>
+</body>
+</html>

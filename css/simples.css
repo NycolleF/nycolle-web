@@ -1,0 +1,42 @@
+/* SIMPLES.CSS: o que os modelos simples dividem (pizzaria, barbearia, climatização e dança).
+   As cores, as letras e o layout de cada um ficam no <style> da própria página. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+legend { padding: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+svg { display: block; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+h1, h2 { text-wrap: balance; }
+
+/* Topo com menu: no computador ele acompanha a rolagem */
+html { scroll-behavior: smooth; }
+[hidden] { display: none !important; }
+section[id], form[id] { scroll-margin-top: 72px; }
+.topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding: 14px var(--lado); }
+.marca { text-decoration: none; }
+.topo nav { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 2vw, 28px); }
+.topo nav a { padding: 10px 0; text-decoration: none; }
+.topo nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+@media (min-width: 861px) { .topo { position: sticky; top: 0; z-index: 3; background: var(--topo); } }
+
+/* Horário e perguntas. A linha do dia de hoje fica em negrito */
+.horario { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+.horario th { font-weight: inherit; text-align: left; }
+.horario td { text-align: right; }
+.horario th, .horario td { padding: 6px 0; }
+.horario .hoje { font-weight: 700; }
+.info p + p { margin-top: 12px; }
+.perguntas summary { padding: 12px 0; font-weight: 700; cursor: pointer; }
+.perguntas details p { padding: 0 0 14px 18px; }
+
+.aviso { padding: 8px 10px; font-size: .875rem; text-align: center; background: #fff; color: #23202b; }
+.rodape { display: flex; flex-wrap: wrap; gap: 4px 32px; justify-content: space-between; padding: 24px var(--lado); font-size: .9375rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

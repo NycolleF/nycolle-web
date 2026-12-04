@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- MODELO de demonstração: o negócio é inventado.
+       Para um cliente de verdade, troque nome, textos, preços e o número do WhatsApp (no fim do arquivo) -->
+  <title>Escola Compasso | Modelo de site para escola de dança</title>
+  <meta name="description" content="Modelo de site para escola de dança: o aluno acha a aula na grade, aprende o passo básico na tela, calcula a mensalidade e marca a primeira aula pelo WhatsApp.">
+  <link rel="canonical" href="https://sounyweb.com/danca.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Nyweb">
+  <meta property="og:url" content="https://sounyweb.com/danca.html">
+  <meta property="og:title" content="Escola Compasso | Modelo de site para escola de dança">
+  <meta property="og:description" content="Modelo de site para escola de dança: o aluno acha a aula na grade, aprende o passo básico na tela, calcula a mensalidade e marca a primeira aula pelo WhatsApp.">
+  <meta property="og:image" content="https://sounyweb.com/img/portfolio/modelo-danca.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;900&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;900&display=swap"></noscript>
+  <link rel="stylesheet" href="css/simples.css">
+  <style>
+    :root { --roxo: #2d1457; --topo: #ffd43b; --lado: clamp(20px, 4vw, 56px); }
+    body { background: #ffd43b; color: var(--roxo); font: 400 1.0625rem/1.5 Gabarito, sans-serif; padding-bottom: 80px; }
+    .marca { font-size: 1.375rem; font-weight: 900; }
+    h1 { font-size: clamp(2.75rem, 7.4vw, 6.75rem); line-height: .92; font-weight: 900; letter-spacing: -.035em; }
+    h2 { font-size: clamp(2.25rem, 4.6vw, 4rem); line-height: .98; font-weight: 900; letter-spacing: -.03em; }
+
+    /* Grade da semana */
+    .aulas { padding: 20px var(--lado) 64px; }
+    .ritmos { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 24px; }
+    .ritmos button { min-height: 46px; padding: 8px 18px; border: 0; border-radius: 999px; background: #fff; color: var(--roxo); font-weight: 600; }
+    .ritmos button[aria-pressed=true] { background: var(--roxo); color: #fff; }
+    .semana { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .semana h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: 8px; }
+    .aula { display: block; width: 100%; min-height: 84px; margin-bottom: 8px; padding: 10px 12px; border: 0; border-radius: 4px; text-align: left; line-height: 1.2; background: var(--cor); color: var(--letra); transition: opacity .2s; }
+    .aula b { display: block; font-size: 1.375rem; font-weight: 900; }
+    .aula:disabled { opacity: .16; cursor: default; }
+    .aula[aria-pressed=true] { outline: 4px solid var(--roxo); outline-offset: 2px; }
+    .barra { position: fixed; inset: auto 0 0; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 80px; padding: 12px var(--lado); background: var(--roxo); color: #fff; }
+    .barra p { font-size: 1.125rem; line-height: 1.25; }
+    .barra a { flex: none; padding: 13px 22px; border-radius: 999px; background: #fff; color: var(--roxo); font-weight: 600; text-decoration: none; }
+
+    /* Passo básico: a cor da seção é a do ritmo */
+    .passo { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px clamp(32px, 5vw, 80px); align-items: center; padding: 72px var(--lado); background: var(--cor); color: var(--letra); transition: background .3s; }
+    .passo p { max-width: 46ch; }
+    .passo .ritmos { margin: 24px 0; }
+    .passo .ritmos button[aria-pressed=true] { background: var(--roxo); color: #fff; }
+    .tocar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+    .tocar button { min-height: 54px; padding: 10px 26px; border: 3px solid; border-radius: 999px; background: none; font-size: 1.1875rem; font-weight: 600; }
+    .tocar label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+    .tocar input { width: 24px; height: 24px; accent-color: var(--roxo); }
+    .pista { background: #f3c58b; border-radius: 4px; }
+    .pista svg { width: 100%; }
+    .pe { transition: transform .22s cubic-bezier(.3, .7, .3, 1); }
+    .marca-pe { fill: none; stroke: #a8692b; stroke-width: 2; stroke-dasharray: 5 4; }
+    .pista text { font-weight: 900; text-anchor: middle; }
+
+    /* Professores */
+    .profes { padding: 72px var(--lado); background: #fff; }
+    .profes li { display: grid; grid-template-columns: 1.1fr .8fr 1.6fr; gap: 4px 32px; align-items: baseline; padding: 16px 0; border-top: 3px solid var(--roxo); }
+    .profes ul { margin-top: 32px; }
+    .profes b { font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1; font-weight: 900; letter-spacing: -.03em; }
+    .profes span { font-weight: 600; }
+
+    /* Mensalidade e baile */
+    .duplo { display: grid; grid-template-columns: 1fr 1fr; }
+    .duplo > * { padding: 72px var(--lado); }
+    .mensal { background: #f7a8cf; }
+    .vezes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 24px 0; }
+    .vezes button { min-height: 60px; border: 0; border-radius: 4px; background: #fff; color: var(--roxo); font-size: 1.1875rem; font-weight: 600; }
+    .vezes button[aria-pressed=true] { background: var(--roxo); color: #fff; }
+    .mensal strong { display: block; font-size: clamp(3.5rem, 8vw, 7rem); line-height: 1; font-weight: 900; letter-spacing: -.04em; }
+    .baile { position: relative; overflow: hidden; background: #0b7a53; color: #fff; }
+    .baile .data { font-size: clamp(5rem, 13vw, 11rem); line-height: .85; font-weight: 900; letter-spacing: -.05em; margin: 20px 0 8px; }
+    .baile svg { position: absolute; inset: 0 0 auto; width: 100%; }
+    .baile a { display: inline-block; margin-top: 18px; padding: 13px 22px; border-radius: 999px; background: #ffd43b; color: var(--roxo); font-weight: 600; text-decoration: none; }
+
+    .info { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 40px clamp(32px, 5vw, 72px); padding: 64px var(--lado); }
+    .info h2 { font-size: 1.625rem; margin-bottom: 12px; }
+    .info ul { list-style: disc; padding-left: 1.1em; }
+    @media (max-width: 860px) {
+      .aulas { padding-bottom: 48px; }
+      .ritmos { margin: 20px 0; }
+      .ritmos button { padding-inline: 14px; }
+      .semana { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .semana section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .semana h3 { grid-column: 1 / -1; margin: 0; }
+      .aula { margin: 0; min-height: 76px; padding: 8px 10px; }
+      .aula:disabled, .semana section:not(:has(.aula:enabled)) { display: none; }
+      .passo, .duplo, .info { grid-template-columns: minmax(0, 1fr); }
+      .passo, .profes, .duplo > *, .info { padding-block: 48px; }
+      .profes li { grid-template-columns: 1fr auto; }
+      .profes li p { grid-column: 1 / -1; }
+      .barra a { padding-inline: 18px; }
+      .barra p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <p class="aviso">Este é um modelo da Nyweb. <a href="index.html#modelos">Ver outros modelos</a></p>
+
+  <header class="topo"><a class="marca" href="danca.html">Compasso</a>
+    <nav><a href="#aulas">Aulas</a><a href="#passo">Passo básico</a><a href="#valor">Valor</a><a href="#escola">A escola</a></nav>
+  </header>
+
+  <main>
+    <section class="aulas" id="aulas">
+      <h1>Que dia você quer dançar?</h1>
+      <div class="ritmos" id="filtro" role="group" aria-label="Filtrar por ritmo"></div>
+      <div class="semana"></div>
+    </section>
+
+    <section class="passo" id="passo">
+      <div>
+        <h2>Aprenda o primeiro passo agora</h2>
+        <div class="ritmos" id="escolher" role="group" aria-label="Escolher o ritmo"></div>
+        <p id="dica" aria-live="polite"></p>
+        <div class="tocar"><button type="button" id="tocar">Começar</button><label><input type="checkbox" id="devagar" checked> Mais devagar</label></div>
+      </div>
+      <!-- A pista vista de cima: os pés andam no tempo da música -->
+      <div class="pista"><svg viewBox="-190 -135 380 270" role="img" aria-label="Desenho dos pés fazendo o passo básico">
+        <path d="M-190-81H190M-190-27H190M-190 27H190M-190 81H190M-90-135V-81M60-81V-27M-120-27V27M110-27V27M-20 27V81M150 81V135M-100 81V135" stroke="#dfa763" stroke-width="2"/>
+        <g id="marcas"></g><g id="pes"></g>
+      </svg></div>
+    </section>
+
+    <section class="profes">
+      <h2>Quem dá aula</h2>
+      <ul>
+        <li><b>Lívia Prates</b><span>Forró e samba</span><p>Aprendeu nos bailes do Cassino. Ensina a ouvir a música antes de contar.</p></li>
+        <li><b>Jonas Rei</b><span>Dança urbana</span><p>Monta uma coreografia nova por mês, com a turma votando na música.</p></li>
+        <li><b>Marta Assis</b><span>Balé adulto</span><p>Dá aula para quem sempre quis começar e achou que tinha passado da hora.</p></li>
+        <li><b>Beto e Nara</b><span>Dança de salão</span><p>Dançam juntos há 22 anos e ainda discutem quem pisou em quem.</p></li>
+      </ul>
+    </section>
+
+    <div class="duplo" id="valor">
+      <section class="mensal">
+        <h2>Quantas aulas por semana?</h2>
+        <div class="vezes" role="group" aria-label="Aulas por semana"></div>
+        <div aria-live="polite"><strong></strong><p></p></div>
+      </section>
+      <section class="baile">
+        <svg viewBox="0 0 600 60" aria-hidden="true"><path d="M0 6Q150 34 300 13Q450 -2 600 12" fill="none" stroke="#fff" stroke-width="2"/><path d="M20 8l34 5-20 30zM170 20l34-3-14 32z" fill="#ffd43b"/><path d="M95 17l34 2-18 31zM400 6l34 5-21 28z" fill="#f7a8cf"/><path d="M245 14l34-5-12 33zM475 13l34 1-17 30z" fill="#fff"/><path d="M322 5l34-2-15 31zM548 12l34-4-13 32z" fill="#d42a28"/></svg>
+        <h2>Próximo baile da escola</h2>
+        <p class="data"></p>
+        <p>Começa às 21h, no salão grande. Aluno não paga, e convidado paga R$ 15.</p>
+        <a target="_blank" rel="noopener">Colocar meu nome na lista</a>
+      </section>
+    </div>
+
+    <section class="info" id="escola">
+      <div><h2>Onde fica</h2><p>Rua Exemplo, 123, Cidade Nova, Rio Grande.</p><p>São duas salas com piso de madeira, espelho, vestiário e água gelada.</p></div>
+      <div><h2>O que levar</h2><ul><li>Roupa que deixe dobrar o joelho</li><li>Sapato de sola lisa, para dança de salão e forró</li><li>Tênis limpo, para dança urbana</li><li>Meia ou sapatilha, para balé</li></ul></div>
+      <div class="perguntas"><h2>Perguntas comuns</h2>
+        <details><summary>Preciso de par?</summary><p>Não. Nas aulas de salão, a turma troca de par o tempo todo.</p></details>
+        <details><summary>Nunca dancei. Posso ir?</summary><p>Pode. Toda turma recebe iniciante na primeira semana do mês.</p></details>
+        <details><summary>E se eu faltar?</summary><p>Você repõe em qualquer turma do mesmo ritmo, até o fim do mês.</p></details>
+        <details><summary>Tem idade mínima?</summary><p>As turmas são para maiores de 14 anos.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <div class="barra"><p aria-live="polite"></p><a target="_blank" rel="noopener">Marcar aula grátis</a></div>
+
+  <footer class="rodape">
+    <p>A Escola Compasso é um negócio fictício.</p>
+    <p>Modelo criado por <a href="index.html">Nyweb</a></p>
+  </footer>
+
+  <script>
+    // O botão abre o WhatsApp com o pedido já escrito.
+    // Aqui vai para a Nyweb, porque é um modelo. No site do cliente, troque o número e a saudação.
+    const zap = (texto) => 'https://wa.me/5553992032750?text=' + encodeURIComponent(
+      'Olá, Nycolle! Vi o modelo de escola de dança e quero um site assim. Testei com: ' + texto);
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => [...document.querySelectorAll(s)];
+    // Deixa em negrito o dia de hoje na tabela de horário
+    $$('.horario:not(.taxas) tr')[(new Date().getDay() + 6) % 7]?.classList.add('hoje');
+
+    // RITMOS: nome, cor do bloco, cor da letra, tempo de cada passo (em milésimos de segundo), dica e os passos.
+    // Cada passo diz qual pé anda (E ou D), para onde vai (x, y) e quanto ele gira.
+    const ritmos = {
+      forro: ['Forró', '#d42a28', '#fff', 480, 'Dois passos para um lado, dois para o outro. O joelho fica solto.',
+        [['E', -70, 0], ['D', -30, 0], ['E', -120, 0], ['D', -80, 0], ['D', -30, 0], ['E', -70, 0], ['D', 20, 0], ['E', -20, 0]]],
+      samba: ['Samba', '#0b7a53', '#fff', 340, 'Um pé vai para trás, o outro marca o lugar. Depois troca.',
+        [['E', -24, 52], ['D', 24, -6], ['E', -20, 0], ['D', 24, 52], ['E', -24, -6], ['D', 20, 0]]],
+      bale: ['Balé adulto', '#f7a8cf', '#2d1457', 850, 'Calcanhares juntos, pontas para fora. O pé desliza no chão e volta.',
+        [['D', 95, 0, 70], ['D', 24, 0, 70], ['E', -95, 0, -70], ['E', -24, 0, -70]]],
+      urbana: ['Dança urbana', '#2456d6', '#fff', 500, 'Abre para um lado, junta, abre para o outro. Balance os ombros junto.',
+        [['D', 90, 0, 15], ['E', 50, 0], ['E', -90, 0, -15], ['D', -50, 0], ['D', 20, 0], ['E', -20, 0]]],
+      salao: ['Dança de salão', '#7b2fbe', '#fff', 620, 'Os pés desenham um quadrado no chão. Serve para valsa e bolero.',
+        [['E', -20, -75], ['D', 70, -75], ['E', 30, -75], ['D', 70, 20], ['E', -20, 20], ['D', 20, 20]]],
+    };
+    // GRADE: cada dia com suas aulas (hora e ritmo)
+    const grade = {
+      Segunda: [['9h', 'bale'], ['18h30', 'urbana'], ['20h', 'forro']],
+      Terça: [['10h', 'salao'], ['19h', 'samba'], ['20h', 'salao']],
+      Quarta: [['9h', 'bale'], ['18h30', 'urbana'], ['20h', 'forro']],
+      Quinta: [['10h', 'salao'], ['19h', 'samba'], ['20h30', 'bale']],
+      Sexta: [['18h', 'urbana'], ['19h30', 'forro'], ['21h', 'samba']],
+      Sábado: [['10h', 'urbana'], ['11h', 'bale'], ['16h', 'salao']],
+    };
+    const planos = [['1', 110], ['2', 190], ['3', 250], ['Livre', 290]];   // aulas por semana e preço do mês
+    const marcar = (sel, teste) => $$(sel).forEach((b, i) => b.setAttribute('aria-pressed', teste(b, i)));
+
+    // ── Grade ──
+    const botoes = Object.entries(ritmos).map(([id, r]) => `<button type="button" data-ritmo="${id}">${r[0]}</button>`).join('');
+    $('#filtro').innerHTML = '<button type="button" data-ritmo="">Todos os ritmos</button>' + botoes;
+    $('#escolher').innerHTML = botoes;
+    $('.semana').innerHTML = Object.entries(grade).map(([dia, aulas]) => `<section><h3>${dia}</h3>` + aulas.map(([hora, id]) => {
+      const [nome, cor, letra] = ritmos[id];
+      return `<button type="button" class="aula" data-id="${id}" data-texto="${nome}, ${dia.toLowerCase()} às ${hora}" style="--cor:${cor};--letra:${letra}"><b>${hora}</b>${nome}</button>`;
+    }).join('') + '</section>').join('');
+
+    function escolher(aula) {
+      marcar('.aula', (a) => a === aula);
+      $('.barra p').textContent = aula.dataset.texto;
+      $('.barra a').href = zap(`aula experimental de ${aula.dataset.texto}.`);
+    }
+    function filtrar(id) {
+      marcar('#filtro button', (b) => b.dataset.ritmo === id);
+      $$('.aula').forEach((a) => a.disabled = id !== '' && a.dataset.id !== id);
+      // Se a aula marcada saiu do filtro, marca a primeira que sobrou
+      if ($('.aula[aria-pressed=true]').disabled) escolher($('.aula:enabled'));
+      if (id) ensinar(id);
+    }
+    $$('.aula').forEach((a) => a.onclick = () => escolher(a));
+    $$('#filtro button').forEach((b) => b.onclick = () => filtrar(b.dataset.ritmo));
+
+    // ── Passo básico ──
+    const sola = '<path d="M-3-27C10-29 15-17 12-5C10 3 9 6 10 14C11 25 4 29-1 29C-8 29-11 23-10 14C-9 5-13 0-13-10C-13-20-10-26-3-27Z"';
+    let ritmo, n = 0, relogio, som;
+
+    const lugar = ([pe, x, y, giro = 0]) => `translate(${x}px, ${y}px) rotate(${giro}deg) scaleX(${pe === 'E' ? -1 : 1})`;
+    // O pé começa onde o último passo dele termina: assim o passo fecha e recomeça sem pular
+    const inicio = (pe) => ritmos[ritmo][5].findLast((p) => p[0] === pe);
+
+    function ensinar(id) {
+      parar();
+      ritmo = id;
+      const [, cor, letra, , dica, passos] = ritmos[id];
+      marcar('#escolher button', (b) => b.dataset.ritmo === id);
+      $('.passo').style.cssText = `--cor:${cor};--letra:${letra}`;
+      $('#dica').textContent = dica;
+      $('#marcas').innerHTML = passos.map((p) => `<g style="transform:${lugar(p)}">${sola} class="marca-pe"/></g>`).join('');
+      $('#pes').innerHTML = ['E', 'D'].map((pe) => `<g class="pe" data-pe="${pe}" style="transform:${lugar(inicio(pe))}">${sola} fill="${pe === 'E' ? '#2d1457' : '#fff'}" stroke="#2d1457" stroke-width="3"/></g>`).join('')
+        + '<text id="conta" x="-165" y="-98" font-size="40" fill="#2d1457"></text>';
+    }
+    function andar() {
+      const passos = ritmos[ritmo][5], p = passos[n % passos.length];
+      $(`.pe[data-pe=${p[0]}]`).style.transform = lugar(p);
+      $('#conta').textContent = n % passos.length + 1;
+      // Uma batida curta, mais aguda no primeiro passo
+      const nota = som.createOscillator(), volume = som.createGain(), t = som.currentTime;
+      nota.frequency.value = n % passos.length ? 220 : 440;
+      volume.gain.setValueAtTime(.25, t);
+      volume.gain.exponentialRampToValueAtTime(.001, t + .12);
+      nota.connect(volume).connect(som.destination);
+      nota.start(t); nota.stop(t + .13);
+      n++;
+      relogio = setTimeout(andar, ritmos[ritmo][3] * ($('#devagar').checked ? 1.7 : 1));
+    }
+    function parar() {
+      clearTimeout(relogio);
+      relogio = null; n = 0;
+      $('#tocar').textContent = 'Começar';
+    }
+    $('#tocar').onclick = () => {
+      if (relogio) return ensinar(ritmo);
+      som ??= new AudioContext();
+      $('#tocar').textContent = 'Parar';
+      andar();
+    };
+    $$('#escolher button').forEach((b) => b.onclick = () => ensinar(b.dataset.ritmo));
+
+    // ── Mensalidade ──
+    function plano(i) {
+      const [vezes, preco] = planos[i];
+      marcar('.vezes button', (b, k) => k === i);
+      $('.mensal strong').textContent = 'R$ ' + preco;
+      $('.mensal div p').textContent = vezes === 'Livre' ? 'por mês, em quantas aulas você aguentar.' : `por mês. Cada aula sai por uns R$ ${Math.round(preco / (vezes * 4))}.`;
+    }
+    $('.vezes').innerHTML = planos.map((p) => `<button type="button">${p[0]}</button>`).join('');
+    $$('.vezes button').forEach((b, i) => b.onclick = () => plano(i));
+
+    // ── Baile: sempre no último sábado do mês ──
+    const agora = new Date(), hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+    const ultimoSabado = (mes) => { const d = new Date(hoje.getFullYear(), mes + 1, 0); d.setDate(d.getDate() - (d.getDay() + 1) % 7); return d; };
+    let baile = ultimoSabado(hoje.getMonth());
+    if (baile < hoje) baile = ultimoSabado(hoje.getMonth() + 1);
+    const data = `${baile.getDate()}/${baile.getMonth() + 1}`;
+    $('.data').textContent = data;
+    $('.baile a').href = zap(`meu nome na lista do baile de ${data}.`);
+
+    ensinar('forro'); escolher($$('.aula')[2]); filtrar(''); plano(1);
+  </script>
+</body>
+</html>
