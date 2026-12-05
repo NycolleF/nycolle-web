@@ -1928,6 +1928,9 @@ main > section.cine {
   object-fit: cover;
 }
 
+/* Mesmo corte que o index.js usa no canvas, para a troca não dar um "pulo" */
+.cine-capa { object-position: 50% 35%; }
+
 .cine-canvas {
   opacity: 0;
   transition: opacity 0.6s ease;
@@ -2278,6 +2281,7 @@ main > section.cine {
 }
 
 .selo-pacote { align-self: flex-start; }
+
 
 /* ----- Modelos em dois grupos. No celular, cada grupo desliza para o lado ----- */
 .grupo-modelos { margin: 48px 0 24px; }

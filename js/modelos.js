@@ -53,20 +53,31 @@
       desenhada = -1;
     }
 
-    // Baixa primeiro 1 a cada 8 fotos, depois preenche o resto, 6 de cada vez
+    // Para não gastar a internet de quem nem rolou: depois que a página carrega,
+    // baixa só 1 a cada 8 fotos. O resto vem quando a pessoa começa a rolar
     const fila = [];
     [8, 4, 2, 1].forEach(function (passo) {
       for (let i = 0; i < TOTAL; i += passo) if (!fila.includes(i)) fila.push(i);
     });
+    let limite = Math.ceil(TOTAL / 8);
+    let baixando = 0;
+    let proxima = 0;
     function baixar() {
-      const i = fila.shift();
-      if (i === undefined) return;
-      const f = new Image();
-      f.onload = f.onerror = baixar;
-      f.src = pasta + 'f_' + String(i + 1).padStart(4, '0') + '.webp';
-      fotos[i] = f;
+      while (baixando < 6 && proxima < limite) {
+        const i = fila[proxima++];
+        const f = new Image();
+        baixando++;
+        f.onload = f.onerror = function () { baixando--; baixar(); };
+        f.src = pasta + 'f_' + String(i + 1).padStart(4, '0') + '.webp';
+        fotos[i] = f;
+      }
     }
-    for (let n = 0; n < 6; n++) baixar();
+    function baixarTudo() { limite = TOTAL; baixar(); }
+    if (document.readyState === 'complete') baixar();
+    else addEventListener('load', baixar);
+    ['scroll', 'wheel', 'touchstart', 'keydown'].forEach(function (gesto) {
+      addEventListener(gesto, baixarTudo, { once: true, passive: true });
+    });
 
     function quadro() {
       const caixa = cine.getBoundingClientRect();

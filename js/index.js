@@ -722,10 +722,24 @@ if (cine && !reduzirMovimento) {
     for (let i = 0; i < TOTAL_QUADROS; i += passo) if (!fila.includes(i)) fila.push(i);
   });
   let posFila = 0;
-  (function lote() {
-    for (let n = 0; n < 6 && posFila < fila.length; n++) carregar(fila[posFila++]);
-    if (posFila < fila.length) setTimeout(lote, 40);
-  })();
+  // Para não gastar a internet de quem nem rolou: depois que a página carrega,
+  // baixa só o "rascunho" (1 a cada 8). O resto vem quando a pessoa começa a rolar
+  let limite = Math.ceil(TOTAL_QUADROS / 8);
+  let loteLigado = false;
+  function lote() {
+    for (let n = 0; n < 6 && posFila < limite; n++) carregar(fila[posFila++]);
+    loteLigado = posFila < limite;
+    if (loteLigado) setTimeout(lote, 40);
+  }
+  function carregarTudo() {
+    limite = fila.length;
+    if (!loteLigado) lote();
+  }
+  if (document.readyState === 'complete') lote();
+  else window.addEventListener('load', function () { if (!loteLigado) lote(); });
+  ['scroll', 'wheel', 'touchstart', 'keydown'].forEach(function (gesto) {
+    window.addEventListener(gesto, carregarTudo, { once: true, passive: true });
+  });
 
   function pronto(i) {
     return quadros[i] && quadros[i].complete && quadros[i].naturalWidth;

@@ -9,21 +9,26 @@
        Para um cliente de verdade, troque nome, textos, preços, fotos e o número do WhatsApp -->
   <title>Forno da Vila | Modelo de site com pedidos para padaria</title>
   <meta name="description" content="Modelo de site para padaria e confeitaria com pedido online: cardápio com carrinho, encomenda de bolo personalizada, horários das fornadas e pedido enviado pelo WhatsApp.">
-  <link rel="canonical" href="https://sounyweb.com/padaria.html">
+  <link rel="canonical" href="https://sounyweb.com.br/padaria.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Nyweb">
-  <meta property="og:url" content="https://sounyweb.com/padaria.html">
+  <meta property="og:url" content="https://sounyweb.com.br/padaria.html">
   <meta property="og:title" content="Forno da Vila | Modelo de site com pedidos para padaria">
   <meta property="og:description" content="Modelo de site para padaria e confeitaria com pedido online: cardápio com carrinho, encomenda de bolo personalizada, horários das fornadas e pedido enviado pelo WhatsApp.">
-  <meta property="og:image" content="https://sounyweb.com/img/portfolio/modelo-padaria.jpg">
+  <meta property="og:image" content="https://sounyweb.com.br/img/portfolio/modelo-padaria.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600;700&display=swap">
+  <!-- media="print" + onload: a fonte chega sem travar o começo da página -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600;700&display=swap"></noscript>
   <!-- modelos.css = o que os três modelos dividem. O outro = as cores e o layout deste -->
+  <!-- A primeira foto da abertura baixa antes de tudo -->
+  <link rel="preload" as="image" href="img/modelos/padaria/desktop/f_0001.webp" media="(min-width: 861px)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/modelos/padaria/mobile/f_0001.webp" media="(max-width: 860px)" fetchpriority="high">
   <link rel="stylesheet" href="css/modelos.css">
   <link rel="stylesheet" href="css/padaria.css">
   <script src="js/modelos.js" defer></script>
@@ -250,7 +255,7 @@
       <div class="encomenda-texto">
         <h2>Monte o seu bolo de festa</h2>
         <p>O preço muda conforme você escolhe. Encomende com pelo menos 2 dias de antecedência.</p>
-        <img class="foto-bolo" src="img/modelos/padaria/bolo.webp" alt="Bolo com cobertura branca, morangos e figos" loading="lazy">
+        <img class="foto-bolo" src="img/modelos/padaria/bolo.webp" alt="Bolo com cobertura branca, morangos e figos" width="832" height="1024" loading="lazy">
       </div>
 
       <!-- Formulário do bolo. Cada opção que custa a mais tem data-preco com o valor EXTRA.

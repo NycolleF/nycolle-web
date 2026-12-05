@@ -24,17 +24,17 @@
   <meta name="description" content="Sites e landing pages para pequenos negócios de Rio Grande e região, feitos para celular e com botão direto para o seu WhatsApp. Preço fechado.">
 
   <!-- Endereço oficial desta página: evita que o Google ache que existem duas páginas iguais -->
-  <link rel="canonical" href="https://sounyweb.com/">
+  <link rel="canonical" href="https://sounyweb.com.br/">
   <!-- Ícone da aba -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- Open Graph: a "prévia" (imagem + título) que aparece quando alguém cola o link no WhatsApp, Instagram ou Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Nyweb">
-  <meta property="og:url" content="https://sounyweb.com/">
+  <meta property="og:url" content="https://sounyweb.com.br/">
   <meta property="og:title" content="Nyweb | Sites e landing pages em Rio Grande, RS">
   <meta property="og:description" content="Sites e landing pages para pequenos negócios de Rio Grande e região, feitos para celular e com botão direto para o seu WhatsApp. Preço fechado.">
-  <meta property="og:image" content="https://sounyweb.com/img/compartilhar.jpg">
+  <meta property="og:image" content="https://sounyweb.com.br/img/compartilhar.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <!-- "Cartão de visita" para o Google, num formato que ele lê sozinho (JSON-LD):
        quem é o negócio, onde atende e como falar com você.
@@ -45,8 +45,8 @@
     "@type": "ProfessionalService",
     "name": "Nyweb",
     "description": "Sites e landing pages para pequenos negócios de Rio Grande e região.",
-    "url": "https://sounyweb.com/",
-    "image": "https://sounyweb.com/img/compartilhar.jpg",
+    "url": "https://sounyweb.com.br/",
+    "image": "https://sounyweb.com.br/img/compartilhar.jpg",
     "telephone": "+55 53 99203-2750",
     "areaServed": "Rio Grande, RS",
     "address": {
@@ -67,7 +67,9 @@
        preconnect = "já vai abrindo a conexão" com o Google, a fonte chega mais rápido -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Serif:ital@1&display=swap">
+  <!-- media="print" + onload: a fonte chega sem travar o começo da página -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Serif:ital@1&display=swap"></noscript>
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/index.css">
@@ -125,14 +127,25 @@
          o rascunho, o notebook e o celular.
          Sem JavaScript ou com "menos movimento": aparece a última foto, parada, com os textos. -->
     <section class="cine" aria-label="Do rascunho ao cliente no seu WhatsApp">
+      <!-- Fica aqui, e não no index.js, para o espaço já nascer do tamanho certo (senão o texto "pula") -->
+      <script>
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.style.setProperty('--altura-menu', document.querySelector('.menu').offsetHeight + 'px');
+          document.currentScript.parentElement.classList.add('cine-ativa');
+        }
+      </script>
       <div class="cine-palco">
         <!-- A foto de capa: aparece enquanto o canvas não está pronto (e sem JavaScript) -->
-        <img class="cine-capa" src="img/abertura/desktop/f_0001.webp" alt="" width="1600" height="900">
+        <!-- <picture>: o celular baixa a versão menor. fetchpriority="high" = baixa antes das outras -->
+        <picture>
+          <source media="(max-width: 760px)" srcset="img/abertura/mobile/f_0001.webp" width="900" height="900">
+          <img class="cine-capa" src="img/abertura/desktop/f_0001.webp" alt="" width="1600" height="900" fetchpriority="high">
+        </picture>
         <canvas class="cine-canvas" aria-hidden="true"></canvas>
         <div class="cine-veu" aria-hidden="true"></div>
 
         <div class="cine-momentos">
-          <div class="momento" data-de="0" data-ate="0.3">
+          <div class="momento ativo" data-de="0" data-ate="0.3">
             <p class="sobre">Sites e landing pages</p>
             <p class="momento-titulo">Sites para pequenos negócios de Rio Grande, <em>a partir de R$ 600</em>.</p>
           </div>
@@ -189,11 +202,11 @@
         <a class="celular" href="topgear.html" data-celular aria-label="Abrir o site que aparece no celular">
           <div class="celular-tela">
             <!-- alt="" porque a imagem é enfeite: quem usa leitor de tela tem os botões abaixo -->
-            <img class="tela-site ativo" src="img/portfolio/celular-topgear.jpg" alt="" width="500" height="2200">
-            <img class="tela-site" src="img/portfolio/celular-fotografia.jpg" alt="" width="500" height="1080">
-            <img class="tela-site" src="img/portfolio/celular-salao.jpg" alt="" width="500" height="2200">
-            <img class="tela-site" src="img/portfolio/celular-casa-de-racao.jpg" alt="" width="500" height="2200">
-            <img class="tela-site" src="img/portfolio/celular-padaria.jpg" alt="" width="500" height="2200">
+            <img class="tela-site ativo" src="img/portfolio/celular-topgear.jpg" alt="" width="500" height="2200" loading="lazy">
+            <img class="tela-site" src="img/portfolio/celular-fotografia.jpg" alt="" width="500" height="1080" loading="lazy">
+            <img class="tela-site" src="img/portfolio/celular-salao.jpg" alt="" width="500" height="2200" loading="lazy">
+            <img class="tela-site" src="img/portfolio/celular-casa-de-racao.jpg" alt="" width="500" height="2200" loading="lazy">
+            <img class="tela-site" src="img/portfolio/celular-padaria.jpg" alt="" width="500" height="2200" loading="lazy">
           </div>
         </a>
 
