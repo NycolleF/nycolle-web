@@ -17,7 +17,8 @@ window.SITE = {
 
   frames: {
     total: 160,
+    totalMobile: 80, // menos quadros no celular, para não travar
     desktop: "topgear/assets/frames/desktop/f_{n}.webp",
-    mobile: "topgear/assets/frames/mobile/f_{n}.webp",
+    mobile: "topgear/assets/frames/celular/f_{n}.webp",
   },
 };

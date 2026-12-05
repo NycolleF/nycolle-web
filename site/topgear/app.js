@@ -23,7 +23,7 @@
   const canvas = cine && cine.querySelector(".cine-canvas");
   if (cine && canvas && S.frames && S.frames.total) {
     const ctx = canvas.getContext("2d");
-    const total = S.frames.total;
+    const total = (celular && S.frames.totalMobile) || S.frames.total;
     const padrao = celular ? S.frames.mobile : S.frames.desktop;
     const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
     const quadros = new Array(total);
@@ -59,12 +59,13 @@
     }
     const ajustar = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
+      const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+      if (canvas.width === w && canvas.height === h) return; // a barra do navegador só subiu ou desceu
+      canvas.width = w; canvas.height = h;
       desenhado = -1; desenhar(Math.round(atual), true);
     };
     const progresso = () => {
-      const r = cine.getBoundingClientRect(), curso = cine.offsetHeight - innerHeight;
+      const r = cine.getBoundingClientRect(), curso = cine.offsetHeight - canvas.clientHeight;
       return Math.min(1, Math.max(0, -r.top / (curso || 1)));
     };
     const atualizarMomentos = (p) => {
@@ -88,7 +89,7 @@
   }
 
   /* ── Parallax leve ────────────────────────────────────────────────────── */
-  const moveis = reduzir ? [] : [...document.querySelectorAll(".arte, [data-parallax]")];
+  const moveis = reduzir || celular ? [] : [...document.querySelectorAll(".arte, [data-parallax]")];
   if (moveis.length) {
     const mover = () => {
       for (const a of moveis) {

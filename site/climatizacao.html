@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- MODELO de demonstração: o negócio é inventado.
+       Para um cliente de verdade, troque nome, textos, preços e o número do WhatsApp (no fim do arquivo) -->
+  <title>Vento Bom Climatização | Modelo de site para ar-condicionado</title>
+  <meta name="description" content="Modelo de site para instalação e conserto de ar-condicionado: o cliente acha o aparelho certo, vê o gasto de luz, descobre o defeito e pede orçamento pelo WhatsApp.">
+  <link rel="canonical" href="https://sounyweb.com.br/climatizacao.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Nyweb">
+  <meta property="og:url" content="https://sounyweb.com.br/climatizacao.html">
+  <meta property="og:title" content="Vento Bom Climatização | Modelo de site para ar-condicionado">
+  <meta property="og:description" content="Modelo de site para instalação e conserto de ar-condicionado: o cliente acha o aparelho certo, vê o gasto de luz, descobre o defeito e pede orçamento pelo WhatsApp.">
+  <meta property="og:image" content="https://sounyweb.com.br/img/portfolio/modelo-climatizacao.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,400..800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,400..800&display=swap"></noscript>
+  <link rel="stylesheet" href="css/simples.css">
+  <style>
+    :root { --azul: #0a4fa3; --noite: #10294a; --gelo: #d9edf8; --sol: #ff9a1f; --topo: #fff; --lado: clamp(20px, 5vw, 72px); }
+    body { background: #fff; color: var(--noite); font: 400 1.0625rem/1.5 Archivo, sans-serif; font-stretch: 112%; }
+    .marca { font-size: 1.25rem; font-weight: 800; color: var(--azul); }
+    h1, h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; }
+    h2 { font-size: clamp(1.75rem, 2.8vw, 2.625rem); }
+    .botao { display: inline-block; padding: 15px 22px; border-radius: 999px; background: var(--azul); color: #fff; font-weight: 700; text-align: center; text-decoration: none; }
+    .botao:hover { background: #083d80; }
+    input[type=range] { width: 100%; height: 32px; margin: 0 0 8px; accent-color: var(--azul); }
+
+    /* Qual aparelho serve */
+    .calcular { display: grid; grid-template-columns: 1fr 1.1fr; background: var(--gelo); }
+    .medidas { padding: clamp(28px, 4vw, 56px) var(--lado); }
+    h1 { margin-bottom: 28px; }
+    .linha { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; }
+    .linha output { font-weight: 700; }
+    .conta { display: flex; align-items: center; gap: 14px; }
+    .conta button { width: 44px; height: 44px; padding: 0; border: 2px solid var(--azul); border-radius: 50%; background: #fff; color: var(--azul); font-size: 1.375rem; line-height: 1; }
+    .conta button:disabled { opacity: .35; cursor: default; }
+    .conta output { min-width: 1.5ch; text-align: center; }
+    .sol input { width: 26px; height: 26px; accent-color: var(--azul); }
+    .planta { display: grid; place-items: center; min-width: 0; background: var(--azul); }
+    .planta svg { width: 100%; max-height: 620px; }
+    #comodo { transition: transform .35s cubic-bezier(.2, .8, .3, 1); }
+    #raios { opacity: 0; transition: opacity .35s; }
+    .com-sol #raios { opacity: 1; }
+    .pessoa { transition: opacity .25s, scale .25s; transform-box: fill-box; transform-origin: center; }
+    .pessoa.fora { opacity: 0; scale: .3; }
+    .resultado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; margin-top: 24px; padding-top: 22px; border-top: 2px solid var(--azul); }
+    .resultado strong { display: block; font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; color: var(--azul); }
+    .nota { margin-top: 18px; font-size: .9375rem; }
+
+    /* Conta de luz */
+    .luz { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px clamp(32px, 6vw, 96px); align-items: center; padding: 80px var(--lado); }
+    .luz p { margin: 12px 0 20px; }
+    .barras dt { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 6px; }
+    .barras dt b { font-size: 1.75rem; line-height: 1; white-space: nowrap; }
+    .barras dd { height: 56px; margin-bottom: 24px; background: var(--azul); width: var(--larg); transition: width .35s cubic-bezier(.2, .8, .3, 1); }
+    .barras dd.comum { background: var(--sol); }
+
+    /* Defeitos */
+    .defeitos { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px clamp(32px, 5vw, 80px); padding: 72px var(--lado); background: var(--noite); color: #fff; }
+    .sintomas { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+    .sintomas button { min-height: 46px; padding: 8px 18px; border: 2px solid #fff; border-radius: 999px; background: none; }
+    .sintomas button[aria-pressed=true] { background: #fff; color: var(--noite); font-weight: 700; }
+    .diagnostico { min-height: 15em; }
+    .diagnostico dt { font-weight: 700; }
+    .diagnostico dd { margin-bottom: 14px; max-width: 52ch; }
+    .defeitos .botao { background: var(--sol); color: var(--noite); }
+    .defeitos svg { width: 100%; align-self: center; }
+    .ef { display: none; }
+    [data-defeito=pinga] .pinga, [data-defeito=quente] .quente, [data-defeito=barulho] .barulho, [data-defeito=cheiro] .cheiro, [data-defeito=morto] .morto { display: block; }
+    .pinga path { animation: pingar 1.3s infinite ease-in; }
+    .pinga path:nth-child(2) { animation-delay: .5s; } .pinga path:nth-child(3) { animation-delay: .9s; }
+    @keyframes pingar { from { transform: translateY(-14px); opacity: 1; } 90% { opacity: 1; } to { transform: translateY(120px); opacity: 0; } }
+    .quente path, .cheiro path { animation: soprar 1.6s infinite alternate ease-in-out; }
+    @keyframes soprar { to { transform: translateY(14px); } }
+    [data-defeito=barulho] .aparelho { animation: tremer .12s infinite alternate linear; }
+    @keyframes tremer { from { transform: translate(-2px, 1px); } to { transform: translate(2px, -1px); } }
+    [data-defeito=morto] .luzinha { fill: #7b8794; }
+
+    /* Instalação e preços */
+    .visita { padding: 80px var(--lado) 72px; }
+    .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 36px; }
+    .passos svg { width: 100%; height: 150px; margin-bottom: 16px; background: var(--gelo); }
+    .passos b { display: block; font-size: 1.25rem; }
+    .precos { display: grid; grid-template-columns: 1fr 1.8fr; gap: 24px 64px; padding: 72px var(--lado); background: var(--gelo); }
+    .precos p { margin-top: 12px; max-width: 36ch; }
+    .precos table { width: 100%; border-collapse: collapse; }
+    .precos th { text-align: left; }
+    .precos td, .precos thead th:not(:first-child) { text-align: right; }
+    .precos th, .precos td { padding: 13px 14px; border-bottom: 1px solid #a9cbe0; }
+    .precos tr.seu { background: var(--azul); color: #fff; }
+    .info { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 40px clamp(32px, 5vw, 72px); padding: 72px var(--lado); }
+    .info h2 { font-size: 1.5rem; margin-bottom: 12px; }
+    .rodape { background: var(--noite); color: #fff; }
+    @media (max-width: 860px) {
+      .calcular, .luz, .defeitos, .precos, .info { grid-template-columns: minmax(0, 1fr); }
+      .planta { order: -1; }
+      .planta svg { height: 230px; }
+      .medidas { padding-top: 22px; }
+      h1 { margin-bottom: 10px; }
+      .luz, .defeitos, .visita, .precos, .info { padding-block: 48px; }
+      .defeitos svg { order: -1; max-height: 230px; }
+      .barras dt b { font-size: 1.25rem; }
+      .passos { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+      .passos svg { height: 110px; }
+      .precos th, .precos td { padding-inline: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <p class="aviso">Este é um modelo da Nyweb. <a href="index.html#modelos">Ver outros modelos</a></p>
+
+  <header class="topo"><a class="marca" href="climatizacao.html">Vento Bom</a>
+    <nav><a href="#aparelho">Aparelho</a><a href="#defeitos">Defeitos</a><a href="#precos">Preços</a><a href="#contato">Contato</a></nav>
+  </header>
+
+  <main>
+    <section class="calcular" id="aparelho">
+      <div class="medidas">
+        <h1>Qual <span style="white-space: nowrap">ar-condicionado</span> serve no seu cômodo?</h1>
+        <label class="linha" for="area">Tamanho do cômodo <output id="v-area"></output></label>
+        <input type="range" id="area" min="6" max="45" value="14">
+        <div class="linha"><span id="t-pessoas">Pessoas que costumam ficar ali</span>
+          <span class="conta" role="group" aria-labelledby="t-pessoas"><button type="button" data-soma="-1" aria-label="Menos uma pessoa">−</button><output id="v-pessoas"></output><button type="button" data-soma="1" aria-label="Mais uma pessoa">+</button></span></div>
+        <label class="linha sol">Bate sol da tarde <input type="checkbox" id="sol"></label>
+        <div class="resultado"><p aria-live="polite">Você precisa de <strong></strong></p><a class="botao" id="orcamento" target="_blank" rel="noopener">Pedir orçamento</a></div>
+        <p class="nota">É uma estimativa. O técnico confirma na visita.</p>
+      </div>
+
+      <!-- A planta do cômodo, vista de cima: cresce, ganha pessoas e sol conforme as respostas -->
+      <div class="planta">
+        <svg viewBox="-300 -240 600 480" role="img" aria-label="Planta do cômodo com as medidas escolhidas">
+          <g id="comodo">
+            <path id="raios" d="M210-75L60-20V120L210 65Z" fill="#ff9a1f"/>
+            <rect x="-210" y="-160" width="420" height="320" fill="none" stroke="#fff" stroke-width="12"/>
+            <path d="M210-75V65" stroke="#8cc9ee" stroke-width="12"/>
+            <path d="M-120 160H-40" stroke="#0a4fa3" stroke-width="14"/><path d="M-120 160V80A80 80 0 0 1-40 160" fill="none" stroke="#fff" stroke-width="3"/>
+            <rect x="-70" y="-152" width="140" height="30" rx="5" fill="#fff"/>
+            <path d="M-45-106q10 12 0 24t0 24M0-106q10 12 0 24t0 24M45-106q10 12 0 24t0 24" fill="none" stroke="#8cc9ee" stroke-width="6" stroke-linecap="round"/>
+            <g id="pessoas"></g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="luz">
+      <div>
+        <h2>Quanto vai pesar na conta de luz?</h2>
+        <p>A conta usa o aparelho que você achou ali em cima.</p>
+        <label class="linha" for="horas">Ligado por dia <output id="v-horas"></output></label>
+        <input type="range" id="horas" min="1" max="24" value="8">
+      </div>
+      <div>
+        <dl class="barras" aria-live="polite">
+          <dt><span>Aparelho comum</span><b></b></dt><dd class="comum"></dd>
+          <dt><span>Aparelho inverter</span><b></b></dt><dd></dd>
+        </dl>
+        <p style="margin: 0" id="economia"></p>
+      </div>
+    </section>
+
+    <section class="defeitos" id="defeitos" data-defeito="pinga">
+      <div>
+        <h2>O seu já está instalado e deu problema?</h2>
+        <div class="sintomas" role="group" aria-label="O que está acontecendo"></div>
+        <dl class="diagnostico" aria-live="polite"></dl>
+        <a class="botao" id="conserto" target="_blank" rel="noopener">Chamar o técnico</a>
+      </div>
+      <svg viewBox="0 0 560 380" role="img" aria-label="Desenho do aparelho com o problema escolhido">
+        <g class="aparelho">
+          <rect x="60" y="60" width="440" height="140" rx="22" fill="#fff"/>
+          <path d="M60 150H500V178Q500 200 478 200H82Q60 200 60 178Z" fill="#d9edf8"/>
+          <path d="M96 176H464" stroke="#10294a" stroke-width="9" stroke-linecap="round"/>
+          <circle class="luzinha" cx="462" cy="122" r="7" fill="#2fbf71"/>
+        </g>
+        <g class="ef pinga" fill="#8cc9ee"><path d="M170 214q16 24 0 32q-16-8 0-32z"/><path d="M290 214q16 24 0 32q-16-8 0-32z"/><path d="M390 214q16 24 0 32q-16-8 0-32z"/></g>
+        <g class="ef quente" fill="none" stroke="#ff9a1f" stroke-width="13" stroke-linecap="round"><path d="M160 232q18 22 0 44t0 44"/><path d="M280 232q18 22 0 44t0 44"/><path d="M400 232q18 22 0 44t0 44"/></g>
+        <g class="ef barulho" fill="none" stroke="#ff9a1f" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M22 90l20 16-20 16 20 16M538 90l-20 16 20 16-20 16M220 240l20 24 20-24 20 24 20-24 20 24 20-24"/></g>
+        <g class="ef cheiro" fill="#9db86a"><path d="M130 280q-4-34 30-34q14-26 42-12q34-4 32 28q10 30-24 32h-56q-24 2-24-14z"/><path d="M320 310q-4-34 30-34q14-26 42-12q34-4 32 28q10 30-24 32h-56q-24 2-24-14z"/></g>
+        <g class="ef morto" fill="none" stroke="#8cc9ee" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M280 200V250"/><path d="M252 250h56v34q0 22-28 22t-28-22zM268 306v30M292 306v30" /></g>
+      </svg>
+    </section>
+
+    <section class="visita">
+      <h2>Como é o dia da instalação</h2>
+      <ol class="passos">
+        <li><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M20 108V58H136V108ZM136 72H180L206 94V108H136Z" fill="#0a4fa3"/><path d="M148 80H176L192 94H148Z" fill="#d9edf8"/><circle cx="60" cy="110" r="15" fill="#10294a"/><circle cx="168" cy="110" r="15" fill="#10294a"/><path d="M34 48H124" stroke="#ff9a1f" stroke-width="8"/></svg><b>8h</b>A dupla chega e protege o chão e os móveis.</li>
+        <li><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 0H70V150H0Z" fill="#a9cbe0"/><path d="M70 75H120" stroke="#10294a" stroke-width="10"/><rect x="118" y="52" width="76" height="44" rx="8" fill="#ff9a1f"/><path d="M150 92H186L192 138H160Z" fill="#10294a"/></svg><b>8h30</b>Fura a parede uma vez só e passa a tubulação.</li>
+        <li><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="40" y="26" width="160" height="52" rx="9" fill="#fff" stroke="#0a4fa3" stroke-width="6"/><path d="M60 64H180" stroke="#0a4fa3" stroke-width="6"/><path d="M186 78V150" stroke="#10294a" stroke-width="9"/></svg><b>10h</b>Fixa os dois aparelhos, o de dentro e o de fora.</li>
+        <li><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="84" y="14" width="72" height="122" rx="14" fill="#0a4fa3"/><rect x="95" y="26" width="50" height="38" rx="4" fill="#fff"/><text x="120" y="54" text-anchor="middle" font-size="25" font-weight="800" fill="#0a4fa3">22°</text><g fill="#fff"><circle cx="106" cy="84" r="7"/><circle cx="134" cy="84" r="7"/><circle cx="106" cy="108" r="7"/><circle cx="134" cy="108" r="7"/></g></svg><b>11h30</b>Testa com você, ensina o controle e limpa tudo.</li>
+      </ol>
+    </section>
+
+    <section class="precos" id="precos">
+      <div><h2>Preços</h2><p>Já com suporte e até 3 metros de tubulação. A linha em azul é a do seu cômodo.</p></div>
+      <table><thead><tr><th>Aparelho</th><th>Instalar</th><th>Limpar</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section class="info" id="contato">
+      <div><h2>Onde atende</h2><p>Centro, Cidade Nova, Parque, Junção e Cassino.</p><p>Em São José do Norte, com a travessia combinada antes.</p></div>
+      <div><h2>Horário</h2>
+        <table class="horario">
+          <tr><th>Segunda</th><td>8h às 18h</td></tr><tr><th>Terça</th><td>8h às 18h</td></tr><tr><th>Quarta</th><td>8h às 18h</td></tr><tr><th>Quinta</th><td>8h às 18h</td></tr><tr><th>Sexta</th><td>8h às 18h</td></tr><tr><th>Sábado</th><td>8h às 12h</td></tr><tr><th>Domingo</th><td>fechado</td></tr>
+        </table></div>
+      <div class="perguntas"><h2>Perguntas comuns</h2>
+        <details><summary>Vocês vendem o aparelho?</summary><p>Não. A gente indica o modelo, você compra onde quiser e nós instalamos.</p></details>
+        <details><summary>De quanto em quanto tempo limpar?</summary><p>Uma vez por ano em casa. Em loja ou perto da praia, a cada seis meses.</p></details>
+        <details><summary>Moro de aluguel. Dá para instalar?</summary><p>Dá, com autorização do dono. Na mudança, a gente tira e fecha o furo.</p></details>
+        <details><summary>Tem garantia?</summary><p>De um ano na instalação e de 90 dias no conserto.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>A Vento Bom Climatização é um negócio fictício.</p>
+    <p>Modelo criado por <a href="index.html">Nyweb</a></p>
+  </footer>
+
+  <script>
+    // O botão abre o WhatsApp com o pedido já escrito.
+    // Aqui vai para a Nyweb, porque é um modelo. No site do cliente, troque o número e a saudação.
+    const zap = (texto) => 'https://wa.me/5553992032750?text=' + encodeURIComponent(
+      'Olá, Nycolle! Vi o modelo de ar-condicionado e quero um site assim. Testei com: ' + texto);
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => [...document.querySelectorAll(s)];
+    // Deixa em negrito o dia de hoje na tabela de horário
+    $$('.horario:not(.taxas) tr')[(new Date().getDay() + 6) % 7]?.classList.add('hoje');
+
+    // APARELHOS: BTUs, preço para instalar e preço para limpar
+    const aparelhos = [[9000, 450, 180], [12000, 480, 180], [18000, 620, 220], [24000, 700, 240], [30000, 850, 280]];
+    const luz = 0.95;   // preço do kWh em reais
+    // DEFEITOS: botão, causa provável, o que o cliente pode tentar e o preço
+    const defeitos = {
+      pinga: ['Está pingando', 'O dreno entupiu, e a água não tem por onde sair.', 'Desligue o aparelho e ponha um pano embaixo.', 'Limpeza do dreno, R$ 120'],
+      quente: ['Não gela', 'Filtro sujo ou falta de gás.', 'Lave o filtro com água, deixe secar e teste de novo.', 'Visita de R$ 80, que desconta do conserto'],
+      barulho: ['Faz barulho', 'Alguma peça soltou ou a ventoinha está suja.', 'Veja se o aparelho está firme na parede. Se balançar, desligue.', 'Ajuste e limpeza, R$ 180'],
+      cheiro: ['Tem cheiro ruim', 'Juntou mofo por dentro.', 'Deixe só na ventilação por meia hora antes de desligar.', 'Limpeza completa, a partir de R$ 180'],
+      morto: ['Não liga', 'Pode ser a pilha do controle, o disjuntor ou a placa.', 'Troque a pilha e confira se o disjuntor caiu.', 'Visita de R$ 80, que desconta do conserto'],
+    };
+    const mil = (n) => n.toLocaleString('pt-BR');
+    let pessoas = 2;
+
+    const lugares = [[-140, -50], [-10, 10], [-140, 30], [130, -100], [30, 105], [130, 110]];
+    $('#pessoas').innerHTML = lugares.map(([x, y]) => `<g transform="translate(${x} ${y})"><g class="pessoa"><circle cy="-15" r="11" fill="#fff"/><path d="M-19 20a19 21 0 0 1 38 0z" fill="#fff"/></g></g>`).join('');
+    $('.precos tbody').innerHTML = aparelhos.map(([b, i, l]) => `<tr><th>${mil(b)} BTUs</th><td>R$ ${i}</td><td>R$ ${l}</td></tr>`).join('');
+
+    function atualizar() {
+      // A CONTA: 600 BTUs por m² (800 se bate sol) e mais 600 para cada pessoa além da primeira
+      const area = +$('#area').value, sol = $('#sol').checked;
+      const btus = area * (sol ? 800 : 600) + (pessoas - 1) * 600;
+      const qual = aparelhos.findIndex((a) => a[0] >= btus);
+      const texto = qual < 0 ? 'dois aparelhos' : mil(aparelhos[qual][0]) + ' BTUs';
+
+      $('#v-area').textContent = area + ' m²';
+      $('#v-pessoas').textContent = pessoas;
+      $('.resultado strong').textContent = texto;
+      $('[data-soma="-1"]').disabled = pessoas === 1;
+      $('[data-soma="1"]').disabled = pessoas === 6;
+      $('.planta').classList.toggle('com-sol', sol);
+      $$('.pessoa').forEach((p, i) => p.classList.toggle('fora', i >= pessoas));
+      $$('.precos tbody tr').forEach((l, i) => l.classList.toggle('seu', i === qual));
+      // O desenho cresce junto com a medida
+      $('#comodo').style.transform = `scale(${(0.55 + 0.75 * Math.sqrt((area - 6) / 39)).toFixed(3)})`;
+      $('#orcamento').href = zap(`cômodo de ${area} m², ${pessoas} pessoa${pessoas > 1 ? 's' : ''}, ${sol ? 'com' : 'sem'} sol da tarde. Resultado: ${texto}.`);
+
+      // LUZ: o aparelho gasta 1 kW para cada 11 mil BTUs, mas não fica no máximo o tempo todo
+      // (o comum trabalha uns 70% do tempo, e o inverter gasta como se fossem 45%)
+      const horas = +$('#horas').value;
+      const mes = (qual < 0 ? btus : aparelhos[qual][0]) / 11000 * horas * 30 * luz;
+      const gasto = [mes * .7, mes * .45].map(Math.round);
+      $('#v-horas').textContent = horas + (horas > 1 ? ' horas' : ' hora');
+      // A barra cheia vale o maior gasto possível com este aparelho (24 horas por dia)
+      $$('.barras b').forEach((b, i) => b.textContent = `R$ ${mil(gasto[i])} por mês`);
+      $$('.barras dd').forEach((d, i) => d.style.setProperty('--larg', gasto[i] / (mes / horas * 24 * .7) * 100 + '%'));
+      $('#economia').textContent = `O inverter economiza uns R$ ${mil((gasto[0] - gasto[1]) * 12)} por ano. É uma estimativa, com o kWh a R$ 0,95.`;
+    }
+    $('#area').oninput = $('#horas').oninput = $('#sol').onchange = atualizar;
+    $$('[data-soma]').forEach((b) => b.onclick = () => { pessoas += +b.dataset.soma; atualizar(); });
+
+    function diagnosticar(id) {
+      const [nome, causa, tente, preco] = defeitos[id];
+      $('.defeitos').dataset.defeito = id;
+      $$('.sintomas button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === id));
+      $('.diagnostico').innerHTML = `<dt>O que deve ser</dt><dd>${causa}</dd><dt>O que dá para fazer agora</dt><dd>${tente}</dd><dt>Se não resolver</dt><dd>${preco}</dd>`;
+      $('#conserto').href = zap(`chamar o técnico. Problema: ${nome.toLowerCase()}.`);
+    }
+    $('.sintomas').innerHTML = Object.entries(defeitos).map(([id, d]) => `<button type="button" data-id="${id}">${d[0]}</button>`).join('');
+    $$('.sintomas button').forEach((b) => b.onclick = () => diagnosticar(b.dataset.id));
+
+    atualizar(); diagnosticar('pinga');
+  </script>
+</body>
+</html>

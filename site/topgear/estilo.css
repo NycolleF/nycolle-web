@@ -347,3 +347,14 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   linear-gradient(to bottom, rgb(10 22 40 / .5) 0%, transparent 22%, transparent 55%, var(--fundo) 100%); }
 .pg-espaco .capa-img { object-position: 50% 72%; opacity: .5; filter: blur(1px); }
 @media (max-width: 900px) { .cine:has(.momento--direita.ativo) .cine-vinheta { background: linear-gradient(to bottom, rgb(10 22 40 / .55), transparent 25%, rgb(10 22 40 / .55) 55%, var(--fundo) 100%); } }
+
+/* ── Correções do celular ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  /* o texto central da abertura ocupa a largura da tela, sem sair pela esquerda */
+  .momento--centro { width: auto; text-align: center; transform: translateY(28px); }
+  .momento--centro.ativo { transform: none; }
+  .momento { filter: none; }                     /* desfoque animado pesa no celular */
+  body::after { inset: 0; animation: none; }     /* grão parado: menos peso */
+  /* o selo vai para o fim da página, sem cobrir textos e botões */
+  body .selo-modelo { position: static; display: block; padding: 8px var(--gutter) 40px; border: 0; border-radius: 0; background: #060F1D; }
+}

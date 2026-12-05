@@ -2,18 +2,22 @@
 <!-- Sitemap: a lista de todas as páginas do site, para o Google achar todas.
      Quando criar uma página nova, copie um bloco <url> e troque o endereço. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sounyweb.com/</loc></url>
-  <url><loc>https://sounyweb.com/salao.html</loc></url>
-  <url><loc>https://sounyweb.com/casa-de-racao.html</loc></url>
-  <url><loc>https://sounyweb.com/casa-de-racao-produtos.html</loc></url>
-  <url><loc>https://sounyweb.com/casa-de-racao-banho-e-tosa.html</loc></url>
-  <url><loc>https://sounyweb.com/casa-de-racao-contato.html</loc></url>
-  <url><loc>https://sounyweb.com/padaria.html</loc></url>
-  <url><loc>https://sounyweb.com/fotografia.html</loc></url>
-  <url><loc>https://sounyweb.com/topgear.html</loc></url>
-  <url><loc>https://sounyweb.com/topgear-historia.html</loc></url>
-  <url><loc>https://sounyweb.com/topgear-servicos.html</loc></url>
-  <url><loc>https://sounyweb.com/topgear-espaco.html</loc></url>
-  <url><loc>https://sounyweb.com/topgear-contato.html</loc></url>
-  <url><loc>https://sounyweb.com/projeto-helena-vasconcellos.html</loc></url>
+  <url><loc>https://sounyweb.com.br/</loc></url>
+  <url><loc>https://sounyweb.com.br/salao.html</loc></url>
+  <url><loc>https://sounyweb.com.br/casa-de-racao.html</loc></url>
+  <url><loc>https://sounyweb.com.br/casa-de-racao-produtos.html</loc></url>
+  <url><loc>https://sounyweb.com.br/casa-de-racao-banho-e-tosa.html</loc></url>
+  <url><loc>https://sounyweb.com.br/casa-de-racao-contato.html</loc></url>
+  <url><loc>https://sounyweb.com.br/padaria.html</loc></url>
+  <url><loc>https://sounyweb.com.br/fotografia.html</loc></url>
+  <url><loc>https://sounyweb.com.br/topgear.html</loc></url>
+  <url><loc>https://sounyweb.com.br/topgear-historia.html</loc></url>
+  <url><loc>https://sounyweb.com.br/topgear-servicos.html</loc></url>
+  <url><loc>https://sounyweb.com.br/topgear-espaco.html</loc></url>
+  <url><loc>https://sounyweb.com.br/topgear-contato.html</loc></url>
+  <url><loc>https://sounyweb.com.br/projeto-helena-vasconcellos.html</loc></url>
+  <url><loc>https://sounyweb.com.br/pizzaria.html</loc></url>
+  <url><loc>https://sounyweb.com.br/barbearia.html</loc></url>
+  <url><loc>https://sounyweb.com.br/climatizacao.html</loc></url>
+  <url><loc>https://sounyweb.com.br/danca.html</loc></url>
 </urlset>

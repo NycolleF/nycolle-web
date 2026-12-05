@@ -4,4 +4,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sounyweb.com/sitemap.xml
+Sitemap: https://sounyweb.com.br/sitemap.xml

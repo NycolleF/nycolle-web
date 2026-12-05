@@ -8,6 +8,7 @@ Feito com HTML, CSS e JavaScript puros (sem framework).
 
 - `site/index.html`: página inicial
 - `site/salao.html`: modelo de site para salão de beleza (Studio Aurora, fictício)
+- `site/pizzaria.html`, `barbearia.html`, `climatizacao.html` e `danca.html`: modelos simples, sem abertura de cinema (negócios fictícios)
 - `site/fotografia.html`: modelo de site para fotógrafa (Bárbara Matheus Fotografia)
 - `site/topgear.html`: site da TopGear Centro Automotivo (Rio Grande), com imagens em `site/img/topgear/`
 - `site/projeto-helena-vasconcellos.html`: apresentação do projeto conceitual Helena Vasconcellos (advogada fictícia)

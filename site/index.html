@@ -24,17 +24,17 @@
   <meta name="description" content="Sites e landing pages para pequenos negócios de Rio Grande e região, feitos para celular e com botão direto para o seu WhatsApp. Preço fechado.">
 
   <!-- Endereço oficial desta página: evita que o Google ache que existem duas páginas iguais -->
-  <link rel="canonical" href="https://sounyweb.com/">
+  <link rel="canonical" href="https://sounyweb.com.br/">
   <!-- Ícone da aba -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- Open Graph: a "prévia" (imagem + título) que aparece quando alguém cola o link no WhatsApp, Instagram ou Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Nyweb">
-  <meta property="og:url" content="https://sounyweb.com/">
+  <meta property="og:url" content="https://sounyweb.com.br/">
   <meta property="og:title" content="Nyweb | Sites e landing pages em Rio Grande, RS">
   <meta property="og:description" content="Sites e landing pages para pequenos negócios de Rio Grande e região, feitos para celular e com botão direto para o seu WhatsApp. Preço fechado.">
-  <meta property="og:image" content="https://sounyweb.com/img/compartilhar.jpg">
+  <meta property="og:image" content="https://sounyweb.com.br/img/compartilhar.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <!-- "Cartão de visita" para o Google, num formato que ele lê sozinho (JSON-LD):
        quem é o negócio, onde atende e como falar com você.
@@ -45,8 +45,8 @@
     "@type": "ProfessionalService",
     "name": "Nyweb",
     "description": "Sites e landing pages para pequenos negócios de Rio Grande e região.",
-    "url": "https://sounyweb.com/",
-    "image": "https://sounyweb.com/img/compartilhar.jpg",
+    "url": "https://sounyweb.com.br/",
+    "image": "https://sounyweb.com.br/img/compartilhar.jpg",
     "telephone": "+55 53 99203-2750",
     "areaServed": "Rio Grande, RS",
     "address": {
@@ -67,7 +67,9 @@
        preconnect = "já vai abrindo a conexão" com o Google, a fonte chega mais rápido -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Serif:ital@1&display=swap">
+  <!-- media="print" + onload: a fonte chega sem travar o começo da página -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Serif:ital@1&display=swap"></noscript>
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/index.css">
@@ -125,22 +127,33 @@
          o rascunho, o notebook e o celular.
          Sem JavaScript ou com "menos movimento": aparece a última foto, parada, com os textos. -->
     <section class="cine" aria-label="Do rascunho ao cliente no seu WhatsApp">
+      <!-- Fica aqui, e não no index.js, para o espaço já nascer do tamanho certo (senão o texto "pula") -->
+      <script>
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.style.setProperty('--altura-menu', document.querySelector('.menu').offsetHeight + 'px');
+          document.currentScript.parentElement.classList.add('cine-ativa');
+        }
+      </script>
       <div class="cine-palco">
         <!-- A foto de capa: aparece enquanto o canvas não está pronto (e sem JavaScript) -->
-        <img class="cine-capa" src="img/abertura/desktop/f_0001.webp" alt="" width="1600" height="900">
+        <!-- <picture>: o celular baixa a versão menor. fetchpriority="high" = baixa antes das outras -->
+        <picture>
+          <source media="(max-width: 760px)" srcset="img/abertura/mobile/f_0001.webp" width="900" height="900">
+          <img class="cine-capa" src="img/abertura/desktop/f_0001.webp" alt="" width="1600" height="900" fetchpriority="high">
+        </picture>
         <canvas class="cine-canvas" aria-hidden="true"></canvas>
         <div class="cine-veu" aria-hidden="true"></div>
 
         <div class="cine-momentos">
-          <div class="momento" data-de="0" data-ate="0.3">
-            <p class="sobre">Do rascunho</p>
-            <p class="momento-titulo">Todo bom negócio começa com <em>uma ideia</em>.</p>
+          <div class="momento ativo" data-de="0" data-ate="0.3">
+            <p class="sobre">Sites e landing pages</p>
+            <p class="momento-titulo">Sites para pequenos negócios de Rio Grande, <em>a partir de R$ 600</em>.</p>
           </div>
           <!-- O terceiro momento ("o cliente chama no WhatsApp") agora é o próprio topo logo abaixo:
                o vídeo termina no celular e "derrete" direto no título principal, sem repetir a ideia -->
           <div class="momento" data-de="0.36" data-ate="0.78">
-            <p class="sobre">Ao site</p>
-            <p class="momento-titulo">Eu transformo a sua em um site <em>bonito e rápido</em>.</p>
+            <p class="sobre">Do rascunho ao site</p>
+            <p class="momento-titulo">Eu transformo a sua ideia em um site <em>bonito e rápido</em>.</p>
           </div>
         </div>
 
@@ -189,11 +202,11 @@
         <a class="celular" href="topgear.html" data-celular aria-label="Abrir o site que aparece no celular">
           <div class="celular-tela">
             <!-- alt="" porque a imagem é enfeite: quem usa leitor de tela tem os botões abaixo -->
-            <img class="tela-site ativo" src="img/portfolio/celular-topgear.jpg" alt="" width="500" height="2200">
-            <img class="tela-site" src="img/portfolio/celular-fotografia.jpg" alt="" width="500" height="1080">
-            <img class="tela-site" src="img/portfolio/celular-salao.jpg" alt="" width="500" height="2200">
-            <img class="tela-site" src="img/portfolio/celular-casa-de-racao.jpg" alt="" width="500" height="2200">
-            <img class="tela-site" src="img/portfolio/celular-padaria.jpg" alt="" width="500" height="2200">
+            <img class="tela-site ativo" src="img/portfolio/celular-topgear.jpg" alt="" width="500" height="2200" loading="lazy">
+            <img class="tela-site" src="img/portfolio/celular-fotografia.jpg" alt="" width="500" height="1080" loading="lazy">
+            <img class="tela-site" src="img/portfolio/celular-salao.jpg" alt="" width="500" height="2200" loading="lazy">
+            <img class="tela-site" src="img/portfolio/celular-casa-de-racao.jpg" alt="" width="500" height="2200" loading="lazy">
+            <img class="tela-site" src="img/portfolio/celular-padaria.jpg" alt="" width="500" height="2200" loading="lazy">
           </div>
         </a>
 
@@ -217,7 +230,7 @@
              data-tipo = "Site no ar" (cliente real) ou "Modelo" -->
         <div class="vitrine-botoes so-js" role="group" aria-label="Escolha um site para ver no celular">
           <button type="button" aria-pressed="true" data-palavra="Sua oficina" data-pagina="topgear.html" data-nome="Cliente da TopGear" data-tipo="✅ Site no ar · TopGear" data-msg="Oi! Vi o site de vocês. Dá para revisar o carro amanhã?">🔧 Oficina</button>
-          <button type="button" aria-pressed="false" data-palavra="Seu estúdio" data-pagina="fotografia.html" data-nome="Cliente da Bárbara" data-tipo="✅ Site no ar · Bárbara Matheus" data-msg="Oi, Bárbara! Ainda tem data para ensaio de gestante?">📷 Fotógrafa</button>
+          <button type="button" aria-pressed="false" data-palavra="Seu estúdio" data-pagina="fotografia.html" data-nome="Cliente da Bárbara" data-tipo="📷 Fotografia · Bárbara Matheus" data-msg="Oi, Bárbara! Ainda tem data para ensaio de gestante?">📷 Fotógrafa</button>
           <button type="button" aria-pressed="false" data-palavra="Seu salão" data-pagina="salao.html" data-nome="Cliente do salão" data-tipo="🎨 Modelo · Landing page" data-msg="Oi! Tem horário para escova no sábado?">💇 Salão</button>
           <button type="button" aria-pressed="false" data-palavra="Seu pet shop" data-pagina="casa-de-racao.html" data-nome="Cliente do pet shop" data-tipo="🎨 Modelo · Site simples" data-msg="Oi! Vocês entregam ração no Cassino hoje?">🐾 Pet shop</button>
           <button type="button" aria-pressed="false" data-palavra="Sua padaria" data-pagina="padaria.html" data-nome="Pedido pelo site" data-tipo="🎨 Modelo · Site com pedidos" data-msg="10 pães franceses e 1 cuca de uva, para buscar às 17h 🥖">🥖 Padaria</button>
@@ -248,76 +261,12 @@
       </ul>
     </section>
 
-    <!-- ===================== 3B. SITES NO AR ===================== -->
-    <!-- Trabalhos de verdade, de clientes reais. A imagem é um print do início de cada site -->
-    <!-- ===== O MOMENTO "UAU": UM SITE SENDO CRIADO ENQUANTO A PESSOA ROLA =====
-         A seção é bem alta, e o "palco" fica grudado na tela (sticky) enquanto ela passa.
-         O JavaScript mede quanto da seção já foi rolado e avança uma fase por vez:
-         0 rascunho cinza → 1 cores e textos sendo digitados → 2 a foto → 3 preços e botão → 4 a mensagem chega.
-         Os botões "Escolha o seu negócio" trocam o site que está sendo montado
-         (os textos, preços, cores e fotos de cada negócio ficam no index.js, item 14).
-         Sem JavaScript (ou com "menos movimento"), o site do salão aparece pronto, de uma vez. -->
-    <section class="montagem" id="montagem" aria-label="Como o seu site fica pronto">
-      <div class="montagem-palco">
-        <div class="montagem-textos">
-          <p class="sobre">Do zero ao WhatsApp</p>
-          <ol class="etapas">
-            <li data-etapa="0"><span class="etapa-num">01</span> Começa no <em>rascunho</em>.</li>
-            <li data-etapa="1"><span class="etapa-num">02</span> Ganha as cores e o <em>seu nome</em>.</li>
-            <li data-etapa="2"><span class="etapa-num">03</span> Uma foto que <em>vende</em>.</li>
-            <li data-etapa="3"><span class="etapa-num">04</span> Preços claros e um botão pro <em>WhatsApp</em>.</li>
-            <li data-etapa="4"><span class="etapa-num">05</span> E o cliente <em>te chama</em>.</li>
-          </ol>
-          <div class="montagem-barra" aria-hidden="true"><i></i></div>
-
-          <!-- Escolha do negócio: só aparece com JavaScript (classe so-js) -->
-          <div class="montagem-escolha so-js" role="group" aria-label="Escolha um tipo de negócio para ver o site sendo montado">
-            <p>Veja com o seu negócio:</p>
-            <button type="button" aria-pressed="true" data-negocio="salao">💇 Salão</button>
-            <button type="button" aria-pressed="false" data-negocio="padaria">🥖 Padaria</button>
-            <button type="button" aria-pressed="false" data-negocio="oficina">🔧 Oficina</button>
-            <button type="button" aria-pressed="false" data-negocio="petshop">🐾 Pet shop</button>
-          </div>
-        </div>
-
-        <div class="montagem-cena" aria-hidden="true">
-          <div class="mini-celular">
-            <span class="mini-ilha"></span>
-            <div class="mini-tela" data-fase="4">
-              <div class="mini-bloco mini-menu">
-                <strong data-campo="nome">Studio Aurora</strong><span>☰</span>
-              </div>
-              <div class="mini-bloco mini-titulo">
-                <small data-campo="sub">Salão de beleza · Rio Grande</small>
-                <p><span data-campo="titulo">Seu cabelo do jeito</span> <em data-campo="destaque">que você sonhou</em></p>
-              </div>
-              <div class="mini-bloco mini-foto">
-                <img data-campo="foto" src="img/montagem/salao.webp" alt="" width="640" height="640" loading="lazy">
-              </div>
-              <div class="mini-bloco mini-precos">
-                <p><span data-campo="p0">Corte feminino</span><b data-campo="v0">R$ 60</b></p>
-                <p><span data-campo="p1">Escova</span><b data-campo="v1">R$ 45</b></p>
-                <p><span data-campo="p2">Mão e pé</span><b data-campo="v2">R$ 60</b></p>
-              </div>
-              <div class="mini-bloco mini-botao">💬 <span data-campo="botao">Agendar pelo WhatsApp</span></div>
-            </div>
-            <span class="mini-reflexo"></span>
-          </div>
-          <div class="mini-notificacao">
-            <span class="notif-icone">💬</span>
-            <div>
-              <p class="notif-topo"><strong>Nova mensagem</strong> · agora</p>
-              <p class="notif-texto" data-campo="msg">Oi! Vi o site. Tem horário pra escova no sábado?</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <!-- ===================== 3B. TRABALHOS ===================== -->
+    <!-- A imagem é um print do início de cada site -->
     <section id="trabalhos">
       <p class="sobre">Portfólio</p>
-      <h2>Sites que já estão no ar</h2>
-      <p>Negócios de Rio Grande que já atendem os clientes por um site feito por mim.</p>
+      <h2>Sites que eu criei</h2>
+      <p>Trabalhos feitos para negócios de Rio Grande.</p>
 
       <div class="trabalhos">
         <article class="trabalho">
@@ -353,6 +302,57 @@
       <h2>Modelos prontos para o seu tipo de negócio</h2>
       <p>Clique e veja como o seu site pode ficar. Eu adapto cores, fotos e textos para a sua marca.</p>
 
+      <!-- Os modelos ficam em dois grupos: os simples (sem vídeo) e os que têm abertura de cinema -->
+      <div class="grupo-modelos">
+        <h3>Diretos ao ponto</h3>
+        <p>Abrem rápido, e o cliente já resolve o que veio fazer.</p>
+      </div>
+      <div class="cartoes">
+        <article class="cartao">
+          <a class="previa" href="pizzaria.html" aria-hidden="true" tabindex="-1">
+            <img src="img/portfolio/modelo-pizzaria.jpg" alt="" width="960" height="600" loading="lazy">
+          </a>
+          <p class="tipo-site">Site com pedidos</p>
+          <h3>Pizzaria</h3>
+          <p>O cliente monta a pizza, escolhe a bebida e vê o total com a entrega.</p>
+          <a href="pizzaria.html">Ver modelo</a>
+        </article>
+
+        <article class="cartao">
+          <a class="previa" href="barbearia.html" aria-hidden="true" tabindex="-1">
+            <img src="img/portfolio/modelo-barbearia.jpg" alt="" width="960" height="600" loading="lazy">
+          </a>
+          <p class="tipo-site">Landing page</p>
+          <h3>Barbearia</h3>
+          <p>O cliente experimenta o corte no desenho e marca a hora.</p>
+          <a href="barbearia.html">Ver modelo</a>
+        </article>
+
+        <article class="cartao">
+          <a class="previa" href="climatizacao.html" aria-hidden="true" tabindex="-1">
+            <img src="img/portfolio/modelo-climatizacao.jpg" alt="" width="960" height="600" loading="lazy">
+          </a>
+          <p class="tipo-site">Landing page</p>
+          <h3>Ar-condicionado</h3>
+          <p>O cliente acha o aparelho certo, o gasto de luz e até o defeito.</p>
+          <a href="climatizacao.html">Ver modelo</a>
+        </article>
+
+        <article class="cartao">
+          <a class="previa" href="danca.html" aria-hidden="true" tabindex="-1">
+            <img src="img/portfolio/modelo-danca.jpg" alt="" width="960" height="600" loading="lazy">
+          </a>
+          <p class="tipo-site">Landing page</p>
+          <h3>Escola de dança</h3>
+          <p>O aluno acha a aula na grade e aprende o primeiro passo na tela.</p>
+          <a href="danca.html">Ver modelo</a>
+        </article>
+      </div>
+
+      <div class="grupo-modelos">
+        <h3>Com abertura de cinema</h3>
+        <p>A página começa com um filme que anda conforme a pessoa rola.</p>
+      </div>
       <div class="cartoes">
         <!-- <article> = um bloco que faz sentido sozinho (cada cartão é um modelo).
              A <div class="previa"> vai virar a "fotinho" colorida do modelo no CSS -->
@@ -390,7 +390,7 @@
           <a href="padaria.html">Ver modelo</a>
         </article>
 
-        <!-- Projeto conceitual: a cliente é fictícia, por isso fica em Modelos e não em "Sites que já estão no ar" -->
+        <!-- Projeto conceitual: a cliente é fictícia, por isso fica em Modelos e não em "Sites que eu criei" -->
         <article class="cartao">
           <a class="previa" href="projeto-helena-vasconcellos.html" aria-hidden="true" tabindex="-1">
             <img src="img/portfolio/helena-vasconcellos.jpg" alt="" width="960" height="600" loading="lazy">
@@ -499,6 +499,70 @@
       <a class="btn btn-principal"
          href="https://wa.me/5553992032750?text=Ol%C3%A1%2C%20Nycolle!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento."
          target="_blank" rel="noopener">Quero um orçamento</a>
+    </section>
+
+    <!-- ===== O MOMENTO "UAU": UM SITE SENDO CRIADO ENQUANTO A PESSOA ROLA =====
+         A seção é bem alta, e o "palco" fica grudado na tela (sticky) enquanto ela passa.
+         O JavaScript mede quanto da seção já foi rolado e avança uma fase por vez:
+         0 rascunho cinza → 1 cores e textos sendo digitados → 2 a foto → 3 preços e botão → 4 a mensagem chega.
+         Os botões "Escolha o seu negócio" trocam o site que está sendo montado
+         (os textos, preços, cores e fotos de cada negócio ficam no index.js, item 14).
+         Sem JavaScript (ou com "menos movimento"), o site do salão aparece pronto, de uma vez. -->
+    <section class="montagem" id="montagem" aria-label="Como o seu site fica pronto">
+      <div class="montagem-palco">
+        <div class="montagem-textos">
+          <p class="sobre">Do zero ao WhatsApp</p>
+          <ol class="etapas">
+            <li data-etapa="0"><span class="etapa-num">01</span> Começa no <em>rascunho</em>.</li>
+            <li data-etapa="1"><span class="etapa-num">02</span> Ganha as cores e o <em>seu nome</em>.</li>
+            <li data-etapa="2"><span class="etapa-num">03</span> Uma foto que <em>vende</em>.</li>
+            <li data-etapa="3"><span class="etapa-num">04</span> Preços claros e um botão pro <em>WhatsApp</em>.</li>
+            <li data-etapa="4"><span class="etapa-num">05</span> E o cliente <em>te chama</em>.</li>
+          </ol>
+          <div class="montagem-barra" aria-hidden="true"><i></i></div>
+
+          <!-- Escolha do negócio: só aparece com JavaScript (classe so-js) -->
+          <div class="montagem-escolha so-js" role="group" aria-label="Escolha um tipo de negócio para ver o site sendo montado">
+            <p>Veja com o seu negócio:</p>
+            <button type="button" aria-pressed="true" data-negocio="salao">💇 Salão</button>
+            <button type="button" aria-pressed="false" data-negocio="padaria">🥖 Padaria</button>
+            <button type="button" aria-pressed="false" data-negocio="oficina">🔧 Oficina</button>
+            <button type="button" aria-pressed="false" data-negocio="petshop">🐾 Pet shop</button>
+          </div>
+        </div>
+
+        <div class="montagem-cena" aria-hidden="true">
+          <div class="mini-celular">
+            <span class="mini-ilha"></span>
+            <div class="mini-tela" data-fase="4">
+              <div class="mini-bloco mini-menu">
+                <strong data-campo="nome">Studio Aurora</strong><span>☰</span>
+              </div>
+              <div class="mini-bloco mini-titulo">
+                <small data-campo="sub">Salão de beleza · Rio Grande</small>
+                <p><span data-campo="titulo">Seu cabelo do jeito</span> <em data-campo="destaque">que você sonhou</em></p>
+              </div>
+              <div class="mini-bloco mini-foto">
+                <img data-campo="foto" src="img/montagem/salao.webp" alt="" width="640" height="640" loading="lazy">
+              </div>
+              <div class="mini-bloco mini-precos">
+                <p><span data-campo="p0">Corte feminino</span><b data-campo="v0">R$ 60</b></p>
+                <p><span data-campo="p1">Escova</span><b data-campo="v1">R$ 45</b></p>
+                <p><span data-campo="p2">Mão e pé</span><b data-campo="v2">R$ 60</b></p>
+              </div>
+              <div class="mini-bloco mini-botao">💬 <span data-campo="botao">Agendar pelo WhatsApp</span></div>
+            </div>
+            <span class="mini-reflexo"></span>
+          </div>
+          <div class="mini-notificacao">
+            <span class="notif-icone">💬</span>
+            <div>
+              <p class="notif-topo"><strong>Nova mensagem</strong> · agora</p>
+              <p class="notif-texto" data-campo="msg">Oi! Vi o site. Tem horário pra escova no sábado?</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===================== 7. COMO FUNCIONA ===================== -->
