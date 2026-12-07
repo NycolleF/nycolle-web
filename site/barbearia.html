@@ -7,7 +7,7 @@
   <!-- MODELO de demonstração: o negócio é inventado.
        Para um cliente de verdade, troque nome, textos, preços e o número do WhatsApp (no fim do arquivo) -->
   <title>Barbearia do Tico | Modelo de site para barbearia</title>
-  <meta name="description" content="Modelo de site para barbearia: o cliente experimenta o corte e a barba no desenho, escolhe o barbeiro, o dia e a hora e marca pelo WhatsApp.">
+  <meta name="description" content="Modelo de site para barbearia: o cliente escolhe o corte, a barba, o barbeiro, o dia e a hora e marca pelo WhatsApp.">
   <link rel="canonical" href="https://sounyweb.com.br/barbearia.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -15,127 +15,130 @@
   <meta property="og:site_name" content="Nyweb">
   <meta property="og:url" content="https://sounyweb.com.br/barbearia.html">
   <meta property="og:title" content="Barbearia do Tico | Modelo de site para barbearia">
-  <meta property="og:description" content="Modelo de site para barbearia: o cliente experimenta o corte e a barba no desenho, escolhe o barbeiro, o dia e a hora e marca pelo WhatsApp.">
+  <meta property="og:description" content="Modelo de site para barbearia: o cliente escolhe o corte, a barba, o barbeiro, o dia e a hora e marca pelo WhatsApp.">
   <meta property="og:image" content="https://sounyweb.com.br/img/portfolio/modelo-barbearia.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Work+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Work+Sans:wght@400;600&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Manrope:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Manrope:wght@400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="css/simples.css">
   <style>
-    :root { --azul: #15346b; --verm: #c5302a; --menta: #c5e0d3; --topo: #c5e0d3; --lado: clamp(20px, 5vw, 72px); }
-    body { background: var(--menta); color: var(--azul); font: 400 1.0625rem/1.5 "Work Sans", sans-serif; padding-left: 36px; }
-    /* O poste de barbeiro: gira um pouco a cada escolha (o JavaScript muda --giro) */
-    .poste { position: fixed; inset: 0 auto 0 0; z-index: 4; width: 36px; border-right: 4px solid var(--azul); background: repeating-linear-gradient(-45deg, #fff 0 22px, var(--verm) 22px 44px, #fff 44px 66px, var(--azul) 66px 88px) 0 var(--giro, 0) / 100% 124.45px; transition: background-position .7s cubic-bezier(.2, .7, .2, 1); }
-    .marca { font: 400 1.375rem/1 Bevan, serif; }
-    h1, h2 { font: 400 clamp(2.25rem, 4.4vw, 4rem)/1.05 Bevan, serif; }
-    h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); }
-    h3 { font: 400 1.375rem/1.2 Bevan, serif; }
+    /* Marinho de cadeira de barbeiro antiga, osso e latão */
+    :root { --marinho: #18202c; --marinho2: #1f2938; --osso: #e9e3d7; --latao: #bb965f; --linha: rgba(233, 227, 215, .16); --apagado: rgba(233, 227, 215, .66); --topo: #18202c; --lado: clamp(20px, 5vw, 72px); }
+    body { background: var(--marinho); color: var(--osso); font: 400 1.0625rem/1.6 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+    h1, h2, h3, .marca { font-family: "Bodoni Moda", Didot, serif; font-weight: 400; }
+    .marca { font-size: 1.5rem; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.02; letter-spacing: -.01em; }
+    h2 { font-size: clamp(2rem, 3.6vw, 3.125rem); line-height: 1.05; }
+    h3 { font-size: 1.625rem; line-height: 1.1; }
+    .topo { border-bottom: 1px solid var(--linha); }
 
-    /* Espelho: o desenho muda conforme o corte e a barba */
-    .marcar { padding: 20px var(--lado) 64px; }
-    .marcar h1 { margin-bottom: 24px; }
-    .grade { display: grid; grid-template-columns: 1fr 1.05fr 1fr; gap: 32px clamp(24px, 3.4vw, 56px); align-items: start; }
-    .espelho { overflow: hidden; border: 10px solid var(--azul); border-radius: 999px 999px 0 0; background: #fff; }
-    .espelho svg { width: 100%; }
-    legend { font-weight: 600; margin-bottom: 8px; }
-    fieldset { margin-bottom: 20px; }
+    /* Marcar */
+    .marcar { padding: 56px var(--lado) 88px; }
+    .abre { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px 64px; align-items: end; margin-bottom: 48px; }
+    .abre p { max-width: 40ch; color: var(--apagado); }
+    .grade { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px clamp(32px, 5vw, 80px); align-items: start; }
+    legend { margin-bottom: 10px; color: var(--apagado); font-size: .9375rem; }
+    fieldset { margin-bottom: 28px; }
     input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
     label { position: relative; cursor: pointer; }
-    label:has(:focus-visible) { outline: 3px solid var(--verm); outline-offset: 2px; }
+    label:has(:focus-visible) { outline: 2px solid var(--latao); outline-offset: 2px; }
     .op { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .op label { display: grid; place-content: center; min-height: 48px; padding: 6px 4px; background: #fff; text-align: center; line-height: 1.15; }
-    .op label:has(:checked) { background: var(--azul); color: #fff; }
+    .op label { display: grid; place-content: center; min-height: 52px; padding: 6px 4px; border: 1px solid var(--linha); text-align: center; line-height: 1.2; transition: background .15s, color .15s; }
+    .op label:hover { border-color: var(--apagado); }
+    .op label:has(:checked) { background: var(--osso); border-color: var(--osso); color: var(--marinho); }
     .op label:has(:disabled) { visibility: hidden; }
-    .cortes label { padding: 4px 4px 10px; }
-    .cortes svg { width: 100%; height: 92px; }
-    .tons { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
-    .tons + .tons { margin-top: 10px; }
-    .tons label { width: 40px; height: 40px; border-radius: 50%; background: var(--cor); border: 3px solid var(--menta); box-shadow: 0 0 0 2px transparent; }
-    .tons label:has(:checked) { box-shadow: 0 0 0 3px var(--azul); }
+    .op small { display: block; margin-top: 2px; font-size: .8125rem; opacity: .7; }
+    /* Os cortes viram uma lista, com tempo e preço */
+    .cortes { grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    .cortes label { display: flex; justify-content: space-between; align-items: baseline; min-height: 56px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--linha); text-align: left; }
+    .cortes label span { font-family: "Bodoni Moda", serif; font-size: 1.25rem; }
+    .cortes small { margin: 0; white-space: nowrap; font-size: .875rem; }
+    .cortes label { gap: 12px; }
+    @media (max-width: 1180px) { .cortes { grid-template-columns: minmax(0, 1fr); } }
     .dias { grid-template-columns: repeat(5, 1fr); }
-    .dias b { display: block; font-size: 1.375rem; }
+    .dias b { display: block; font: 400 1.5rem/1.1 "Bodoni Moda", serif; }
     .horas { grid-template-columns: repeat(4, 1fr); }
-    .resumo { font-size: 1.125rem; margin-bottom: 14px; min-height: 4.5em; }
-    .botao { display: block; width: 100%; padding: 16px; border: 0; background: var(--verm); color: #fff; font-weight: 600; text-align: center; text-decoration: none; }
-    .botao:hover { background: #a32520; }
+    .ficha { padding: clamp(22px, 2.6vw, 34px); background: var(--marinho2); border-top: 2px solid var(--latao); }
+    .resumo { font-size: 1.125rem; margin-bottom: 20px; min-height: 4.8em; }
+    .botao { display: block; width: 100%; padding: 16px; border: 0; background: var(--latao); color: var(--marinho); font-weight: 600; text-align: center; text-decoration: none; }
+    .botao:hover { background: #cfab74; }
 
     /* Preços */
-    .precos { display: grid; grid-template-columns: 1fr 1.8fr; gap: 24px 64px; padding: 72px var(--lado); background: #fff; }
-    .precos p { margin-top: 12px; max-width: 34ch; }
-    .precos li a { display: flex; align-items: baseline; gap: 12px; padding: 11px 14px; font: 400 clamp(1.1875rem, 2vw, 1.625rem)/1.2 Bevan, serif; text-decoration: none; }
-    .precos i { flex: 1; border-bottom: 3px dotted; opacity: .45; }
-    .precos li a:hover { background: var(--azul); color: #fff; }
+    .precos { display: grid; grid-template-columns: 1fr 1.8fr; gap: 24px 64px; padding: 88px var(--lado); background: var(--osso); color: var(--marinho); }
+    .precos p { margin-top: 14px; max-width: 34ch; color: rgba(24, 32, 44, .72); }
+    .precos li a { display: flex; align-items: baseline; gap: 14px; padding: 14px 4px; border-bottom: 1px solid rgba(24, 32, 44, .16); font-size: 1.1875rem; text-decoration: none; }
+    .precos li span:last-child { font: 400 1.375rem/1 "Bodoni Moda", serif; }
+    .precos i { flex: 1; border-bottom: 1px dotted; opacity: .4; }
+    .precos li a:hover { color: #7d5d2c; }
 
     /* Equipe */
-    .equipe { padding: 72px var(--lado) 0; background: var(--azul); color: #fff; }
-    .equipe ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(24px, 4vw, 64px); margin-top: 32px; }
-    .equipe li { display: flex; flex-direction: column; }
-    .equipe p { flex: 1; margin: 8px 0 16px; }
-    .equipe button { align-self: start; padding: 11px 18px; border: 2px solid #fff; background: none; font-weight: 600; }
-    .equipe button:hover { background: #fff; color: var(--azul); }
-    .equipe svg { width: min(100%, 300px); margin: 24px auto 0; }
+    .equipe { padding: 88px var(--lado); }
+    .equipe ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(24px, 4vw, 64px); margin-top: 40px; }
+    .equipe li { display: flex; flex-direction: column; padding-top: 20px; border-top: 1px solid var(--latao); }
+    .equipe h3 { font-size: clamp(2rem, 3vw, 2.5rem); }
+    .equipe .faz { margin-top: 4px; color: var(--latao); font-size: .9375rem; }
+    .equipe p:not(.faz) { flex: 1; margin: 12px 0 20px; color: var(--apagado); }
+    .equipe button { align-self: start; padding: 11px 18px; border: 1px solid var(--osso); background: none; font-weight: 500; }
+    .equipe button:hover { background: var(--osso); color: var(--marinho); }
 
     /* Clube */
-    .clube { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; align-items: center; padding: 72px var(--lado); background: var(--verm); color: #fff; }
-    .clube .op { grid-template-columns: repeat(4, 1fr); margin-top: 8px; color: var(--azul); }
-    .clube .op label { min-height: 64px; font: 400 1.5rem/1 Bevan, serif; }
-    .clube p { margin-top: 12px; max-width: 44ch; }
-    .clube strong { display: block; font: 400 clamp(3rem, 7vw, 6rem)/1 Bevan, serif; }
+    .clube { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; align-items: center; padding: 88px var(--lado); background: var(--marinho2); }
+    .clube .op { grid-template-columns: repeat(4, 1fr); margin-top: 8px; }
+    .clube .op label { min-height: 64px; font: 400 1.75rem/1 "Bodoni Moda", serif; }
+    .clube p { margin-top: 14px; max-width: 44ch; color: var(--apagado); }
+    .clube strong { display: block; font: 400 clamp(3.5rem, 8vw, 6.5rem)/1 "Bodoni Moda", serif; color: var(--latao); }
 
-    .info { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 40px clamp(32px, 5vw, 72px); padding: 64px var(--lado); }
-    .info h2 { font-size: 1.5rem; margin-bottom: 12px; }
-    .rodape { background: var(--azul); color: #fff; }
-    @media (max-width: 1100px) and (min-width: 861px) { .grade { grid-template-columns: 1fr 1fr; } }
+    .info { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 40px clamp(32px, 5vw, 72px); padding: 72px var(--lado); }
+    .info h2 { font-size: 1.625rem; margin-bottom: 14px; }
+    .info p, .horario { color: var(--apagado); }
+    .horario .hoje { color: var(--osso); }
+    .perguntas details { border-bottom: 1px solid var(--linha); }
+    .perguntas details p { color: var(--apagado); }
+    .rodape { border-top: 1px solid var(--linha); color: var(--apagado); }
     @media (max-width: 860px) {
-      body { padding-left: 16px; }
-      .poste { width: 16px; border-right-width: 2px; }
-      .grade, .precos, .equipe ul, .clube, .info { grid-template-columns: minmax(0, 1fr); }
-      .espelho { width: min(64%, 260px); margin: auto; border-width: 7px; }
-      .grade { gap: 20px; }
-      .precos, .clube, .info { padding-block: 48px; }
-      .equipe { padding-top: 48px; }
-      .equipe li { display: grid; grid-template-columns: 1fr 120px; gap: 0 16px; }
-      .equipe li > * { grid-column: 1; }
-      .equipe svg { grid-column: 2; grid-row: 1 / span 3; align-self: end; margin: 0; }
-      .equipe button { margin-bottom: 24px; justify-self: start; }
+      .abre, .grade, .precos, .equipe ul, .clube, .info { grid-template-columns: minmax(0, 1fr); }
+      .marcar { padding-top: 36px; }
+      .abre { margin-bottom: 32px; }
+      .cortes { grid-template-columns: minmax(0, 1fr); }
+      .precos, .equipe, .clube, .info { padding-block: 56px; }
     }
   </style>
 </head>
 <body>
   <p class="aviso">Este é um modelo da Nyweb. <a href="index.html#modelos">Ver outros modelos</a></p>
 
-  <div class="poste" aria-hidden="true"></div>
   <header class="topo"><a class="marca" href="barbearia.html">Barbearia do Tico</a>
     <nav><a href="#marcar">Marcar</a><a href="#precos">Preços</a><a href="#equipe">Equipe</a><a href="#onde">Onde fica</a></nav>
   </header>
 
   <main>
     <form class="marcar" id="marcar">
-      <h1>Experimente o corte e marque a hora</h1>
+      <div class="abre">
+        <h1>Marque o seu horário</h1>
+        <p>Escolha o serviço, o barbeiro e a hora. A mensagem chega pronta no nosso WhatsApp.</p>
+      </div>
       <div class="grade">
-        <div>
-          <div class="espelho"><svg viewBox="-110 -135 220 262" role="img" aria-label="Desenho com o corte e a barba escolhidos"></svg></div>
-        </div>
         <div>
           <fieldset><legend>Corte</legend><div class="op cortes"></div></fieldset>
           <fieldset><legend>Barba</legend><div class="op barbas"></div></fieldset>
-          <fieldset><legend>Deixe parecido com você</legend><div class="tons"></div><div class="tons"></div></fieldset>
+          <fieldset><legend>Com quem</legend><div class="op quem"></div></fieldset>
         </div>
         <div>
-          <fieldset><legend>Com quem</legend><div class="op quem"></div></fieldset>
           <fieldset><legend>Dia</legend><div class="op dias"></div></fieldset>
           <fieldset><legend>Hora</legend><div class="op horas"></div></fieldset>
-          <p class="resumo" aria-live="polite"></p>
-          <a class="botao" id="enviar" target="_blank" rel="noopener">Marcar pelo WhatsApp</a>
+          <div class="ficha">
+            <p class="resumo" aria-live="polite"></p>
+            <a class="botao" id="enviar" target="_blank" rel="noopener">Marcar pelo WhatsApp</a>
+          </div>
         </div>
       </div>
     </form>
 
     <section class="precos" id="precos">
-      <div><h2>Preços</h2><p>Quer só um serviço, sem passar pelo espelho? Toque nele e marque direto.</p></div>
+      <div><h2>Preços</h2><p>Toque no serviço para marcar direto pelo WhatsApp.</p></div>
       <ul></ul>
     </section>
 
@@ -146,7 +149,7 @@
 
     <section class="clube">
       <form>
-        <h2>Corta todo mês? Entre no clube</h2>
+        <h2>Clube mensal</h2>
         <p>Você paga uma vez por mês e marca quando quiser. Dá para sair a qualquer hora.</p>
         <fieldset style="margin: 24px 0 0"><legend>Quantos cortes por mês?</legend><div class="op vezes"></div></fieldset>
       </form>
@@ -162,7 +165,7 @@
       <div class="perguntas"><h2>Perguntas comuns</h2>
         <details><summary>Posso ir sem marcar?</summary><p>Pode, se tiver cadeira livre. De manhã costuma ser mais calmo.</p></details>
         <details><summary>E se eu me atrasar?</summary><p>A gente espera 10 minutos. Depois disso, encaixa no próximo horário livre.</p></details>
-        <details><summary>Cortam cabelo de criança?</summary><p>Sim, a partir dos 2 anos. Tem cadeirinha e desenho na TV.</p></details>
+        <details><summary>Cortam cabelo de criança?</summary><p>Sim, a partir dos 2 anos.</p></details>
         <details><summary>Como posso pagar?</summary><p>Pix, cartão ou dinheiro, depois do corte.</p></details>
       </div>
     </section>
@@ -183,48 +186,16 @@
     // Deixa em negrito o dia de hoje na tabela de horário
     $$('.horario:not(.taxas) tr')[(new Date().getDay() + 6) % 7]?.classList.add('hoje');
 
-    // CORTES: nome, preço, minutos, o que vai atrás da cabeça e o que vai na frente
-    const lateral = '<path d="M-46-4L-45-46L-38-58L-39-16ZM46-4L45-46L38-58L39-16Z" opacity=".5"/>';
-    const cortes = [
-      ['Degradê', 45, 45, '', lateral + '<path d="M-46-36Q-54-80-12-88Q48-94 46-36Q40-56 24-57Q-6-50-28-58Q-42-54-46-36Z"/>'],
-      ['Social', 40, 40, '', '<path d="M-48-4Q-60-84-6-93Q58-94 48-4L43-10Q45-38 36-54Q2-44-24-68Q-40-52-43-10Z"/>'],
-      ['Topete', 50, 50, '', lateral + '<path d="M-46-38Q-62-78-34-98Q4-126 42-104Q60-82 46-38Q40-58 20-62Q-8-66-26-58Q-40-54-46-38Z"/><path d="M-30-76Q0-104 34-88" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".3"/>'],
-      ['Raspado', 30, 25, '', '<path d="M-47-8Q-54-78 0-79Q54-78 47-8L42-20Q43-48 30-54Q0-58-30-54Q-43-48-42-20Z" opacity=".72"/>'],
-      ['Black power', 50, 50, '<path d="M0-128Q26-132 44-114Q70-106 74-80Q88-54 74-30Q68-4 46 0H-46Q-68-4-74-30Q-88-54-74-80Q-70-106-44-114Q-26-132 0-128Z"/>', '<path d="M-47-16Q-60-88 0-92Q60-88 47-16Q42-48 26-54Q0-58-26-54Q-42-48-47-16Z"/>'],
-      ['Comprido', 45, 40, '<path d="M-52-40Q-60-92 0-94Q60-92 52-40Q54 10 66 52Q50 66 34 60H-34Q-50 66-66 52Q-54 10-52-40Z"/>', '<path d="M0-80Q-14-50-44-28Q-46 0-52 20Q-62-90 0-94Q62-90 52 20Q46 0 44-28Q14-50 0-80Z"/>'],
-    ];
-    // BARBAS: nome, quanto soma no preço, minutos e o desenho
-    const cheia = 'M-47-6Q-48 46-24 66Q0 82 24 66Q48 46 47-6Q42 18 28 24Q12 14 0 18Q-12 14-28 24Q-42 18-47-6Z';
-    const barbas = [
-      ['Sem barba', 0, 0, ''],
-      ['Por fazer', 15, 15, `<path d="${cheia}" opacity=".32"/>`],
-      ['Cheia', 25, 25, `<path d="${cheia}"/>`],
-      ['Cavanhaque', 25, 20, '<path d="M-20 24Q0 14 20 24Q24 58 0 72Q-24 58-20 24Z"/>'],
-      ['Bigode', 15, 10, '<path d="M0 20Q-12 12-28 32Q-12 34 0 28Q12 34 28 32Q12 12 0 20Z"/>'],
-      ['Longa', 30, 30, '<path d="M-47-6Q-50 60-24 92Q0 116 24 92Q50 60 47-6Q42 18 28 24Q12 14 0 18Q-12 14-28 24Q-42 18-47-6Z"/>'],
-    ];
-    const cabelos = ['#1d1a1f', '#5a331f', '#b8521f', '#d9a441', '#9a9aa0'], peles = ['#f3cdb0', '#d9a06f', '#a86a3f', '#6b3f28'];
+    // CORTES: nome, preço e minutos
+    const cortes = [['Degradê', 45, 45], ['Social', 40, 40], ['Topete', 50, 50], ['Raspado', 30, 25], ['Black power', 50, 50], ['Comprido', 45, 40]];
+    // BARBAS: nome, quanto soma no preço e minutos
+    const barbas = [['Sem barba', 0, 0], ['Por fazer', 15, 15], ['Cheia', 25, 25], ['Cavanhaque', 25, 20], ['Bigode', 15, 10], ['Longa', 30, 30]];
 
-    // Monta uma cabeça com o corte, a barba, a cor do cabelo e a cor da pele
-    function cabeca(corte, barba, cabelo, pele, roupa = '#c5302a') {
-      const [, , , atras, frente] = cortes[corte];
-      return `<g fill="${cabelo}">${atras}</g>
-        <path d="M-90 130Q-80 94-24 78V40H24V78Q80 94 90 130Z" fill="${pele}"/><path d="M-24 60Q0 80 24 60V72Q0 92-24 72Z" opacity=".16"/>
-        <path d="M-104 130Q-100 88-34 79Q0 112 34 79Q100 88 104 130Z" fill="${roupa}"/>
-        <ellipse cx="-48" cy="4" rx="8" ry="13" fill="${pele}"/><ellipse cx="48" cy="4" rx="8" ry="13" fill="${pele}"/>
-        <path d="M-47-20Q-48 38-25 58Q0 74 25 58Q48 38 47-20Q48-74 0-74Q-48-74-47-20Z" fill="${pele}"/>
-        <g fill="${cabelo}">${frente}${barbas[barba][3]}</g>
-        <g fill="none" stroke="${cabelo}" stroke-width="5" stroke-linecap="round"><path d="M-28-18Q-20-23-11-19M28-18Q20-23 11-19"/></g>
-        <circle cx="-19" cy="-5" r="4" fill="#1d1a1f"/><circle cx="19" cy="-5" r="4" fill="#1d1a1f"/>
-        <path d="M0-4Q-9 11 1 13" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" opacity=".28"/>
-        <path d="M-11 37Q0 45 11 37" fill="none" stroke="${barba > 1 && barba !== 4 ? '#f0a596' : '#8c3a33'}" stroke-width="4" stroke-linecap="round"/>`;
-    }
-
-    // EQUIPE: nome, o que faz melhor e como é o desenho (corte, barba, cabelo, pele)
+    // EQUIPE: nome, especialidade e quem é
     const equipe = [
-      ['Tico', 'Abriu a barbearia em 2009. É quem faz o degradê mais baixo da casa.', [3, 5, 4, 1]],
-      ['Duda', 'Corta cabelo comprido e cacheado sem tirar o volume.', [5, 0, 2, 0]],
-      ['Nei', 'Barba na navalha, com toalha quente. Ninguém sai com pressa.', [4, 4, 0, 3]],
+      ['Tico', 'Degradê', 'Abriu a barbearia em 2009. É quem faz o degradê mais baixo da casa.'],
+      ['Duda', 'Cabelo comprido e cacheado', 'Corta sem tirar o volume e explica como manter em casa.'],
+      ['Nei', 'Barba na navalha', 'Toalha quente, navalha e acabamento sem pressa.'],
     ];
     const horas = ['9h', '10h', '11h', '13h30', '14h30', '15h30', '16h', '18h'];
     const avulsos = [['Corte', 40], ['Corte na máquina', 30], ['Barba na navalha', 35], ['Corte infantil', 35], ['Sobrancelha', 15], ['Pintar a barba', 45], ['Hidratação', 30]];
@@ -239,18 +210,16 @@
     const semana = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 
     const opcoes = (onde, nome, lista, marcada = 0) => $(onde).insertAdjacentHTML('beforeend', lista.map((dentro, i) =>
-      `<label${dentro.startsWith('#') ? ` style="--cor:${dentro}" aria-label="${nome === 'pele' ? 'Pele' : 'Cabelo'}, tom ${i + 1}"` : ''}><input type="radio" name="${nome}" value="${i}"${i === marcada ? ' checked' : ''}>${dentro.startsWith('#') ? '' : `<span>${dentro}</span>`}</label>`).join(''));
-    opcoes('.cortes', 'corte', cortes.map((c, i) => `<svg viewBox="-92 -134 184 214" aria-hidden="true">${cabeca(i, 0, '#1d1a1f', '#e2b08a', 'none')}</svg>${c[0]}`));
-    opcoes('.barbas', 'barba', barbas.map((b) => b[0]), 2);
-    opcoes('.tons', 'cabelo', cabelos, 1);
-    opcoes('.tons + .tons', 'pele', peles, 1);
+      `<label><input type="radio" name="${nome}" value="${i}"${i === marcada ? ' checked' : ''}>${dentro}</label>`).join(''));
+    opcoes('.cortes', 'corte', cortes.map(([n, p, m]) => `<span>${n}</span><small>${m} min, R$ ${p}</small>`));
+    opcoes('.barbas', 'barba', barbas.map(([n, p]) => `${n}<small>${p ? '+ R$ ' + p : 'grátis'}</small>`), 2);
     opcoes('.quem', 'quem', equipe.map((e) => e[0]));
     opcoes('.dias', 'dia', dias.map((d) => `${semana[d.getDay()].slice(0, 3)}<b>${d.getDate()}</b>`));
     opcoes('.horas', 'hora', horas);
     opcoes('.vezes', 'vezes', ['1', '2', '3', '4'], 1);
 
     $('.precos ul').innerHTML = avulsos.map(([n, p]) => `<li><a href="${zap(`marcar ${n.toLowerCase()}, R$ ${p}.`)}" target="_blank" rel="noopener"><span>${n}</span><i></i><span>R$ ${p}</span></a></li>`).join('');
-    $('.equipe ul').innerHTML = equipe.map(([n, t, [c, b, cor, p]]) => `<li><h3>${n}</h3><p>${t}</p><button type="button">Marcar com ${n}</button><svg viewBox="-110 -135 220 262" aria-hidden="true">${cabeca(c, b, cabelos[cor], peles[p], '#c5e0d3')}</svg></li>`).join('');
+    $('.equipe ul').innerHTML = equipe.map(([n, faz, t]) => `<li><h3>${n}</h3><p class="faz">${faz}</p><p>${t}</p><button type="button">Marcar com ${n}</button></li>`).join('');
     $$('.equipe button').forEach((b, i) => b.onclick = () => {
       $$('[name=quem]')[i].checked = true;
       mudou();
@@ -264,7 +233,6 @@
       if (sabado && ultima.checked) $('[name=hora]').checked = true;
       ultima.disabled = sabado;
 
-      $('.espelho svg').innerHTML = cabeca(v('corte'), v('barba'), cabelos[v('cabelo')], peles[v('pele')]);
       const c = cortes[v('corte')], b = barbas[v('barba')], d = dias[v('dia')];
       const oque = `${c[0]}${b[1] ? ' e ' + (/^(Big|Cav)/.test(b[0]) ? '' : 'barba ') + b[0].toLowerCase() : ''}`;
       const quando = `com ${equipe[v('quem')][0]}, ${semana[d.getDay()]}, dia ${d.getDate()}, às ${horas[v('hora')]}`;
@@ -275,12 +243,7 @@
       $('.clube strong').textContent = 'R$ ' + preco;
       $('.clube div p').textContent = `por mês, com ${n} ${n > 1 ? 'cortes' : 'corte'}. Sem o clube, sairia R$ ${n * 40}.`;
     }
-    let giro = 0;
-    function mudou() {
-      giro += 62;
-      document.documentElement.style.setProperty('--giro', giro + 'px');
-      atualizar();
-    }
+    const mudou = atualizar;
     $$('form').forEach((f) => { f.onchange = mudou; f.onsubmit = (e) => e.preventDefault(); });
     atualizar();
   </script>

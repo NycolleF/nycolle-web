@@ -21,96 +21,108 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,400..800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,400..800&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="css/simples.css">
   <style>
-    :root { --azul: #0a4fa3; --noite: #10294a; --gelo: #d9edf8; --sol: #ff9a1f; --topo: #fff; --lado: clamp(20px, 5vw, 72px); }
-    body { background: #fff; color: var(--noite); font: 400 1.0625rem/1.5 Archivo, sans-serif; font-stretch: 112%; }
-    .marca { font-size: 1.25rem; font-weight: 800; color: var(--azul); }
-    h1, h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; }
-    h2 { font-size: clamp(1.75rem, 2.8vw, 2.625rem); }
-    .botao { display: inline-block; padding: 15px 22px; border-radius: 999px; background: var(--azul); color: #fff; font-weight: 700; text-align: center; text-decoration: none; }
-    .botao:hover { background: #083d80; }
-    input[type=range] { width: 100%; height: 32px; margin: 0 0 8px; accent-color: var(--azul); }
+    /* Cinza frio de aparelho novo, aço e o cobre da tubulação */
+    :root { --papel: #f3f5f5; --tinta: #152230; --aco: #2b5d84; --cobre: #b3643a; --linha: #d3d9dc; --apagado: #55626e; --topo: #fff; --lado: clamp(20px, 5vw, 72px); }
+    body { background: #fff; color: var(--tinta); font: 400 1.0625rem/1.6 "IBM Plex Sans", sans-serif; font-variant-numeric: tabular-nums; }
+    .marca { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; }
+    .topo { border-bottom: 1px solid var(--linha); }
+    h1, h2 { font-weight: 500; letter-spacing: -.025em; line-height: 1.08; }
+    h1 { font-size: clamp(2.125rem, 3.6vw, 3.25rem); }
+    h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
+    .botao { display: inline-block; padding: 14px 22px; border-radius: 3px; background: var(--aco); color: #fff; font-weight: 500; text-align: center; text-decoration: none; }
+    .botao:hover { background: #204a6b; }
+    input[type=range] { width: 100%; height: 32px; margin: 0 0 8px; accent-color: var(--aco); }
 
     /* Qual aparelho serve */
-    .calcular { display: grid; grid-template-columns: 1fr 1.1fr; background: var(--gelo); }
-    .medidas { padding: clamp(28px, 4vw, 56px) var(--lado); }
-    h1 { margin-bottom: 28px; }
+    .calcular { display: grid; grid-template-columns: 1fr 1.1fr; border-bottom: 1px solid var(--linha); }
+    .medidas { padding: clamp(32px, 4.4vw, 64px) var(--lado); }
+    h1 { margin-bottom: 32px; }
     .linha { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; }
-    .linha output { font-weight: 700; }
+    .linha output { font-weight: 600; }
     .conta { display: flex; align-items: center; gap: 14px; }
-    .conta button { width: 44px; height: 44px; padding: 0; border: 2px solid var(--azul); border-radius: 50%; background: #fff; color: var(--azul); font-size: 1.375rem; line-height: 1; }
+    .conta button { width: 40px; height: 40px; padding: 0; border: 1px solid var(--linha); border-radius: 3px; background: #fff; font-size: 1.25rem; line-height: 1; }
+    .conta button:hover:not(:disabled) { border-color: var(--tinta); }
     .conta button:disabled { opacity: .35; cursor: default; }
     .conta output { min-width: 1.5ch; text-align: center; }
-    .sol input { width: 26px; height: 26px; accent-color: var(--azul); }
-    .planta { display: grid; place-items: center; min-width: 0; background: var(--azul); }
-    .planta svg { width: 100%; max-height: 620px; }
+    .sol input { width: 22px; height: 22px; accent-color: var(--aco); }
+    /* A planta, desenhada como um projeto técnico */
+    .planta { display: grid; place-items: center; min-width: 0; background: var(--papel) radial-gradient(#c7cfd3 1px, transparent 1.2px) 0 0 / 22px 22px; border-left: 1px solid var(--linha); }
+    .planta svg { width: 100%; max-height: 600px; }
     #comodo { transition: transform .35s cubic-bezier(.2, .8, .3, 1); }
     #raios { opacity: 0; transition: opacity .35s; }
     .com-sol #raios { opacity: 1; }
     .pessoa { transition: opacity .25s, scale .25s; transform-box: fill-box; transform-origin: center; }
     .pessoa.fora { opacity: 0; scale: .3; }
-    .resultado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; margin-top: 24px; padding-top: 22px; border-top: 2px solid var(--azul); }
-    .resultado strong { display: block; font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; color: var(--azul); }
-    .nota { margin-top: 18px; font-size: .9375rem; }
+    .resultado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--tinta); }
+    .resultado p { color: var(--apagado); }
+    .resultado strong { display: block; font-size: clamp(2.25rem, 3.6vw, 3.25rem); line-height: 1.05; font-weight: 500; letter-spacing: -.03em; color: var(--tinta); }
+    .nota { margin-top: 18px; font-size: .9375rem; color: var(--apagado); }
 
     /* Conta de luz */
-    .luz { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px clamp(32px, 6vw, 96px); align-items: center; padding: 80px var(--lado); }
-    .luz p { margin: 12px 0 20px; }
-    .barras dt { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 6px; }
-    .barras dt b { font-size: 1.75rem; line-height: 1; white-space: nowrap; }
-    .barras dd { height: 56px; margin-bottom: 24px; background: var(--azul); width: var(--larg); transition: width .35s cubic-bezier(.2, .8, .3, 1); }
-    .barras dd.comum { background: var(--sol); }
+    .luz { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px clamp(32px, 6vw, 96px); align-items: center; padding: 88px var(--lado); }
+    .luz p { margin: 12px 0 20px; color: var(--apagado); }
+    .barras dt { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 8px; }
+    .barras dt b { font-size: 1.5rem; font-weight: 500; line-height: 1; white-space: nowrap; }
+    .barras dd { height: 10px; margin-bottom: 28px; background: var(--aco); width: var(--larg); transition: width .35s cubic-bezier(.2, .8, .3, 1); }
+    .barras dd.comum { background: var(--cobre); }
+    #economia { color: var(--apagado); }
 
     /* Defeitos */
-    .defeitos { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px clamp(32px, 5vw, 80px); padding: 72px var(--lado); background: var(--noite); color: #fff; }
-    .sintomas { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-    .sintomas button { min-height: 46px; padding: 8px 18px; border: 2px solid #fff; border-radius: 999px; background: none; }
-    .sintomas button[aria-pressed=true] { background: #fff; color: var(--noite); font-weight: 700; }
+    .defeitos { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px clamp(32px, 5vw, 80px); padding: 88px var(--lado); background: var(--tinta); color: #fff; }
+    .sintomas { display: flex; flex-wrap: wrap; gap: 6px; margin: 28px 0; }
+    .sintomas button { min-height: 44px; padding: 8px 16px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 3px; background: none; }
+    .sintomas button:hover { border-color: #fff; }
+    .sintomas button[aria-pressed=true] { background: #fff; border-color: #fff; color: var(--tinta); }
     .diagnostico { min-height: 15em; }
-    .diagnostico dt { font-weight: 700; }
-    .diagnostico dd { margin-bottom: 14px; max-width: 52ch; }
-    .defeitos .botao { background: var(--sol); color: var(--noite); }
+    .diagnostico dt { font-size: .9375rem; color: rgba(255, 255, 255, .6); }
+    .diagnostico dd { margin-bottom: 16px; max-width: 52ch; }
+    .defeitos .botao { background: #fff; color: var(--tinta); }
+    .defeitos .botao:hover { background: var(--papel); }
     .defeitos svg { width: 100%; align-self: center; }
     .ef { display: none; }
     [data-defeito=pinga] .pinga, [data-defeito=quente] .quente, [data-defeito=barulho] .barulho, [data-defeito=cheiro] .cheiro, [data-defeito=morto] .morto { display: block; }
-    .pinga path { animation: pingar 1.3s infinite ease-in; }
+    .pinga path { animation: pingar 1.4s infinite ease-in; }
     .pinga path:nth-child(2) { animation-delay: .5s; } .pinga path:nth-child(3) { animation-delay: .9s; }
-    @keyframes pingar { from { transform: translateY(-14px); opacity: 1; } 90% { opacity: 1; } to { transform: translateY(120px); opacity: 0; } }
-    .quente path, .cheiro path { animation: soprar 1.6s infinite alternate ease-in-out; }
-    @keyframes soprar { to { transform: translateY(14px); } }
+    @keyframes pingar { from { transform: translateY(-10px); opacity: 1; } 90% { opacity: 1; } to { transform: translateY(110px); opacity: 0; } }
+    .quente path, .cheiro path { animation: soprar 1.8s infinite alternate ease-in-out; }
+    @keyframes soprar { to { transform: translateY(12px); } }
     [data-defeito=barulho] .aparelho { animation: tremer .12s infinite alternate linear; }
-    @keyframes tremer { from { transform: translate(-2px, 1px); } to { transform: translate(2px, -1px); } }
-    [data-defeito=morto] .luzinha { fill: #7b8794; }
+    @keyframes tremer { from { transform: translate(-1.5px, .5px); } to { transform: translate(1.5px, -.5px); } }
+    [data-defeito=morto] .luzinha { fill: #55626e; }
 
-    /* Instalação e preços */
-    .visita { padding: 80px var(--lado) 72px; }
-    .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 36px; }
-    .passos svg { width: 100%; height: 150px; margin-bottom: 16px; background: var(--gelo); }
-    .passos b { display: block; font-size: 1.25rem; }
-    .precos { display: grid; grid-template-columns: 1fr 1.8fr; gap: 24px 64px; padding: 72px var(--lado); background: var(--gelo); }
-    .precos p { margin-top: 12px; max-width: 36ch; }
+    /* Instalação: uma linha do tempo */
+    .visita { padding: 88px var(--lado); }
+    .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 40px; }
+    .passos li { padding-top: 18px; border-top: 1px solid var(--tinta); color: var(--apagado); }
+    .passos b { display: block; margin-bottom: 8px; font-size: 2rem; font-weight: 500; letter-spacing: -.02em; color: var(--tinta); }
+    .precos { display: grid; grid-template-columns: 1fr 1.8fr; gap: 24px 64px; padding: 88px var(--lado); background: var(--papel); }
+    .precos p { margin-top: 14px; max-width: 36ch; color: var(--apagado); }
     .precos table { width: 100%; border-collapse: collapse; }
-    .precos th { text-align: left; }
+    .precos th { text-align: left; font-weight: 500; }
+    .precos thead th { color: var(--apagado); font-size: .9375rem; }
     .precos td, .precos thead th:not(:first-child) { text-align: right; }
-    .precos th, .precos td { padding: 13px 14px; border-bottom: 1px solid #a9cbe0; }
-    .precos tr.seu { background: var(--azul); color: #fff; }
+    .precos th, .precos td { padding: 14px; border-bottom: 1px solid var(--linha); }
+    .precos tr.seu { background: var(--aco); color: #fff; }
     .info { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 40px clamp(32px, 5vw, 72px); padding: 72px var(--lado); }
-    .info h2 { font-size: 1.5rem; margin-bottom: 12px; }
-    .rodape { background: var(--noite); color: #fff; }
+    .info h2 { font-size: 1.5rem; margin-bottom: 14px; }
+    .info p, .horario { color: var(--apagado); }
+    .horario .hoje { color: var(--tinta); }
+    .perguntas details { border-bottom: 1px solid var(--linha); }
+    .rodape { background: var(--tinta); color: rgba(255, 255, 255, .75); }
     @media (max-width: 860px) {
       .calcular, .luz, .defeitos, .precos, .info { grid-template-columns: minmax(0, 1fr); }
-      .planta { order: -1; }
+      .planta { order: -1; border: 0; border-bottom: 1px solid var(--linha); }
       .planta svg { height: 230px; }
-      .medidas { padding-top: 22px; }
-      h1 { margin-bottom: 10px; }
-      .luz, .defeitos, .visita, .precos, .info { padding-block: 48px; }
-      .defeitos svg { order: -1; max-height: 230px; }
+      .medidas { padding-top: 24px; }
+      h1 { margin-bottom: 12px; }
+      .luz, .defeitos, .visita, .precos, .info { padding-block: 56px; }
+      .defeitos svg { order: -1; max-height: 220px; }
       .barras dt b { font-size: 1.25rem; }
-      .passos { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
-      .passos svg { height: 110px; }
+      .passos { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
       .precos th, .precos td { padding-inline: 8px; }
     }
   </style>
@@ -139,12 +151,12 @@
       <div class="planta">
         <svg viewBox="-300 -240 600 480" role="img" aria-label="Planta do cômodo com as medidas escolhidas">
           <g id="comodo">
-            <path id="raios" d="M210-75L60-20V120L210 65Z" fill="#ff9a1f"/>
-            <rect x="-210" y="-160" width="420" height="320" fill="none" stroke="#fff" stroke-width="12"/>
-            <path d="M210-75V65" stroke="#8cc9ee" stroke-width="12"/>
-            <path d="M-120 160H-40" stroke="#0a4fa3" stroke-width="14"/><path d="M-120 160V80A80 80 0 0 1-40 160" fill="none" stroke="#fff" stroke-width="3"/>
-            <rect x="-70" y="-152" width="140" height="30" rx="5" fill="#fff"/>
-            <path d="M-45-106q10 12 0 24t0 24M0-106q10 12 0 24t0 24M45-106q10 12 0 24t0 24" fill="none" stroke="#8cc9ee" stroke-width="6" stroke-linecap="round"/>
+            <path id="raios" d="M210-75L60-20V120L210 65Z" fill="#b3643a" opacity=".16"/>
+            <rect x="-210" y="-160" width="420" height="320" fill="#fff" stroke="#152230" stroke-width="8"/>
+            <path d="M210-75V65" stroke="#fff" stroke-width="10"/><path d="M210-75V65M204-75V65" stroke="#152230" stroke-width="1.5"/>
+            <path d="M-120 160H-40" stroke="#fff" stroke-width="10"/><path d="M-120 160V80A80 80 0 0 1-40 160" fill="none" stroke="#152230" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M-120 160V80" stroke="#152230" stroke-width="2"/>
+            <rect x="-70" y="-152" width="140" height="24" rx="2" fill="#fff" stroke="#2b5d84" stroke-width="2"/>
+            <path d="M-45-110q8 12 0 24t0 24M0-110q8 12 0 24t0 24M45-110q8 12 0 24t0 24" fill="none" stroke="#2b5d84" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
             <g id="pessoas"></g>
           </g>
         </svg>
@@ -175,32 +187,32 @@
         <a class="botao" id="conserto" target="_blank" rel="noopener">Chamar o técnico</a>
       </div>
       <svg viewBox="0 0 560 380" role="img" aria-label="Desenho do aparelho com o problema escolhido">
-        <g class="aparelho">
-          <rect x="60" y="60" width="440" height="140" rx="22" fill="#fff"/>
-          <path d="M60 150H500V178Q500 200 478 200H82Q60 200 60 178Z" fill="#d9edf8"/>
-          <path d="M96 176H464" stroke="#10294a" stroke-width="9" stroke-linecap="round"/>
-          <circle class="luzinha" cx="462" cy="122" r="7" fill="#2fbf71"/>
+        <g class="aparelho" fill="none" stroke="#fff" stroke-width="2">
+          <rect x="60" y="60" width="440" height="140" rx="10"/>
+          <path d="M60 150H500"/>
+          <path d="M96 176H464" stroke-width="1.5" stroke-dasharray="2 6"/>
+          <circle class="luzinha" cx="462" cy="122" r="5" fill="#6fcf97" stroke="none"/>
         </g>
-        <g class="ef pinga" fill="#8cc9ee"><path d="M170 214q16 24 0 32q-16-8 0-32z"/><path d="M290 214q16 24 0 32q-16-8 0-32z"/><path d="M390 214q16 24 0 32q-16-8 0-32z"/></g>
-        <g class="ef quente" fill="none" stroke="#ff9a1f" stroke-width="13" stroke-linecap="round"><path d="M160 232q18 22 0 44t0 44"/><path d="M280 232q18 22 0 44t0 44"/><path d="M400 232q18 22 0 44t0 44"/></g>
-        <g class="ef barulho" fill="none" stroke="#ff9a1f" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M22 90l20 16-20 16 20 16M538 90l-20 16 20 16-20 16M220 240l20 24 20-24 20 24 20-24 20 24 20-24"/></g>
-        <g class="ef cheiro" fill="#9db86a"><path d="M130 280q-4-34 30-34q14-26 42-12q34-4 32 28q10 30-24 32h-56q-24 2-24-14z"/><path d="M320 310q-4-34 30-34q14-26 42-12q34-4 32 28q10 30-24 32h-56q-24 2-24-14z"/></g>
-        <g class="ef morto" fill="none" stroke="#8cc9ee" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M280 200V250"/><path d="M252 250h56v34q0 22-28 22t-28-22zM268 306v30M292 306v30" /></g>
+        <g class="ef pinga" fill="#8fb8d6"><path d="M170 214q12 18 0 26q-12-8 0-26z"/><path d="M290 214q12 18 0 26q-12-8 0-26z"/><path d="M390 214q12 18 0 26q-12-8 0-26z"/></g>
+        <g class="ef quente" fill="none" stroke="#d98a5f" stroke-width="2" stroke-linecap="round"><path d="M160 232q14 22 0 44t0 44"/><path d="M280 232q14 22 0 44t0 44"/><path d="M400 232q14 22 0 44t0 44"/></g>
+        <g class="ef barulho" fill="none" stroke="#d98a5f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M30 100l16 14-16 14 16 14M530 100l-16 14 16 14-16 14M220 240l20 22 20-22 20 22 20-22 20 22 20-22"/></g>
+        <g class="ef cheiro" fill="none" stroke="#a9b98a" stroke-width="2"><path d="M130 280q-4-34 30-34q14-26 42-12q34-4 32 28q10 30-24 32h-56q-24 2-24-14z"/><path d="M320 310q-4-34 30-34q14-26 42-12q34-4 32 28q10 30-24 32h-56q-24 2-24-14z"/></g>
+        <g class="ef morto" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M280 200V250"/><path d="M252 250h56v34q0 22-28 22t-28-22zM268 306v30M292 306v30"/></g>
       </svg>
     </section>
 
     <section class="visita">
       <h2>Como é o dia da instalação</h2>
       <ol class="passos">
-        <li><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M20 108V58H136V108ZM136 72H180L206 94V108H136Z" fill="#0a4fa3"/><path d="M148 80H176L192 94H148Z" fill="#d9edf8"/><circle cx="60" cy="110" r="15" fill="#10294a"/><circle cx="168" cy="110" r="15" fill="#10294a"/><path d="M34 48H124" stroke="#ff9a1f" stroke-width="8"/></svg><b>8h</b>A dupla chega e protege o chão e os móveis.</li>
-        <li><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 0H70V150H0Z" fill="#a9cbe0"/><path d="M70 75H120" stroke="#10294a" stroke-width="10"/><rect x="118" y="52" width="76" height="44" rx="8" fill="#ff9a1f"/><path d="M150 92H186L192 138H160Z" fill="#10294a"/></svg><b>8h30</b>Fura a parede uma vez só e passa a tubulação.</li>
-        <li><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="40" y="26" width="160" height="52" rx="9" fill="#fff" stroke="#0a4fa3" stroke-width="6"/><path d="M60 64H180" stroke="#0a4fa3" stroke-width="6"/><path d="M186 78V150" stroke="#10294a" stroke-width="9"/></svg><b>10h</b>Fixa os dois aparelhos, o de dentro e o de fora.</li>
-        <li><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="84" y="14" width="72" height="122" rx="14" fill="#0a4fa3"/><rect x="95" y="26" width="50" height="38" rx="4" fill="#fff"/><text x="120" y="54" text-anchor="middle" font-size="25" font-weight="800" fill="#0a4fa3">22°</text><g fill="#fff"><circle cx="106" cy="84" r="7"/><circle cx="134" cy="84" r="7"/><circle cx="106" cy="108" r="7"/><circle cx="134" cy="108" r="7"/></g></svg><b>11h30</b>Testa com você, ensina o controle e limpa tudo.</li>
+        <li><b>8h</b>A dupla chega e protege o chão e os móveis.</li>
+        <li><b>8h30</b>Fura a parede uma vez só e passa a tubulação.</li>
+        <li><b>10h</b>Fixa os dois aparelhos, o de dentro e o de fora.</li>
+        <li><b>11h30</b>Testa com você, ensina o controle e limpa tudo.</li>
       </ol>
     </section>
 
     <section class="precos" id="precos">
-      <div><h2>Preços</h2><p>Já com suporte e até 3 metros de tubulação. A linha em azul é a do seu cômodo.</p></div>
+      <div><h2>Preços</h2><p>Já com suporte e até 3 metros de tubulação. A linha destacada é a do seu cômodo.</p></div>
       <table><thead><tr><th>Aparelho</th><th>Instalar</th><th>Limpar</th></tr></thead><tbody></tbody></table>
     </section>
 
@@ -249,7 +261,7 @@
     let pessoas = 2;
 
     const lugares = [[-140, -50], [-10, 10], [-140, 30], [130, -100], [30, 105], [130, 110]];
-    $('#pessoas').innerHTML = lugares.map(([x, y]) => `<g transform="translate(${x} ${y})"><g class="pessoa"><circle cy="-15" r="11" fill="#fff"/><path d="M-19 20a19 21 0 0 1 38 0z" fill="#fff"/></g></g>`).join('');
+    $('#pessoas').innerHTML = lugares.map(([x, y]) => `<g transform="translate(${x} ${y})"><g class="pessoa"><circle r="16" fill="#fff" stroke="#152230" stroke-width="1.5"/><circle r="5" fill="#152230"/></g></g>`).join('');
     $('.precos tbody').innerHTML = aparelhos.map(([b, i, l]) => `<tr><th>${mil(b)} BTUs</th><td>R$ ${i}</td><td>R$ ${l}</td></tr>`).join('');
 
     function atualizar() {
