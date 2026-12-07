@@ -17,7 +17,7 @@
 const CONFIG = {
   // Número com 55 (Brasil) + DDD + número, só algarismos.
   // No modelo é o número da Nycolle; num site real, o da padaria
-  whatsapp: '5553992032750',
+  whatsapp: '5553991250329',
   // Primeira linha da mensagem. Num site real: 'Olá! Quero fazer um pedido:'
   saudacao: 'Olá, Nycolle! Vi o modelo de padaria e testei o pedido:',
   taxaEntrega: 8,
