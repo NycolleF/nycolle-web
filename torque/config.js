@@ -1,8 +1,8 @@
 window.SITE = {
-  nome: "TopGear Centro Automotivo",
+  nome: "Torque Centro Automotivo",
 
   whatsapp: {
-    numero: "5553991344946", // só dígitos, com DDI 55 + DDD 53
+    numero: "5553991250329", // só dígitos, com DDI 55 + DDD 53
     mensagem: "Olá, vim pelo site e gostaria de agendar",
   },
 
@@ -12,13 +12,13 @@ window.SITE = {
     modo: "whatsapp",
     email: "",
     web3formsChave: "",
-    assunto: "Novo contato pelo site TopGear Centro Automotivo",
+    assunto: "Novo contato pelo site Torque Centro Automotivo",
   },
 
   frames: {
     total: 160,
     totalMobile: 80, // menos quadros no celular, para não travar
-    desktop: "topgear/assets/frames/desktop/f_{n}.webp",
-    mobile: "topgear/assets/frames/celular/f_{n}.webp",
+    desktop: "torque/assets/frames/desktop/f_{n}.webp",
+    mobile: "torque/assets/frames/celular/f_{n}.webp",
   },
 };

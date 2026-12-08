@@ -316,7 +316,7 @@ const abertura = document.querySelector('.abertura');
 
 if (temMouse && !reduzirMovimento) {
   ligarBolinha('.galeria-item', 'Ver');
-  ligarBolinha('.video-cartao', 'Play');
+  ligarBolinha('.video-cartao[data-video]', 'Play');
 
   abertura.addEventListener('mousemove', function (evento) {
     // Posição do mouse de -1 (esquerda/topo) a 1 (direita/baixo)
@@ -440,7 +440,7 @@ lightbox.addEventListener('touchend', function (evento) {
 const janelaVideo = document.querySelector('.video-janela');
 const caixaVideo = janelaVideo.querySelector('.video-janela-caixa');
 
-document.querySelectorAll('.video-cartao').forEach(function (cartao) {
+document.querySelectorAll('.video-cartao[data-video]').forEach(function (cartao) {
   cartao.addEventListener('click', function (evento) {
     evento.preventDefault();   // não sai do site: abre a janela no lugar
     // Cria o iframe do Instagram só agora (antes disso, nada do Instagram é carregado)
