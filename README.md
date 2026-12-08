@@ -9,8 +9,8 @@ Feito com HTML, CSS e JavaScript puros (sem framework).
 - `site/index.html`: página inicial
 - `site/salao.html`: modelo de site para salão de beleza (Studio Aurora, fictício)
 - `site/pizzaria.html`, `barbearia.html`, `climatizacao.html` e `danca.html`: modelos simples, sem abertura de cinema (negócios fictícios)
-- `site/fotografia.html`: modelo de site para fotógrafa (Bárbara Matheus Fotografia)
-- `site/topgear.html`: site da TopGear Centro Automotivo (Rio Grande), com imagens em `site/img/topgear/`
+- `site/fotografia.html`: site de fotógrafa, com nome e fotos fictícios (Lina Prado Fotografia)
+- `site/torque.html`: site de centro automotivo, com nome e fotos fictícios (Torque Centro Automotivo), arquivos em `site/torque/`
 - `site/casa-lenho/`: site da Casa Lenho Móveis Planejados (Pelotas), com abertura de cinema, independente do resto
 - `site/projeto-helena-vasconcellos.html`: apresentação do projeto conceitual Helena Vasconcellos (advogada fictícia)
 - `site/helena-vasconcellos/`: o site de demonstração desse projeto, independente do resto
