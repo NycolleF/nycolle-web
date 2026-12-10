@@ -77,6 +77,11 @@ address { font-style: normal; }
 .momento { position: absolute; z-index: 2; left: var(--margem); right: var(--margem); bottom: clamp(44px, 8vh, 88px); color: var(--cine-tinta); opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity .7s var(--curva), transform .7s var(--curva), visibility 0s .7s; }
 .momento.ativo { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .momento h1 { max-width: 10em; }
+/* Linha pequena acima do título principal: diz o tipo de negócio (ajuda o Google e o visitante) */
+.h1-tipo { display: block; margin-bottom: .9em; font: 600 clamp(.75rem, .7rem + .2vw, .875rem)/1.3 var(--texto); letter-spacing: .12em; text-transform: uppercase; }
+/* Seção "sobre o modelo" no fim das páginas de exemplo */
+.sobre-modelo { border-top: 1px solid var(--linha); }
+.sobre-modelo > h2 { max-width: 18em; margin-bottom: 28px; }
 .momento p { max-width: 44ch; margin: 20px 0 0; }
 .momento .frase { max-width: 15em; margin: 0; font: var(--peso-titulo, 400) clamp(2rem, 1.3rem + 3vw, 4.2rem)/1.06 var(--titulo); letter-spacing: -.015em; text-wrap: balance; }
 .momento .botoes { margin-top: 28px; }
