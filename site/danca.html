@@ -6,16 +6,16 @@
 
   <!-- MODELO de demonstração: o negócio é inventado.
        Para um cliente de verdade, troque nome, textos, preços e o número do WhatsApp (no fim do arquivo) -->
-  <title>Escola Compasso | Modelo de site para escola de dança</title>
-  <meta name="description" content="Modelo de site para escola de dança: o aluno acha a aula na grade, aprende o passo básico na tela, calcula a mensalidade e marca a primeira aula pelo WhatsApp.">
+  <title>Site para escola de dança | Nyweb</title>
+  <meta name="description" content="Modelo de site para escola de dança feito pela Nyweb: grade de aulas por ritmo, passo básico na tela, mensalidade e aula grátis pelo WhatsApp.">
   <link rel="canonical" href="https://sounyweb.com.br/danca.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Nyweb">
   <meta property="og:url" content="https://sounyweb.com.br/danca.html">
-  <meta property="og:title" content="Escola Compasso | Modelo de site para escola de dança">
-  <meta property="og:description" content="Modelo de site para escola de dança: o aluno acha a aula na grade, aprende o passo básico na tela, calcula a mensalidade e marca a primeira aula pelo WhatsApp.">
+  <meta property="og:title" content="Site para escola de dança | Nyweb">
+  <meta property="og:description" content="Modelo de site para escola de dança feito pela Nyweb: grade de aulas por ritmo, passo básico na tela, mensalidade e aula grátis pelo WhatsApp.">
   <meta property="og:image" content="https://sounyweb.com.br/img/portfolio/modelo-danca.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -93,6 +93,12 @@
     .baile a { display: inline-block; margin-top: 24px; padding: 13px 22px; border: 1px solid var(--ouro); border-radius: 2px; color: var(--marfim); text-decoration: none; }
     .baile a:hover { background: var(--ouro); color: var(--berinjela); }
 
+    .h1-tipo { display: block; margin-bottom: .9em; font: 500 .8125rem/1.3 Jost, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--rosa); }
+    .sobre-modelo { padding: 72px var(--lado); border-top: 1px solid var(--linha); }
+    .sobre-modelo h2 { max-width: 20em; margin-bottom: 20px; font-size: clamp(1.875rem, 4vw, 2.75rem); line-height: 1.1; }
+    .sobre-modelo p { max-width: 64ch; color: var(--apagado); }
+    .sobre-modelo p + p { margin-top: 14px; }
+    .sobre-modelo a { color: var(--marfim); }
     .info { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 40px clamp(32px, 5vw, 72px); padding: 72px var(--lado); border-top: 1px solid var(--linha); }
     .info h2 { font-size: 1.875rem; margin-bottom: 14px; }
     .info p, .info li { color: var(--apagado); }
@@ -129,7 +135,7 @@
 
   <main>
     <section class="aulas" id="aulas">
-      <h1>Que dia você quer dançar?</h1>
+      <h1><span class="h1-tipo">Escola Compasso · site para escola de dança</span>Que dia você quer dançar?</h1>
       <div class="ritmos" id="filtro" role="group" aria-label="Filtrar por ritmo"></div>
       <div class="semana"></div>
     </section>
@@ -181,6 +187,15 @@
         <details><summary>E se eu faltar?</summary><p>Você repõe em qualquer turma do mesmo ritmo, até o fim do mês.</p></details>
         <details><summary>Tem idade mínima?</summary><p>As turmas são para maiores de 14 anos.</p></details>
       </div>
+    </section>
+
+    <!-- SOBRE O MODELO: texto de verdade para o Google entender do que a página trata -->
+    <section class="sobre-modelo" id="sobre">
+      <h2>Site para escola de dança: da grade de horários à primeira aula</h2>
+      <p>Quem pensa em começar a dançar costuma ter duas dúvidas: “tem turma num horário que eu consigo?” e “vou conseguir acompanhar?”. Por isso este modelo abre com a grade da semana, filtrada por ritmo (forró, samba, dança urbana, balé adulto e dança de salão), para a pessoa achar a turma certa em poucos segundos.</p>
+      <p>Para quem nunca dançou, o site mostra o passo básico na tela, com os pés marcando o tempo da música e a opção de ir mais devagar. Depois vêm os professores, a mensalidade calculada conforme o número de aulas por semana e o próximo baile da escola, que é o que faz o aluno novo se sentir parte da turma.</p>
+      <p>A Escola Compasso é fictícia, criada pela Nyweb como modelo. No site de uma escola de verdade entram a sua grade, os seus professores, os valores e as fotos das suas salas, e o botão “Marcar aula grátis” leva direto para o seu WhatsApp.</p>
+      <p><a href="./">Conheça a Nyweb e veja outros modelos de site</a></p>
     </section>
   </main>
 
