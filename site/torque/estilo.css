@@ -358,3 +358,6 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   /* o selo vai para o fim da página, sem cobrir textos e botões */
   body .selo-modelo { position: static; display: block; padding: 8px var(--gutter) 40px; border: 0; border-radius: 0; background: #060F1D; }
 }
+
+/* Linha pequena dentro do <h1>: diz ao Google (e ao visitante) o assunto da página, sem mudar o título grande */
+.h1-tipo { display: block; margin-bottom: .9em; font-size: clamp(.75rem, .7rem + .2vw, .875rem); font-weight: 600; font-style: normal; font-stretch: normal; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
