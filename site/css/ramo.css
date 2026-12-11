@@ -1,0 +1,79 @@
+/* =========================================================
+   RAMO.CSS
+   Ajustes só das páginas por ramo (site-para-advogado.html etc.).
+   O visual vem do base.css e do index.css; aqui ficam só o topo,
+   o texto corrido e alguns detalhes.
+   ========================================================= */
+
+/* Topo: título grande, frase de apoio e os dois botões */
+.ramo-topo {
+  padding-block: clamp(56px, 9vw, 112px) clamp(40px, 6vw, 72px);
+}
+
+.ramo-topo h1 {
+  max-width: 16ch;
+}
+
+.ramo-intro {
+  max-width: 56ch;
+  font-size: 1.15rem;
+  color: var(--cor-texto-suave);
+}
+
+.hero-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* Texto corrido: linhas de ~68 letras são as mais confortáveis de ler */
+.ramo-texto {
+  padding-top: 0;
+}
+
+.texto {
+  max-width: 68ch;
+}
+
+.texto h2 {
+  margin-top: 1.6em;
+  font-size: clamp(1.4rem, 2vw + 1rem, 1.9rem);
+}
+
+.texto h2:first-child {
+  margin-top: 0;
+}
+
+/* Linha de preços e links de apoio */
+.ramo-precos {
+  max-width: 60ch;
+  margin-top: 28px;
+  color: var(--cor-texto-suave);
+}
+
+.mais-modelos {
+  margin-top: 28px;
+  font-weight: 700;
+}
+
+/* Cartão de exemplo: uma coluna só, de até 520px (a home divide em várias colunas,
+   o que deixaria um cartão sozinho estreito demais) */
+#modelos .cartoes {
+  grid-template-columns: minmax(0, 520px);
+}
+
+/* Rodapé: link de volta para a página inicial, claro sobre o fundo escuro */
+.voltar-inicio {
+  display: inline-block;
+  margin-top: 12px;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* No celular a home vira os cartões num carrossel (cada um com ~70% da tela).
+   Aqui só existe um exemplo, então ele ocupa a largura toda */
+#modelos .cartoes > .cartao {
+  flex: 1 1 100%;
+  max-width: 520px;
+}
