@@ -2304,3 +2304,10 @@ main > section.cine {
   #modelos .cartao { flex: 0 0 78%; scroll-snap-align: start; }
   #modelos .cartoes + .grupo-modelos { margin-top: 28px; }
 }
+
+
+/* ----- Sites por ramo (fim da seção de modelos): links em etiquetas ----- */
+.ramos-titulo { margin-top: 56px; }
+.ramos-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ramos-links a { display: inline-block; padding: 8px 16px; border: 1px solid var(--cor-borda); border-radius: 999px; background: var(--cor-superficie); color: var(--cor-texto); font-weight: 600; text-decoration: none; transition: border-color .2s, color .2s; }
+.ramos-links a:hover { border-color: var(--cor-marca); color: var(--cor-marca); }
