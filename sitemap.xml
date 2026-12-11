@@ -1,24 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Sitemap: a lista de todas as páginas do site, para o Google achar todas.
-     Quando criar uma página nova, copie um bloco <url> e troque o endereço. -->
+     Quando criar uma página nova, copie um bloco <url> e troque o endereço.
+     As páginas da pasta helena-vasconcellos/ ficam de fora de propósito: elas têm "noindex"
+     (não devem aparecer no Google), então não faz sentido listar aqui. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sounyweb.com.br/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/salao.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/casa-de-racao.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/casa-de-racao-produtos.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/casa-de-racao-banho-e-tosa.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/casa-de-racao-contato.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/padaria.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/fotografia.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/torque.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/torque-historia.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/torque-servicos.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/torque-espaco.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/torque-contato.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/projeto-helena-vasconcellos.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/pizzaria.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/barbearia.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/climatizacao.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/danca.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://sounyweb.com.br/casa-lenho/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://sounyweb.com.br/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/salao.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/casa-de-racao.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/casa-de-racao-produtos.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/casa-de-racao-banho-e-tosa.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/casa-de-racao-contato.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/padaria.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/fotografia.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/torque.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/torque-historia.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/torque-servicos.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/torque-espaco.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/torque-contato.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/projeto-helena-vasconcellos.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/pizzaria.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/barbearia.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/climatizacao.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/danca.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/casa-lenho/</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>

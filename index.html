@@ -19,9 +19,9 @@
   </script>
 
   <!-- Título da aba e do resultado no Google. Curto e com o que você vende + cidade -->
-  <title>Nyweb | Sites e landing pages em Rio Grande, RS</title>
+  <title>Criação de Sites Profissionais no RS | Nyweb</title>
   <!-- Descrição: o textinho que aparece embaixo do título no Google -->
-  <meta name="description" content="Sites e landing pages para pequenos negócios de Rio Grande e região, feitos para celular e com botão direto para o seu WhatsApp. Preço fechado.">
+  <meta name="description" content="Sites profissionais para empresas e profissionais liberais do RS, com 1 ano de domínio e de garantia incluídos e até 12x. Peça seu orçamento pelo WhatsApp.">
 
   <!-- Endereço oficial desta página: evita que o Google ache que existem duas páginas iguais -->
   <link rel="canonical" href="https://sounyweb.com.br/">
@@ -32,29 +32,118 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Nyweb">
   <meta property="og:url" content="https://sounyweb.com.br/">
-  <meta property="og:title" content="Nyweb | Sites e landing pages em Rio Grande, RS">
-  <meta property="og:description" content="Sites e landing pages para pequenos negócios de Rio Grande e região, feitos para celular e com botão direto para o seu WhatsApp. Preço fechado.">
+  <meta property="og:title" content="Criação de Sites Profissionais no RS | Nyweb">
+  <meta property="og:description" content="Sites profissionais para empresas e profissionais liberais do RS, com 1 ano de domínio e de garantia incluídos e até 12x. Peça seu orçamento pelo WhatsApp.">
   <meta property="og:image" content="https://sounyweb.com.br/img/compartilhar.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- "Cartão de visita" para o Google, num formato que ele lê sozinho (JSON-LD):
-       quem é o negócio, onde atende e como falar com você.
-       Não aparece na tela, só ajuda o Google a entender a Nyweb -->
+  <!-- Dados estruturados (JSON-LD): explicam ao Google, num formato que ele lê sozinho,
+       o nome do site (WebSite), quem é a Nyweb (ProfessionalService) e as perguntas frequentes (FAQPage).
+       Sem endereço (atendimento online em todo o RS) e sem estrelas/avaliações.
+       Se mudar uma pergunta frequente na página, mude aqui também: o texto precisa ser igual -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Nyweb",
-    "description": "Sites e landing pages para pequenos negócios de Rio Grande e região.",
-    "url": "https://sounyweb.com.br/",
-    "image": "https://sounyweb.com.br/img/compartilhar.jpg",
-    "telephone": "+55 53 99125-0329",
-    "areaServed": "Rio Grande, RS",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Rio Grande",
-      "addressRegion": "RS",
-      "addressCountry": "BR"
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://sounyweb.com.br/#website",
+        "name": "Nyweb",
+          "url": "https://sounyweb.com.br/",
+        "inLanguage": "pt-BR",
+        "publisher": {
+          "@id": "https://sounyweb.com.br/#nyweb"
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://sounyweb.com.br/#nyweb",
+        "name": "Nyweb",
+        "description": "Criação de sites profissionais para empresas e profissionais liberais de todo o Rio Grande do Sul, com 1 ano de domínio e 1 ano de garantia incluídos.",
+        "url": "https://sounyweb.com.br/",
+        "logo": "https://sounyweb.com.br/favicon.svg",
+        "image": "https://sounyweb.com.br/img/compartilhar.jpg",
+        "telephone": "+55-53-99125-0329",
+        "sameAs": [
+          "https://www.instagram.com/sounyweb/"
+        ],
+        "areaServed": {
+          "@type": "State",
+          "name": "Rio Grande do Sul"
+        },
+        "knowsLanguage": "pt-BR",
+        "priceRange": "R$ 600 – R$ 1.500"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sounyweb.com.br/#perguntas",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "já abrem e fecham sozinhos, SEM JavaScript.\n            é a pergunta (sempre visível); o resto só aparece ao clicar -->\n      \n        Quanto tempo leva para ficar pronto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Landing page: 1 semana. Site simples: 2 semanas. Site com pedidos: 3 semanas. O prazo começa a contar quando eu recebo as fotos e as informações do seu negócio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Posso parcelar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim: em 3x sem juros ou em até 12x no cartão. Também dá para pagar metade para começar e a outra metade quando o site ficar pronto."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Preciso ter fotos e textos prontos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ajuda, mas não precisa. Eu te ajudo a organizar os textos e a escolher fotos de bancos gratuitos que podem ser usadas comercialmente."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O site fica no meu nome?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. O domínio é registrado no seu CPF ou CNPJ, no Registro.br."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Tem mensalidade?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não. A hospedagem que eu uso é gratuita e o primeiro ano de domínio já vem incluído. Depois, você paga só a renovação do domínio, uma vez por ano. Se precisar de alguma manutenção, ela é cobrada à parte, a partir de R$ 90."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O site tem garantia?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim, 1 ano de garantia. Se algo que eu entreguei parar de funcionar nesse período, eu corrijo sem custo. Mudanças de texto, fotos ou preços não entram na garantia: são manutenção, a partir de R$ 90."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vocês atendem fora de Rio Grande?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Atendo todo o Rio Grande do Sul, principalmente Rio Grande, Cassino, Pelotas e São José do Norte. A conversa e as aprovações são pelo WhatsApp, então a distância não atrapalha."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Consigo mudar coisas depois?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Caso queira fazer algum tipo de manutenção, é só me chamar: a partir de R$ 90."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -139,7 +228,7 @@
         <!-- <picture>: o celular baixa a versão menor. fetchpriority="high" = baixa antes das outras -->
         <picture>
           <source media="(max-width: 760px)" srcset="img/abertura/mobile/f_0001.webp" width="900" height="900">
-          <img class="cine-capa" src="img/abertura/desktop/f_0001.webp" alt="" width="1600" height="900" fetchpriority="high">
+          <img class="cine-capa" src="img/abertura/desktop/f_0001.webp" alt="Mesa de trabalho com o rascunho de um site no papel, uma xícara e um notebook" width="1600" height="900" fetchpriority="high">
         </picture>
         <canvas class="cine-canvas" aria-hidden="true"></canvas>
         <div class="cine-veu" aria-hidden="true"></div>
@@ -147,7 +236,7 @@
         <div class="cine-momentos">
           <div class="momento ativo" data-de="0" data-ate="0.3">
             <p class="sobre">Sites e landing pages</p>
-            <p class="momento-titulo">Sites para pequenos negócios de Rio Grande, <em>a partir de R$ 600</em>.</p>
+            <p class="momento-titulo">Sites profissionais para negócios de todo o RS, <em>a partir de R$ 600</em>.</p>
           </div>
           <!-- O terceiro momento ("o cliente chama no WhatsApp") agora é o próprio topo logo abaixo:
                o vídeo termina no celular e "derrete" direto no título principal, sem repetir a ideia -->
@@ -171,12 +260,12 @@
              Para o Google e para o leitor de tela, o título é sempre "Seu negócio no celular...":
              - .so-leitor: texto invisível na tela, mas lido pelo leitor de tela
              - aria-hidden na parte que troca: o leitor de tela ignora (senão ficaria lendo cada troca) -->
-        <h1>
+        <h1><span class="h1-tipo">Criação de sites profissionais no RS</span>
           <span class="so-leitor">Seu negócio</span>
           <span class="troca" aria-hidden="true"><span class="troca-texto" data-palavra>Seu negócio</span></span>
           no celular do cliente, com um toque até o seu <span class="destaque">WhatsApp</span>.
         </h1>
-        <p>Crio sites e landing pages simples, rápidos e bonitos para pequenos negócios de Rio Grande e região. Você recebe pronto, com preço fechado.</p>
+        <p>Crio sites profissionais, rápidos e bonitos para empresas e profissionais liberais de Rio Grande, Cassino, Pelotas, São José do Norte e todo o RS. Você recebe pronto, com preço fechado.</p>
 
         <div class="hero-botoes">
           <a class="btn btn-principal"
@@ -188,9 +277,9 @@
 
         <!-- Três motivos para confiar, em letra pequena embaixo dos botões -->
         <ul class="garantias">
-          <li>Preço fechado</li>
-          <li>Feito para celular</li>
-          <li>O site fica no seu nome</li>
+          <li>1 ano de domínio incluído</li>
+          <li>1 ano de garantia</li>
+          <li>3x sem juros ou até 12x</li>
         </ul>
       </div>
 
@@ -201,12 +290,12 @@
         <!-- O celular é um link: tocar nele abre o site que está aparecendo (o JS troca o href) -->
         <a class="celular" href="torque.html" data-celular aria-label="Abrir o site que aparece no celular">
           <div class="celular-tela">
-            <!-- alt="" porque a imagem é enfeite: quem usa leitor de tela tem os botões abaixo -->
-            <img class="tela-site ativo" src="img/portfolio/celular-torque.jpg" alt="" width="500" height="2200" loading="lazy">
-            <img class="tela-site" src="img/portfolio/celular-fotografia.jpg" alt="" width="500" height="1080" loading="lazy">
-            <img class="tela-site" src="img/portfolio/celular-salao.jpg" alt="" width="500" height="2200" loading="lazy">
-            <img class="tela-site" src="img/portfolio/celular-casa-de-racao.jpg" alt="" width="500" height="2200" loading="lazy">
-            <img class="tela-site" src="img/portfolio/celular-padaria.jpg" alt="" width="500" height="2200" loading="lazy">
+            <!-- alt descreve cada print para o Google Imagens. O link já tem aria-label, então o leitor de tela lê só o rótulo do link -->
+            <img class="tela-site ativo" src="img/portfolio/celular-torque.jpg" alt="Site da Torque Centro Automotivo aberto no celular" width="500" height="2200" loading="lazy">
+            <img class="tela-site" src="img/portfolio/celular-fotografia.jpg" alt="Site da Lina Prado Fotografia aberto no celular" width="500" height="1080" loading="lazy">
+            <img class="tela-site" src="img/portfolio/celular-salao.jpg" alt="Site do salão de beleza Studio Aurora aberto no celular" width="500" height="2200" loading="lazy">
+            <img class="tela-site" src="img/portfolio/celular-casa-de-racao.jpg" alt="Site da casa de ração Amigo Fiel aberto no celular" width="500" height="2200" loading="lazy">
+            <img class="tela-site" src="img/portfolio/celular-padaria.jpg" alt="Site da padaria Forno da Vila aberto no celular" width="500" height="2200" loading="lazy">
           </div>
         </a>
 
@@ -323,7 +412,7 @@
       <div class="cartoes">
         <article class="cartao">
           <a class="previa" href="pizzaria.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-pizzaria.jpg" alt="" width="960" height="600" loading="lazy">
+            <img src="img/portfolio/modelo-pizzaria.jpg" alt="Modelo de site para pizzaria com a montagem da pizza meio a meio" width="960" height="600" loading="lazy">
           </a>
           <p class="tipo-site">Site com pedidos</p>
           <h3>Pizzaria</h3>
@@ -333,7 +422,7 @@
 
         <article class="cartao">
           <a class="previa" href="barbearia.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-barbearia.jpg" alt="" width="960" height="600" loading="lazy">
+            <img src="img/portfolio/modelo-barbearia.jpg" alt="Modelo de site para barbearia com agendamento de horário" width="960" height="600" loading="lazy">
           </a>
           <p class="tipo-site">Landing page</p>
           <h3>Barbearia</h3>
@@ -343,7 +432,7 @@
 
         <article class="cartao">
           <a class="previa" href="climatizacao.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-climatizacao.jpg" alt="" width="960" height="600" loading="lazy">
+            <img src="img/portfolio/modelo-climatizacao.jpg" alt="Modelo de site para empresa de ar-condicionado com cálculo do aparelho" width="960" height="600" loading="lazy">
           </a>
           <p class="tipo-site">Landing page</p>
           <h3>Ar-condicionado</h3>
@@ -353,7 +442,7 @@
 
         <article class="cartao">
           <a class="previa" href="danca.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-danca.jpg" alt="" width="960" height="600" loading="lazy">
+            <img src="img/portfolio/modelo-danca.jpg" alt="Modelo de site para escola de dança com a grade de aulas" width="960" height="600" loading="lazy">
           </a>
           <p class="tipo-site">Landing page</p>
           <h3>Escola de dança</h3>
@@ -374,7 +463,7 @@
                aria-hidden e tabindex="-1": o link "Ver modelo" lá embaixo já faz o mesmo,
                então o leitor de tela e a tecla Tab não passam duas vezes pelo mesmo lugar -->
           <a class="previa" href="salao.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-salao.jpg" alt="" width="960" height="600" loading="lazy">
+            <img src="img/portfolio/modelo-salao.jpg" alt="Modelo de site para salão de beleza com serviços e preços" width="960" height="600" loading="lazy">
           </a>
           <!-- Etiqueta dizendo de qual PACOTE este modelo é exemplo -->
           <p class="tipo-site">Landing page</p>
@@ -385,7 +474,7 @@
 
         <article class="cartao">
           <a class="previa" href="casa-de-racao.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-casa-de-racao.jpg" alt="" width="960" height="600" loading="lazy">
+            <img src="img/portfolio/modelo-casa-de-racao.jpg" alt="Modelo de site para casa de ração e pet shop com produtos e preços" width="960" height="600" loading="lazy">
           </a>
           <p class="tipo-site">Site simples · 4 páginas</p>
           <h3>Casa de ração e pet shop</h3>
@@ -395,7 +484,7 @@
 
         <article class="cartao">
           <a class="previa" href="padaria.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-padaria.jpg" alt="" width="960" height="600" loading="lazy">
+            <img src="img/portfolio/modelo-padaria.jpg" alt="Modelo de site para padaria com cardápio e carrinho" width="960" height="600" loading="lazy">
           </a>
           <p class="tipo-site">Site com pedidos</p>
           <h3>Padaria e confeitaria</h3>
@@ -406,7 +495,7 @@
         <!-- Projeto conceitual: a cliente é fictícia, por isso fica em Modelos e não em "Sites que eu criei" -->
         <article class="cartao">
           <a class="previa" href="projeto-helena-vasconcellos.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/helena-vasconcellos.jpg" alt="" width="960" height="600" loading="lazy">
+            <img src="img/portfolio/helena-vasconcellos.jpg" alt="Projeto conceitual de site para o escritório de advocacia Helena Vasconcellos" width="960" height="600" loading="lazy">
           </a>
           <p class="tipo-site">Projeto conceitual · 4 páginas</p>
           <h3>Escritório de advocacia</h3>
@@ -448,7 +537,7 @@
     <section id="pacotes">
       <p class="sobre">Investimento</p>
       <h2>Pacotes</h2>
-      <p>Valores de partida. O preço final é fechado antes de começar, sem surpresa. <strong>Parcelo em até 3x no cartão.</strong></p>
+      <p>Valores de partida. O preço final é fechado antes de começar, sem surpresa. <strong>Pagamento em 3x sem juros ou em até 12x no cartão.</strong></p>
 
       <div class="cartoes">
         <article class="cartao pacote">
@@ -508,7 +597,7 @@
       </div>
 
       <!-- <small> = observação de letra pequena, informação secundária -->
-      <p><small>O domínio (o endereço .com.br) fica no seu nome e é cobrado pelo custo real, cerca de R$ 40 por ano.</small></p>
+      <p><small>Todos os pacotes, inclusive a landing page, vêm com 1 ano de domínio (o endereço .com.br) incluído, registrado no seu nome, e 1 ano de garantia. Depois do primeiro ano, a renovação do domínio custa cerca de R$ 40 por ano.</small></p>
 
       <a class="btn btn-principal"
          href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento."
@@ -648,7 +737,7 @@
       </details>
       <details>
         <summary>Posso parcelar?</summary>
-        <p>Sim, em até 3x no cartão. Também dá para pagar metade para começar e a outra metade quando o site ficar pronto.</p>
+        <p>Sim: em 3x sem juros ou em até 12x no cartão. Também dá para pagar metade para começar e a outra metade quando o site ficar pronto.</p>
       </details>
       <details>
         <summary>Preciso ter fotos e textos prontos?</summary>
@@ -660,7 +749,15 @@
       </details>
       <details>
         <summary>Tem mensalidade?</summary>
-        <p>Não. A hospedagem que eu uso é gratuita; você paga apenas o domínio, uma vez por ano. Se precisar de alguma manutenção, ela é cobrada à parte, a partir de R$ 90.</p>
+        <p>Não. A hospedagem que eu uso é gratuita e o primeiro ano de domínio já vem incluído. Depois, você paga só a renovação do domínio, uma vez por ano. Se precisar de alguma manutenção, ela é cobrada à parte, a partir de R$ 90.</p>
+      </details>
+      <details>
+        <summary>O site tem garantia?</summary>
+        <p>Sim, 1 ano de garantia. Se algo que eu entreguei parar de funcionar nesse período, eu corrijo sem custo. Mudanças de texto, fotos ou preços não entram na garantia: são manutenção, a partir de R$ 90.</p>
+      </details>
+      <details>
+        <summary>Vocês atendem fora de Rio Grande?</summary>
+        <p>Sim. Atendo todo o Rio Grande do Sul, principalmente Rio Grande, Cassino, Pelotas e São José do Norte. A conversa e as aprovações são pelo WhatsApp, então a distância não atrapalha.</p>
       </details>
       <details>
         <summary>Consigo mudar coisas depois?</summary>
@@ -691,7 +788,7 @@
     <div class="rodape">
       <div>
         <a href="#topo" class="marca">Nyweb</a>
-        <p>Sites e landing pages para pequenos negócios de Rio Grande e região.</p>
+        <p>Criação de sites profissionais para empresas e profissionais liberais de todo o Rio Grande do Sul.</p>
       </div>
       <nav aria-label="Rodapé">
         <ul>
@@ -699,11 +796,12 @@
           <li><a href="#modelos">Modelos</a></li>
           <li><a href="#pacotes">Pacotes</a></li>
           <li><a href="#perguntas">Dúvidas</a></li>
+          <li><a href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </nav>
     </div>
     <!-- O <span id="ano"> é atualizado sozinho pelo JavaScript (index.js) -->
-    <p class="credito">© <span id="ano">2026</span> Nyweb · Rio Grande, RS</p>
+    <p class="credito">© <span id="ano">2026</span> Nyweb · Atendimento em todo o RS</p>
   </footer>
 
   <!-- ===================== BOTÃO FLUTUANTE DO WHATSAPP ===================== -->
