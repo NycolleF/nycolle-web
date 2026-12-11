@@ -1,0 +1,92 @@
+/* =========================================================
+   PAGINAS.CSS
+   Ajustes das páginas internas da Nyweb: Modelos, Sobre, Pacotes,
+   Como funciona e Contato. O visual vem do base.css e do index.css;
+   aqui fica só o que é próprio dessas páginas.
+   ========================================================= */
+
+/* Topo de cada página: mesmo respiro do topo das páginas por ramo */
+.pagina-topo {
+  padding-block: clamp(56px, 9vw, 112px) clamp(32px, 5vw, 56px);
+}
+.pagina-topo h1 { max-width: 18ch; }
+
+/* Página atual no menu: fica na cor da marca */
+.menu nav a[aria-current="page"] {
+  color: var(--cor-marca);
+  font-weight: 700;
+}
+
+/* Atalhos para os ramos, logo abaixo do topo da página de modelos */
+.atalhos-ramos {
+  padding-inline: max(16px, (100% - var(--largura-max)) / 2);
+  padding-bottom: 8px;
+}
+
+/* Blocos de cada ramo e seções simples: separados por uma linha fina */
+.ramo-bloco {
+  border-top: 1px solid var(--cor-borda);
+}
+.ramo-bloco > h2 + p { max-width: 62ch; }
+
+/* Cartões de modelo: imagem + texto, sem caixa em volta (igual à página inicial) */
+.ramo-bloco .cartoes { gap: 44px 36px; }
+.ramo-bloco .cartao {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.ramo-bloco .cartao:hover { transform: none; box-shadow: none; }
+.ramo-bloco .cartao .previa {
+  display: block;
+  position: relative;
+  margin: 0 0 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 28px 60px -30px rgba(35, 32, 43, 0.4);
+}
+.ramo-bloco .cartao:hover .previa img { transform: scale(1.04); }
+.ramo-bloco .cartao > a:last-child { margin-top: auto; font-weight: 700; }
+@media (min-width: 1000px) {
+  .ramo-bloco .cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Cartão "Em breve": o espaço da imagem fica tracejado, sem link */
+.previa-vazia {
+  display: grid !important;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border: 2px dashed var(--cor-borda);
+  box-shadow: none !important;
+  background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(180, 35, 90, 0.04) 14px 28px);
+  color: var(--cor-texto-suave);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cartao-em-breve h3 { color: var(--cor-texto-suave); }
+
+/* Contato: cartões com caixa, porque não têm imagem */
+.canais .cartao {
+  padding: 24px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+.canais .cartao p { font-size: 1.05rem; color: var(--cor-texto); overflow-wrap: anywhere; }
+.canais .cartao .btn { margin-top: auto; align-self: flex-start; }
+@media (min-width: 1000px) {
+  .canais { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+
+/* Lista simples com tracinho (formas de pagamento) */
+.lista-simples {
+  margin: 0 0 24px;
+  padding-left: 1.2em;
+}
+.lista-simples li { margin-bottom: 6px; }
+
+/* Rodapé com duas listas de links: no computador, lado a lado */
+.rodape nav + nav { max-width: 420px; }

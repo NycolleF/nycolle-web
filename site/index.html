@@ -37,9 +37,10 @@
   <meta property="og:image" content="https://sounyweb.com.br/img/compartilhar.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Dados estruturados (JSON-LD): explicam ao Google, num formato que ele lê sozinho,
-       o nome do site (WebSite), quem é a Nyweb (ProfessionalService) e as perguntas frequentes (FAQPage).
+       o nome do site (WebSite) e quem é a Nyweb (ProfessionalService).
+       As perguntas frequentes (FAQPage) ficam na página como-funciona.html.
        Sem endereço (atendimento online em todo o RS) e sem estrelas/avaliações.
-       Se mudar uma pergunta frequente na página, mude aqui também: o texto precisa ser igual -->
+       -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,7 +49,7 @@
         "@type": "WebSite",
         "@id": "https://sounyweb.com.br/#website",
         "name": "Nyweb",
-          "url": "https://sounyweb.com.br/",
+        "url": "https://sounyweb.com.br/",
         "inLanguage": "pt-BR",
         "publisher": {
           "@id": "https://sounyweb.com.br/#nyweb"
@@ -72,76 +73,6 @@
         },
         "knowsLanguage": "pt-BR",
         "priceRange": "R$ 600 – R$ 1.500"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://sounyweb.com.br/#perguntas",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "já abrem e fecham sozinhos, SEM JavaScript.\n            é a pergunta (sempre visível); o resto só aparece ao clicar -->\n      \n        Quanto tempo leva para ficar pronto?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Landing page: 1 semana. Site simples: 2 semanas. Site com pedidos: 3 semanas. O prazo começa a contar quando eu recebo as fotos e as informações do seu negócio."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Posso parcelar?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sim: em 3x sem juros ou em até 12x no cartão. Também dá para pagar metade para começar e a outra metade quando o site ficar pronto."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Preciso ter fotos e textos prontos?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ajuda, mas não precisa. Eu te ajudo a organizar os textos e a escolher fotos de bancos gratuitos que podem ser usadas comercialmente."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "O site fica no meu nome?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sim. O domínio é registrado no seu CPF ou CNPJ, no Registro.br."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Tem mensalidade?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Não. A hospedagem que eu uso é gratuita e o primeiro ano de domínio já vem incluído. Depois, você paga só a renovação do domínio, uma vez por ano. Se precisar de alguma manutenção, ela é cobrada à parte, a partir de R$ 90."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "O site tem garantia?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sim, 1 ano de garantia. Se algo que eu entreguei parar de funcionar nesse período, eu corrijo sem custo. Mudanças de texto, fotos ou preços não entram na garantia: são manutenção, a partir de R$ 90."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Vocês atendem fora de Rio Grande?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sim. Atendo todo o Rio Grande do Sul, principalmente Rio Grande, Cassino, Pelotas e São José do Norte. A conversa e as aprovações são pelo WhatsApp, então a distância não atrapalha."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Consigo mudar coisas depois?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sim. Caso queira fazer algum tipo de manutenção, é só me chamar: a partir de R$ 90."
-            }
-          }
-        ]
       }
     ]
   }
@@ -184,13 +115,14 @@
     <a href="#topo" class="marca">Nyweb</a>
 
     <nav aria-label="Menu principal">
-      <!-- Lista (<ul>) porque são vários itens do mesmo tipo: leitores de tela contam "lista com 4 itens" -->
+      <!-- Cada item leva para uma página própria (o site deixou de ser uma página só).
+           Lista (<ul>) porque são vários itens do mesmo tipo: leitores de tela contam "lista com 5 itens" -->
       <ul>
-        <li><a href="#trabalhos">Trabalhos</a></li>
-        <li><a href="#modelos">Modelos</a></li>
-        <li><a href="#pacotes">Pacotes</a></li>
-        <li><a href="#como-funciona">Como funciona</a></li>
-        <li><a href="#perguntas">Dúvidas</a></li>
+        <li><a href="modelos.html">Modelos</a></li>
+        <li><a href="pacotes.html">Pacotes</a></li>
+        <li><a href="como-funciona.html">Como funciona</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
       </ul>
     </nav>
 
@@ -271,8 +203,8 @@
           <a class="btn btn-principal"
              href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento."
              target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
-          <!-- Botão secundário: não sai da página, só desce até os modelos -->
-          <a class="btn btn-secundario" href="#modelos">Ver modelos</a>
+          <!-- Botão secundário: leva para a página com todos os modelos -->
+          <a class="btn btn-secundario" href="modelos.html">Ver modelos</a>
         </div>
 
         <!-- Três motivos para confiar, em letra pequena embaixo dos botões -->
@@ -397,79 +329,21 @@
       </div>
     </section>
 
-    <!-- ===================== 4. MODELOS ===================== -->
+    <!-- ===================== 4. MODELOS (prévia) ===================== -->
+    <!-- Aqui ficam só 4 modelos. A lista completa, com dois exemplos por ramo, está em modelos.html -->
     <section id="modelos">
-      <!-- <h2> = título de seção. A ordem h1 > h2 > h3 é como o índice de um livro -->
       <p class="sobre">Modelos</p>
-      <h2>Modelos prontos para o seu tipo de negócio</h2>
-      <p>Clique e veja como o seu site pode ficar. Eu adapto cores, fotos e textos para a sua marca.</p>
-
-      <!-- Os modelos ficam em dois grupos: os simples (sem vídeo) e os que têm abertura de cinema -->
-      <div class="grupo-modelos">
-        <h3>Diretos ao ponto</h3>
-        <p>Abrem rápido, e o cliente já resolve o que veio fazer.</p>
-      </div>
+      <h2>Modelos para o seu tipo de negócio</h2>
+      <p>Cada ramo tem um modelo cinematográfico, com várias páginas, e um de uma página só. Eu adapto cores, fotos e textos para a sua marca.</p>
       <div class="cartoes">
         <article class="cartao">
-          <a class="previa" href="pizzaria.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-pizzaria.jpg" alt="Modelo de site para pizzaria com a montagem da pizza meio a meio" width="960" height="600" loading="lazy">
+          <a class="previa" href="projeto-helena-vasconcellos.html" aria-hidden="true" tabindex="-1">
+            <img src="img/portfolio/helena-vasconcellos.jpg" alt="Projeto conceitual de site para o escritório de advocacia Helena Vasconcellos" width="960" height="600" loading="lazy">
           </a>
-          <p class="tipo-site">Site com pedidos</p>
-          <h3>Pizzaria</h3>
-          <p>O cliente monta a pizza, escolhe a bebida e vê o total com a entrega.</p>
-          <a href="pizzaria.html">Site para pizzaria</a>
-        </article>
-
-        <article class="cartao">
-          <a class="previa" href="barbearia.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-barbearia.jpg" alt="Modelo de site para barbearia com agendamento de horário" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Landing page</p>
-          <h3>Barbearia</h3>
-          <p>O cliente experimenta o corte no desenho e marca a hora.</p>
-          <a href="barbearia.html">Site para barbearia</a>
-        </article>
-
-        <article class="cartao">
-          <a class="previa" href="climatizacao.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-climatizacao.jpg" alt="Modelo de site para empresa de ar-condicionado com cálculo do aparelho" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Landing page</p>
-          <h3>Ar-condicionado</h3>
-          <p>O cliente acha o aparelho certo, o gasto de luz e até o defeito.</p>
-          <a href="climatizacao.html">Site para ar-condicionado</a>
-        </article>
-
-        <article class="cartao">
-          <a class="previa" href="danca.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-danca.jpg" alt="Modelo de site para escola de dança com a grade de aulas" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Landing page</p>
-          <h3>Escola de dança</h3>
-          <p>O aluno acha a aula na grade e aprende o primeiro passo na tela.</p>
-          <a href="danca.html">Site para escola de dança</a>
-        </article>
-      </div>
-
-      <div class="grupo-modelos">
-        <h3>Com abertura de cinema</h3>
-        <p>A página começa com um filme que anda conforme a pessoa rola.</p>
-      </div>
-      <div class="cartoes">
-        <!-- <article> = um bloco que faz sentido sozinho (cada cartão é um modelo).
-             A <div class="previa"> vai virar a "fotinho" colorida do modelo no CSS -->
-        <article class="cartao">
-          <!-- Print do início do modelo. Clicar na imagem também abre o modelo.
-               aria-hidden e tabindex="-1": o link "Ver modelo" lá embaixo já faz o mesmo,
-               então o leitor de tela e a tecla Tab não passam duas vezes pelo mesmo lugar -->
-          <a class="previa" href="salao.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-salao.jpg" alt="Modelo de site para salão de beleza com serviços e preços" width="960" height="600" loading="lazy">
-          </a>
-          <!-- Etiqueta dizendo de qual PACOTE este modelo é exemplo -->
-          <p class="tipo-site">Landing page</p>
-          <h3>Salão de beleza</h3>
-          <p>Serviços com preços, trabalhos, equipe e agendamento.</p>
-          <a href="salao.html">Site para salão de beleza</a>
+          <p class="tipo-site">Cinematográfico · 4 páginas</p>
+          <h3>Escritório de advocacia</h3>
+          <p>Abertura de cinema, serviços, artigos e contato para uma advogada fictícia.</p>
+          <a href="projeto-helena-vasconcellos.html">Ver projeto</a>
         </article>
 
         <article class="cartao">
@@ -483,24 +357,23 @@
         </article>
 
         <article class="cartao">
+          <a class="previa" href="salao.html" aria-hidden="true" tabindex="-1">
+            <img src="img/portfolio/modelo-salao.jpg" alt="Modelo de site para salão de beleza com serviços e preços" width="960" height="600" loading="lazy">
+          </a>
+          <p class="tipo-site">Landing page</p>
+          <h3>Salão de beleza</h3>
+          <p>Serviços com preços, trabalhos, equipe e agendamento.</p>
+          <a href="salao.html">Site para salão de beleza</a>
+        </article>
+
+        <article class="cartao">
           <a class="previa" href="padaria.html" aria-hidden="true" tabindex="-1">
             <img src="img/portfolio/modelo-padaria.jpg" alt="Modelo de site para padaria com cardápio e carrinho" width="960" height="600" loading="lazy">
           </a>
           <p class="tipo-site">Site com pedidos</p>
           <h3>Padaria e confeitaria</h3>
-          <p>O cliente monta o pedido no site (carrinho, bolo personalizado, entrega ou retirada) e ele chega pronto no WhatsApp.</p>
+          <p>O cliente monta o pedido no site e ele chega pronto no WhatsApp.</p>
           <a href="padaria.html">Site para padaria</a>
-        </article>
-
-        <!-- Projeto conceitual: a cliente é fictícia, por isso fica em Modelos e não em "Sites que eu criei" -->
-        <article class="cartao">
-          <a class="previa" href="projeto-helena-vasconcellos.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/helena-vasconcellos.jpg" alt="Projeto conceitual de site para o escritório de advocacia Helena Vasconcellos" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Projeto conceitual · 4 páginas</p>
-          <h3>Escritório de advocacia</h3>
-          <p>Abertura de cinema, serviços, artigos e contato para uma advogada fictícia.</p>
-          <a href="projeto-helena-vasconcellos.html">Ver projeto</a>
         </article>
       </div>
 
@@ -515,6 +388,7 @@
         <li><a href="site-para-clinica-e-consultorio.html">Site para clínica e consultório</a></li>
         <li><a href="site-para-pet-shop.html">Site para pet shop</a></li>
       </ul>
+      <p class="ver-mais"><a class="btn btn-secundario" href="modelos.html">Ver todos os modelos</a></p>
     </section>
 
     <!-- ===================== 5. VÍDEO ===================== -->
@@ -540,80 +414,39 @@
         <div class="video-texto">
           <p>Sou de Rio Grande e trabalho todo dia com vendas e atendimento pelo WhatsApp. Sei o que faz um cliente parar, confiar e chamar.</p>
           <p>Por isso os meus sites são diretos: mostram o que você faz, quanto custa e levam o cliente até a sua conversa em um toque.</p>
-          <a class="btn btn-secundario" href="#como-funciona">Ver como funciona</a>
+          <a class="btn btn-secundario" href="sobre.html">Conhecer a minha história</a>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 6. PACOTES ===================== -->
+    <!-- ===================== 6. PACOTES (resumo) ===================== -->
+    <!-- Só os valores de partida. Tudo o que cada pacote inclui está em pacotes.html -->
     <section id="pacotes">
       <p class="sobre">Investimento</p>
       <h2>Pacotes</h2>
-      <p>Valores de partida. O preço final é fechado antes de começar, sem surpresa. <strong>Pagamento em 3x sem juros ou em até 12x no cartão.</strong></p>
+      <p>Valores de partida, com proposta personalizada e preço fechado antes de começar. <strong>Pagamento em 3x sem juros ou em até 12x no cartão.</strong></p>
 
       <div class="cartoes">
         <article class="cartao pacote">
           <h3>Landing page</h3>
-          <!-- "a partir de" deixa claro que pode variar conforme o pedido -->
           <p class="preco">a partir de <strong>R$ 600</strong></p>
-          <ul>
-            <li>Uma página com tudo sobre o seu negócio</li>
-            <li>Pronta em 1 semana</li>
-            <li>Feita para celular</li>
-            <li>Botão direto para o seu WhatsApp</li>
-            <li>Hospedagem sem mensalidade</li>
-          </ul>
-          <!-- Link para um modelo que é exatamente deste tipo: o cliente VÊ o que está comprando -->
-          <a class="link-exemplo" href="salao.html">Ver exemplo: salão de beleza →</a>
+          <p>Uma página com tudo sobre o seu negócio, pronta em 1 semana.</p>
         </article>
-
-        <!-- "pacote-destaque" = o pacote que você mais quer vender ganha destaque visual -->
         <article class="cartao pacote pacote-destaque">
           <p class="selo-pacote">Recomendado</p>
           <h3>Site simples</h3>
           <p class="preco">a partir de <strong>R$ 980</strong></p>
-          <ul>
-            <!-- Os pacotes "sobem de nível": em vez de repetir os mesmos itens,
-                 a primeira linha diz que tem tudo do anterior, e o resto é o que muda -->
-            <li><strong>Tudo da landing page, e mais:</strong></li>
-            <li>Uma página para cada assunto (início, serviços, contato)</li>
-            <li>Mais espaço para fotos, vídeos e a sua história</li>
-            <li>Pronto em 2 semanas</li>
-          </ul>
-          <a class="link-exemplo" href="casa-de-racao.html">Ver exemplo: casa de ração →</a>
+          <p>Uma página para cada assunto, pronto em 2 semanas.</p>
         </article>
-
-        <!-- O pacote mais completo: o cliente monta o pedido no site e ele chega pronto no seu WhatsApp -->
         <article class="cartao pacote">
           <h3>Site com pedidos</h3>
           <p class="preco">a partir de <strong>R$ 1.500</strong></p>
-          <ul>
-            <li><strong>Tudo do site simples, e mais:</strong></li>
-            <li>Cardápio ou catálogo com carrinho</li>
-            <li>Entrega ou retirada, com taxa calculada</li>
-            <li>O pedido chega pronto no seu WhatsApp</li>
-            <li>Pronto em 3 semanas</li>
-          </ul>
-          <a class="link-exemplo" href="padaria.html">Ver exemplo: padaria →</a>
-        </article>
-
-        <article class="cartao pacote">
-          <h3>Manutenção</h3>
-          <p class="preco">a partir de <strong>R$ 90</strong></p>
-          <ul>
-            <li>Sem mensalidade: você paga só quando precisar</li>
-            <li>Troca de textos, fotos e preços</li>
-            <li>Ajustes e correções no site</li>
-          </ul>
+          <p>Catálogo com carrinho e pedido no WhatsApp, pronto em 3 semanas.</p>
         </article>
       </div>
 
-      <!-- <small> = observação de letra pequena, informação secundária -->
-      <p><small>Todos os pacotes, inclusive a landing page, vêm com 1 ano de domínio (o endereço .com.br) incluído, registrado no seu nome, e 1 ano de garantia. Depois do primeiro ano, a renovação do domínio custa cerca de R$ 40 por ano.</small></p>
-
-      <a class="btn btn-principal"
-         href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento."
-         target="_blank" rel="noopener">Quero um orçamento</a>
+      <p><small>Todos os pacotes vêm com 1 ano de domínio e 1 ano de garantia incluídos.</small></p>
+      <p class="ver-mais"><a class="btn btn-secundario" href="pacotes.html">Ver os pacotes completos</a></p>
     </section>
 
     <!-- ===== O MOMENTO "UAU": UM SITE SENDO CRIADO ENQUANTO A PESSOA ROLA =====
@@ -680,102 +513,8 @@
       </div>
     </section>
 
-    <!-- ===================== 7. COMO FUNCIONA ===================== -->
-    <section id="como-funciona">
-      <p class="sobre">Passo a passo</p>
-      <h2>Como funciona</h2>
-      <!-- <ol> = lista NUMERADA, porque aqui a ordem importa (passo 1, 2, 3, 4) -->
-      <ol class="passos">
-        <li>
-          <h3>Conversa no WhatsApp</h3>
-          <p>Você me conta sobre o seu negócio e o que precisa.</p>
-        </li>
-        <li>
-          <h3>Proposta com preço fechado</h3>
-          <p>Mando o valor e o prazo. Você paga 50% para começar.</p>
-        </li>
-        <li>
-          <h3>Eu crio e você aprova</h3>
-          <p>Te mostro o site pronto e ajusto o que for preciso.</p>
-        </li>
-        <li>
-          <h3>Site no ar</h3>
-          <p>Você paga os outros 50% e o site vai para a internet.</p>
-        </li>
-      </ol>
-    </section>
 
-    <!-- ===================== 8. POR QUE COMIGO ===================== -->
-    <section id="por-que">
-      <p class="sobre">Diferenciais</p>
-      <h2>Por que fazer comigo</h2>
-      <!-- Sem cartões: três colunas abertas, separadas só por uma linha fina em cima -->
-      <ol class="diferenciais">
-        <li>
-          <h3>Eu entendo de vender</h3>
-          <p>Trabalho todo dia com vendas e atendimento pelo WhatsApp. Sei o que faz o cliente chamar.</p>
-        </li>
-        <li>
-          <h3>Feito para celular</h3>
-          <p>A maioria dos seus clientes vai abrir o site pelo celular. Ele é pensado para isso desde o início.</p>
-        </li>
-        <li>
-          <h3>Preço fechado</h3>
-          <p>Você sabe quanto vai pagar antes de começar.</p>
-        </li>
-      </ol>
 
-      <!-- Antes aqui tinha a lista de ferramentas (HTML, CSS...). O dono do negócio não sabe
-           o que é isso, então agora mostramos o que ele GANHA, em palavras do dia a dia -->
-      <h3>Todo site que eu faço vem com</h3>
-      <ul class="tecnologias">
-        <li>Abre rápido no celular</li>
-        <li>Preparado para aparecer no Google</li>
-        <li>Endereço seguro, com cadeado</li>
-        <li>Botão direto para o seu WhatsApp</li>
-        <li>Hospedagem sem mensalidade</li>
-      </ul>
-    </section>
-
-    <!-- ===================== 9. PERGUNTAS FREQUENTES ===================== -->
-    <section id="perguntas">
-      <p class="sobre">Dúvidas</p>
-      <h2>Perguntas frequentes</h2>
-      <!-- <details> + <summary> já abrem e fecham sozinhos, SEM JavaScript.
-           <summary> é a pergunta (sempre visível); o resto só aparece ao clicar -->
-      <details>
-        <summary>Quanto tempo leva para ficar pronto?</summary>
-        <p>Landing page: 1 semana. Site simples: 2 semanas. Site com pedidos: 3 semanas. O prazo começa a contar quando eu recebo as fotos e as informações do seu negócio.</p>
-      </details>
-      <details>
-        <summary>Posso parcelar?</summary>
-        <p>Sim: em 3x sem juros ou em até 12x no cartão. Também dá para pagar metade para começar e a outra metade quando o site ficar pronto.</p>
-      </details>
-      <details>
-        <summary>Preciso ter fotos e textos prontos?</summary>
-        <p>Ajuda, mas não precisa. Eu te ajudo a organizar os textos e a escolher fotos de bancos gratuitos que podem ser usadas comercialmente.</p>
-      </details>
-      <details>
-        <summary>O site fica no meu nome?</summary>
-        <p>Sim. O domínio é registrado no seu CPF ou CNPJ, no Registro.br.</p>
-      </details>
-      <details>
-        <summary>Tem mensalidade?</summary>
-        <p>Não. A hospedagem que eu uso é gratuita e o primeiro ano de domínio já vem incluído. Depois, você paga só a renovação do domínio, uma vez por ano. Se precisar de alguma manutenção, ela é cobrada à parte, a partir de R$ 90.</p>
-      </details>
-      <details>
-        <summary>O site tem garantia?</summary>
-        <p>Sim, 1 ano de garantia. Se algo que eu entreguei parar de funcionar nesse período, eu corrijo sem custo. Mudanças de texto, fotos ou preços não entram na garantia: são manutenção, a partir de R$ 90.</p>
-      </details>
-      <details>
-        <summary>Vocês atendem fora de Rio Grande?</summary>
-        <p>Sim. Atendo todo o Rio Grande do Sul, principalmente Rio Grande, Cassino, Pelotas e São José do Norte. A conversa e as aprovações são pelo WhatsApp, então a distância não atrapalha.</p>
-      </details>
-      <details>
-        <summary>Consigo mudar coisas depois?</summary>
-        <p>Sim. Caso queira fazer algum tipo de manutenção, é só me chamar: a partir de R$ 90.</p>
-      </details>
-    </section>
 
     <!-- ===================== 10. CHAMADA FINAL ===================== -->
     <section id="contato">
@@ -804,10 +543,11 @@
       </div>
       <nav aria-label="Rodapé">
         <ul>
-          <li><a href="#trabalhos">Trabalhos</a></li>
-          <li><a href="#modelos">Modelos</a></li>
-          <li><a href="#pacotes">Pacotes</a></li>
-          <li><a href="#perguntas">Dúvidas</a></li>
+          <li><a href="modelos.html">Modelos</a></li>
+          <li><a href="pacotes.html">Pacotes</a></li>
+          <li><a href="como-funciona.html">Como funciona</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contato.html">Contato</a></li>
           <li><a href="site-para-advogado.html">Site para advogado</a></li>
           <li><a href="site-para-contador.html">Site para contador</a></li>
           <li><a href="site-para-moveis-planejados.html">Site para móveis planejados</a></li>

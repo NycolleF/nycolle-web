@@ -1,6 +1,4 @@
 <!DOCTYPE html>
-<!-- Página por ramo: feita para aparecer em buscas como "site para móveis planejados".
-     Usa o mesmo visual da página inicial (base.css + index.css) e um ajuste próprio (ramo.css) -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -25,6 +23,11 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/ramo.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <!-- O mesmo JavaScript da página inicial: menu com sombra, blocos que aparecem ao rolar,
+       preços que contam e confete no WhatsApp. O que não existe nesta página é pulado -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/index.js" defer></script>
 </head>
 <body>
 
@@ -32,10 +35,11 @@
     <a href="index.html" class="marca">Nyweb</a>
     <nav aria-label="Menu principal">
       <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="index.html#modelos">Modelos</a></li>
-        <li><a href="index.html#pacotes">Pacotes</a></li>
-        <li><a href="#perguntas">Dúvidas</a></li>
+        <li><a href="modelos.html">Modelos</a></li>
+        <li><a href="pacotes.html">Pacotes</a></li>
+        <li><a href="como-funciona.html">Como funciona</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
       </ul>
     </nav>
     <a class="btn btn-principal" href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20para%20a%20minha%20loja%20de%20m%C3%B3veis%20planejados." target="_blank" rel="noopener">Pedir orçamento</a>
@@ -48,7 +52,7 @@
       <p class="ramo-intro">Um site com fotos grandes dos seus ambientes, que mostra como você trabalha e recebe pedidos de orçamento pelo WhatsApp. Para lojas e marcenarias de todo o RS.</p>
       <div class="hero-botoes">
         <a class="btn btn-principal" href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20para%20a%20minha%20loja%20de%20m%C3%B3veis%20planejados." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
-        <a class="btn btn-secundario" href="#incluido">Ver o que vem incluído</a>
+        <a class="btn btn-secundario" href="#exemplos">Ver exemplos</a>
       </div>
     </section>
 
@@ -66,22 +70,31 @@
       </div>
     </section>
 
-    <section id="modelos">
-      <p class="sobre">Exemplo do ramo</p>
-      <h2>Veja um site assim funcionando</h2>
-      <p>Abra o exemplo no celular para sentir como o seu cliente vai usar.</p>
+    <section class="ramo-bloco" id="exemplos">
+      <p class="sobre">Exemplos do ramo</p>
+      <h2>Dois jeitos de começar</h2>
+      <p>Um site cinematográfico, com várias páginas, ou um site de uma página só, direto e profissional. Abra no celular para sentir como o seu cliente vai usar.</p>
       <div class="cartoes">
         <article class="cartao">
           <a class="previa" href="casa-lenho/" aria-hidden="true" tabindex="-1">
             <img src="img/portfolio/casa-lenho.jpg" alt="Início do site da Casa Lenho Móveis Planejados" width="960" height="600" loading="lazy">
           </a>
-          <p class="tipo-site">Site com abertura de cinema</p>
+          <p class="tipo-site">Cinematográfico</p>
           <h3>Casa Lenho Móveis Planejados</h3>
-          <p>Cozinhas, dormitórios e home office, com um ambiente que se monta conforme a rolagem.</p>
-          <a href="casa-lenho/">Ver o site: Casa Lenho Móveis Planejados</a>
+          <p>A cozinha vai sendo montada conforme a pessoa rola. Cozinhas, dormitórios, home office e o passo a passo do projeto.</p>
+          <a href="casa-lenho/">Ver o site</a>
+        </article>
+        <article class="cartao">
+          <a class="previa" href="modelo-moveis-planejados.html" aria-hidden="true" tabindex="-1">
+            <img src="img/portfolio/simples-moveis-planejados.jpg" alt="Modelo de site de uma página para a marcenaria fictícia Atelier Freijó" width="960" height="600" loading="lazy">
+          </a>
+          <p class="tipo-site">Simples · 1 página</p>
+          <h3>Atelier Freijó</h3>
+          <p>Ambientes, fotos dos trabalhos e o caminho da medição até a montagem.</p>
+          <a href="modelo-moveis-planejados.html">Ver o site</a>
         </article>
       </div>
-      <p class="mais-modelos"><a href="index.html#modelos">Ver todos os modelos na página inicial</a></p>
+      <p class="mais-modelos"><a href="modelos.html">Ver todos os modelos</a></p>
     </section>
 
     <section id="incluido">
@@ -96,7 +109,7 @@
         <li>Botão direto para o seu WhatsApp</li>
         <li>Hospedagem sem mensalidade</li>
       </ul>
-      <p class="ramo-precos">Landing page a partir de <strong>R$ 600</strong>, site simples a partir de <strong>R$ 980</strong> e site com pedidos a partir de <strong>R$ 1.500</strong>. <a href="index.html#pacotes">Ver os pacotes em detalhe</a></p>
+      <p class="ramo-precos">Landing page a partir de <strong>R$ 600</strong>, site simples a partir de <strong>R$ 980</strong> e site com pedidos a partir de <strong>R$ 1.500</strong>. <a href="pacotes.html">Ver os pacotes em detalhe</a></p>
     </section>
 
     <section id="perguntas">
@@ -130,6 +143,17 @@
         <p>Criação de sites profissionais para empresas e profissionais liberais de todo o Rio Grande do Sul.</p>
         <p><a class="voltar-inicio" href="index.html">← Voltar para a página inicial</a></p>
       </div>
+      <nav aria-label="Páginas do site">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="modelos.html">Modelos</a></li>
+          <li><a href="pacotes.html">Pacotes</a></li>
+          <li><a href="como-funciona.html">Como funciona</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </nav>
       <nav aria-label="Sites por ramo">
         <ul>
           <li><a href="site-para-advogado.html">Site para advogado</a></li>
@@ -137,11 +161,10 @@
           <li><a href="site-para-oficina-mecanica.html">Site para oficina mecânica</a></li>
           <li><a href="site-para-clinica-e-consultorio.html">Site para clínica e consultório</a></li>
           <li><a href="site-para-pet-shop.html">Site para pet shop</a></li>
-          <li><a href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </nav>
     </div>
-    <p class="credito">© 2026 Nyweb · Atendimento em todo o RS</p>
+    <p class="credito">© <span id="ano">2026</span> Nyweb · Atendimento em todo o RS</p>
   </footer>
 
   <a class="whats-flutuante" href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20para%20a%20minha%20loja%20de%20m%C3%B3veis%20planejados." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">

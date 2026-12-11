@@ -1,6 +1,8 @@
 /* =========================================================
    INDEX.JS
-   JavaScript da página inicial.
+   JavaScript da página inicial e das páginas internas (Modelos, Sobre, Pacotes...).
+   Cada parte confere se o elemento existe antes de agir: assim o mesmo arquivo
+   serve para todas as páginas, e o que não está na página é simplesmente pulado.
    1. Ano do rodapé
    2. Menu ganha sombra ao rolar
    3. Vitrine: o celular que troca de site (e o título junto)
@@ -13,7 +15,8 @@ const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').m
 
 /* ---------- 1. ANO DO RODAPÉ ----------
    Todo ano novo, o "© 2026" vira "© 2027" sozinho */
-document.getElementById('ano').textContent = new Date().getFullYear();
+const ano = document.getElementById('ano');
+if (ano) ano.textContent = new Date().getFullYear();
 
 
 /* ---------- 2. MENU COM SOMBRA ----------
@@ -101,11 +104,13 @@ botoesVitrine.forEach(function (botao, i) {
 
 // Mouse em cima do celular: pausa (a pessoa está olhando). Saiu: continua
 const vitrine = document.querySelector('.vitrine');
-vitrine.addEventListener('mouseenter', function () { clearInterval(relogio); });
-vitrine.addEventListener('mouseleave', ligarRelogio);
+if (vitrine && telas.length) {   // a vitrine só existe na página inicial
+  vitrine.addEventListener('mouseenter', function () { clearInterval(relogio); });
+  vitrine.addEventListener('mouseleave', ligarRelogio);
 
-mostrarSite(0);
-ligarRelogio();
+  mostrarSite(0);
+  ligarRelogio();
+}
 
 
 /* ---------- 4. APARECER AO ROLAR ----------
@@ -207,6 +212,7 @@ if (!reduzirMovimento && typeof Lenis !== 'undefined') {
 
 const progresso = document.querySelector('.progresso');
 function atualizarProgresso() {
+  if (!progresso) return;   // a barrinha só existe na página inicial
   const total = document.documentElement.scrollHeight - window.innerHeight;
   // scaleX vai de 0 (nada lido) a 1 (chegou no fim)
   progresso.style.transform = 'scaleX(' + (total > 0 ? window.scrollY / total : 0) + ')';
@@ -219,7 +225,7 @@ atualizarProgresso();
    Uma "lanterna" framboesa acompanha o mouse no fundo do topo,
    e o celular inclina para o lado do mouse, como se fosse de verdade */
 const hero = document.querySelector('.hero');
-if (temMouse && !reduzirMovimento) {
+if (hero && celular && temMouse && !reduzirMovimento) {
   hero.addEventListener('mousemove', function (e) {
     const caixa = hero.getBoundingClientRect();
     hero.style.setProperty('--luz-x', (e.clientX - caixa.left) + 'px');
