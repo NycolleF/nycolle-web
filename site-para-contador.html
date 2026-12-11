@@ -1,6 +1,4 @@
 <!DOCTYPE html>
-<!-- Página por ramo: feita para aparecer em buscas como "site para contador e escritório contábil".
-     Usa o mesmo visual da página inicial (base.css + index.css) e um ajuste próprio (ramo.css) -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -25,6 +23,11 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/ramo.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <!-- O mesmo JavaScript da página inicial: menu com sombra, blocos que aparecem ao rolar,
+       preços que contam e confete no WhatsApp. O que não existe nesta página é pulado -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/index.js" defer></script>
 </head>
 <body>
 
@@ -32,10 +35,11 @@
     <a href="index.html" class="marca">Nyweb</a>
     <nav aria-label="Menu principal">
       <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="index.html#modelos">Modelos</a></li>
-        <li><a href="index.html#pacotes">Pacotes</a></li>
-        <li><a href="#perguntas">Dúvidas</a></li>
+        <li><a href="modelos.html">Modelos</a></li>
+        <li><a href="pacotes.html">Pacotes</a></li>
+        <li><a href="como-funciona.html">Como funciona</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
       </ul>
     </nav>
     <a class="btn btn-principal" href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20para%20o%20meu%20escrit%C3%B3rio%20de%20contabilidade." target="_blank" rel="noopener">Pedir orçamento</a>
@@ -48,7 +52,7 @@
       <p class="ramo-intro">Um site que explica os seus serviços sem complicação e recebe pedidos de orçamento pelo WhatsApp. Para contadores de Rio Grande, Pelotas e todo o RS.</p>
       <div class="hero-botoes">
         <a class="btn btn-principal" href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20para%20o%20meu%20escrit%C3%B3rio%20de%20contabilidade." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
-        <a class="btn btn-secundario" href="#incluido">Ver o que vem incluído</a>
+        <a class="btn btn-secundario" href="#exemplos">Ver exemplos</a>
       </div>
     </section>
 
@@ -67,11 +71,28 @@
       </div>
     </section>
 
-    <section id="modelos">
-      <p class="sobre">Exemplos</p>
-      <h2>Ainda não tenho um exemplo deste ramo publicado</h2>
-      <p>Enquanto isso, veja os modelos de outros ramos: a estrutura é a mesma, e o seu site é feito do zero com a cara do seu negócio.</p>
-      <p class="mais-modelos"><a href="index.html#modelos">Ver os modelos na página inicial</a></p>
+    <section class="ramo-bloco" id="exemplos">
+      <p class="sobre">Exemplos do ramo</p>
+      <h2>Dois jeitos de começar</h2>
+      <p>Um site cinematográfico, com várias páginas, ou um site de uma página só, direto e profissional. Abra no celular para sentir como o seu cliente vai usar.</p>
+      <div class="cartoes">
+        <article class="cartao cartao-em-breve">
+          <div class="previa previa-vazia" aria-hidden="true"><span>Em produção</span></div>
+          <p class="tipo-site">Cinematográfico · várias páginas</p>
+          <h3>Em breve</h3>
+          <p>Site com abertura que anda conforme a rolagem e uma página para cada assunto.</p>
+        </article>
+        <article class="cartao">
+          <a class="previa" href="modelo-contador.html" aria-hidden="true" tabindex="-1">
+            <img src="img/portfolio/simples-contador.jpg" alt="Modelo de site de uma página para o escritório de contabilidade fictício Prumo" width="960" height="600" loading="lazy">
+          </a>
+          <p class="tipo-site">Simples · 1 página</p>
+          <h3>Prumo Contabilidade</h3>
+          <p>Abertura de empresa, MEI, folha e imposto de renda, com troca de contador explicada.</p>
+          <a href="modelo-contador.html">Ver o site</a>
+        </article>
+      </div>
+      <p class="mais-modelos"><a href="modelos.html">Ver todos os modelos</a></p>
     </section>
 
     <section id="incluido">
@@ -86,7 +107,7 @@
         <li>Botão direto para o seu WhatsApp</li>
         <li>Hospedagem sem mensalidade</li>
       </ul>
-      <p class="ramo-precos">Landing page a partir de <strong>R$ 600</strong>, site simples a partir de <strong>R$ 980</strong> e site com pedidos a partir de <strong>R$ 1.500</strong>. <a href="index.html#pacotes">Ver os pacotes em detalhe</a></p>
+      <p class="ramo-precos">Landing page a partir de <strong>R$ 600</strong>, site simples a partir de <strong>R$ 980</strong> e site com pedidos a partir de <strong>R$ 1.500</strong>. <a href="pacotes.html">Ver os pacotes em detalhe</a></p>
     </section>
 
     <section id="perguntas">
@@ -120,6 +141,17 @@
         <p>Criação de sites profissionais para empresas e profissionais liberais de todo o Rio Grande do Sul.</p>
         <p><a class="voltar-inicio" href="index.html">← Voltar para a página inicial</a></p>
       </div>
+      <nav aria-label="Páginas do site">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="modelos.html">Modelos</a></li>
+          <li><a href="pacotes.html">Pacotes</a></li>
+          <li><a href="como-funciona.html">Como funciona</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </nav>
       <nav aria-label="Sites por ramo">
         <ul>
           <li><a href="site-para-advogado.html">Site para advogado</a></li>
@@ -127,11 +159,10 @@
           <li><a href="site-para-oficina-mecanica.html">Site para oficina mecânica</a></li>
           <li><a href="site-para-clinica-e-consultorio.html">Site para clínica e consultório</a></li>
           <li><a href="site-para-pet-shop.html">Site para pet shop</a></li>
-          <li><a href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </nav>
     </div>
-    <p class="credito">© 2026 Nyweb · Atendimento em todo o RS</p>
+    <p class="credito">© <span id="ano">2026</span> Nyweb · Atendimento em todo o RS</p>
   </footer>
 
   <a class="whats-flutuante" href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle%21%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20para%20o%20meu%20escrit%C3%B3rio%20de%20contabilidade." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">

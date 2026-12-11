@@ -1,0 +1,276 @@
+/* =========================================================
+   UMA-PAGINA.CSS
+   Estrutura dos modelos "simples · 1 página" (advogado, contador,
+   móveis, oficina, clínica e pet shop).
+   A estrutura é a mesma; cada modelo tem a sua identidade nas
+   variáveis do bloco "TEMAS" lá embaixo (cores, fontes, cantos).
+   ========================================================= */
+
+:root {
+  --fundo: #ffffff;
+  --fundo-2: #f5f5f4;
+  --texto: #1c1917;
+  --suave: #57534e;
+  --linha: #e7e5e4;
+  --acento: #0f766e;
+  --acento-texto: #ffffff;
+  --escuro: #1c1917;
+  --escuro-texto: #fafaf9;
+  --fonte-titulo: Georgia, serif;
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --raio: 14px;
+  --largura: 1120px;
+  --sombra: 0 24px 60px -30px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 1.0625rem/1.65 var(--fonte-texto);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.1; margin: 0 0 .5em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5vw + .6rem, 4.2rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.8rem, 2.6vw + .8rem, 2.8rem); letter-spacing: -0.015em; }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
+
+.largura { width: min(100% - 32px, var(--largura)); margin-inline: auto; }
+
+/* Faixa de aviso: deixa claro que é um modelo da Nyweb */
+.aviso {
+  margin: 0;
+  padding: 8px 16px;
+  background: #23202b;
+  color: #e9e4ee;
+  font: 500 .85rem/1.4 system-ui, sans-serif;
+  text-align: center;
+}
+.aviso a { color: #ffb3cf; font-weight: 700; }
+
+/* Cabeçalho */
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--fundo) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linha);
+}
+.topo .largura { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 14px; flex-wrap: wrap; }
+.marca { display: flex; align-items: center; gap: 10px; font: 700 1.2rem/1.1 var(--fonte-titulo); text-decoration: none; }
+.marca small { display: block; font: 500 .7rem/1.2 var(--fonte-texto); letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
+.marca-icone { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--acento); color: var(--acento-texto); flex: none; }
+.marca-icone svg { width: 22px; height: 22px; }
+.topo nav { display: flex; gap: 22px; font-size: .95rem; order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+.topo nav a { text-decoration: none; color: var(--suave); white-space: nowrap; }
+.topo nav a:hover { color: var(--texto); }
+@media (min-width: 860px) { .topo nav { order: 0; width: auto; } }
+/* No celular o botão flutuante do WhatsApp já cumpre esse papel */
+@media (max-width: 540px) { .topo .botao { display: none; } }
+
+/* Botões */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: .85em 1.4em; border-radius: var(--raio-botao, 999px);
+  background: var(--acento); color: var(--acento-texto);
+  font-weight: 700; text-decoration: none; border: 2px solid var(--acento);
+  transition: transform .2s, filter .2s;
+}
+.botao:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.botao svg { width: 20px; height: 20px; flex: none; }
+.botao--vazado { background: transparent; color: var(--texto); border-color: currentColor; }
+.botao--pequeno { padding: .6em 1.1em; font-size: .92rem; }
+
+/* Topo da página (hero) */
+.hero { padding-block: clamp(48px, 8vw, 104px); background: var(--fundo-hero, var(--fundo)); }
+.hero .largura { display: grid; gap: clamp(32px, 5vw, 64px); align-items: center; }
+@media (min-width: 900px) { .hero .largura { grid-template-columns: 1.05fr .95fr; } }
+.rotulo { display: inline-block; margin-bottom: 18px; font: 700 .78rem/1.2 var(--fonte-texto); letter-spacing: .16em; text-transform: uppercase; color: var(--acento-forte, var(--acento)); }
+.hero p.apoio { font-size: 1.15rem; color: var(--suave); max-width: 52ch; }
+.hero-botoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 26px; }
+.selos { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; list-style: none; font-size: .92rem; color: var(--suave); }
+.selos li { display: flex; align-items: center; gap: 8px; }
+.selos svg { width: 18px; height: 18px; color: var(--acento-forte, var(--acento)); flex: none; }
+.hero-foto { position: relative; border-radius: calc(var(--raio) * 1.4); overflow: hidden; box-shadow: var(--sombra); aspect-ratio: 4 / 3.4; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; }
+.hero-foto figcaption {
+  position: absolute; left: 16px; bottom: 16px; right: 16px;
+  padding: 12px 16px; border-radius: 12px;
+  background: color-mix(in srgb, var(--fundo) 90%, transparent); backdrop-filter: blur(8px);
+  font-size: .92rem; color: var(--texto);
+}
+
+/* Cartão ilustrado (contador e clínica, que não usam foto no topo) */
+.painel {
+  padding: clamp(22px, 3vw, 32px); border-radius: calc(var(--raio) * 1.4);
+  background: var(--fundo); border: 1px solid var(--linha); box-shadow: var(--sombra);
+}
+.painel h3 { font-family: var(--fonte-texto); font-size: 1rem; margin-bottom: 16px; }
+.painel ul { margin: 0; padding: 0; list-style: none; }
+.painel li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--linha); font-size: .96rem; }
+.painel li:first-child { border-top: 0; }
+.painel .ok { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--acento) 14%, transparent); color: var(--acento-forte, var(--acento)); flex: none; }
+.painel .ok svg { width: 15px; height: 15px; }
+.painel .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.painel .chips span { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--linha); font-size: .88rem; }
+.painel .chips span:first-child { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+.painel .botao { width: 100%; margin-top: 16px; }
+
+/* Seções */
+.secao { padding-block: clamp(64px, 8vw, 112px); }
+.secao--cinza { background: var(--fundo-2); }
+.secao--escura { background: var(--escuro); color: var(--escuro-texto); }
+.secao--escura .apoio, .secao--escura p { color: color-mix(in srgb, var(--escuro-texto) 78%, transparent); }
+.cabeca { max-width: 640px; margin-bottom: clamp(32px, 4vw, 52px); }
+.cabeca p { color: var(--suave); font-size: 1.08rem; }
+
+/* Serviços */
+.servicos { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.servico {
+  padding: 26px; border-radius: var(--raio); background: var(--fundo);
+  border: 1px solid var(--linha); transition: transform .25s, box-shadow .25s;
+}
+.servico:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+.servico .icone { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 12px; background: color-mix(in srgb, var(--acento) 12%, transparent); color: var(--acento-forte, var(--acento)); }
+.servico .icone svg { width: 26px; height: 26px; }
+.servico p { color: var(--suave); margin: 0; font-size: .98rem; }
+.servico .preco { margin-top: 14px; font-weight: 700; color: var(--texto); }
+
+/* Bloco foto + texto */
+.lado { display: grid; gap: clamp(32px, 5vw, 64px); align-items: center; }
+@media (min-width: 900px) { .lado { grid-template-columns: 1fr 1fr; } .lado--inverso > :first-child { order: 2; } }
+.lado figure { margin: 0; border-radius: calc(var(--raio) * 1.4); overflow: hidden; box-shadow: var(--sombra); }
+.lado figure img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.lista-check { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.lista-check li { display: flex; gap: 12px; align-items: flex-start; }
+.lista-check svg { width: 22px; height: 22px; margin-top: 2px; color: var(--acento-forte, var(--acento)); flex: none; }
+
+/* Galeria */
+.galeria { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .galeria { grid-template-columns: repeat(4, 1fr); } .galeria--3 { grid-template-columns: repeat(3, 1fr); } }
+.galeria figure { margin: 0; border-radius: var(--raio); overflow: hidden; position: relative; }
+.galeria img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .5s; }
+.galeria figure:hover img { transform: scale(1.05); }
+.galeria figcaption { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; font-size: .82rem; }
+
+/* Passos */
+.passos { counter-reset: passo; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.passos li { counter-increment: passo; padding-top: 22px; border-top: 2px solid var(--acento); }
+.passos li::before { content: counter(passo, decimal-leading-zero); display: block; margin-bottom: 10px; font: 700 .9rem/1 var(--fonte-texto); letter-spacing: .1em; color: var(--acento-forte, var(--acento)); }
+.secao--escura .rotulo,
+.secao--escura .passos li::before { color: var(--acento-escuro, var(--acento-forte, var(--acento))); }
+.secao--escura .passos li { border-color: var(--acento-escuro, var(--acento)); }
+.secao--escura .passos h3 { color: var(--escuro-texto); }
+.passos p { color: var(--suave); margin: 0; }
+.secao--escura .passos p { color: color-mix(in srgb, var(--escuro-texto) 75%, transparent); }
+
+/* Perguntas */
+.perguntas { max-width: 780px; }
+.perguntas details { border-bottom: 1px solid var(--linha); }
+.perguntas summary { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; cursor: pointer; font-weight: 700; list-style: none; }
+.perguntas summary::-webkit-details-marker { display: none; }
+.perguntas summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--acento-forte, var(--acento)); transition: rotate .3s; }
+.perguntas details[open] summary::after { rotate: 45deg; }
+.perguntas details p { color: var(--suave); padding-bottom: 20px; margin: 0; }
+
+/* Chamada final */
+.final { text-align: center; }
+.final h2 { max-width: 20ch; margin-inline: auto; }
+.final p { max-width: 54ch; margin-inline: auto; }
+.final .hero-botoes { justify-content: center; }
+.infos { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; margin: 8px 0 0; padding: 0; list-style: none; font-size: .95rem; }
+.infos li { display: flex; align-items: center; gap: 8px; }
+.infos svg { width: 18px; height: 18px; }
+
+/* Rodapé */
+.rodape { padding-block: 28px; border-top: 1px solid var(--linha); font-size: .88rem; color: var(--suave); }
+.rodape .largura { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+/* Botão flutuante do WhatsApp */
+.zap {
+  position: fixed; right: 18px; bottom: 18px; z-index: 20;
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: #128c4a; color: #fff; box-shadow: 0 12px 28px rgba(18, 140, 74, .4);
+}
+.zap svg { width: 28px; height: 28px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* =========================================================
+   TEMAS: a identidade de cada modelo
+   ========================================================= */
+
+/* Advogado: azul-marinho, marfim e dourado discreto. Sóbrio e clássico */
+.tema-advogado {
+  --fundo: #fbf9f4; --fundo-2: #f2eee5; --texto: #14213d; --suave: #4a5470; --linha: #e3ddd0;
+  --acento: #14213d; --acento-texto: #fbf9f4; --acento-forte: #9a7b3f;
+  --escuro: #14213d; --escuro-texto: #f4efe3;
+  --fonte-titulo: "Cormorant Garamond", Georgia, serif; --fonte-texto: "Inter", system-ui, sans-serif;
+  --raio: 6px; --raio-botao: 4px; --acento-escuro: #c9a961;
+}
+.tema-advogado h1, .tema-advogado h2 { font-weight: 600; }
+.tema-advogado .secao--escura .botao { background: #c9a961; border-color: #c9a961; color: #14213d; }
+
+/* Contador: branco, azul-petróleo e verde-menta. Organizado e confiável */
+.tema-contador {
+  --fundo: #ffffff; --fundo-2: #f1f6f6; --texto: #0d2b33; --suave: #4b6870; --linha: #dbe7e8;
+  --acento: #0e6b73; --acento-texto: #ffffff; --acento-forte: #0e6b73;
+  --escuro: #0d2b33; --escuro-texto: #eef7f6;
+  --fonte-titulo: "Manrope", system-ui, sans-serif; --fonte-texto: "Manrope", system-ui, sans-serif;
+  --fundo-hero: linear-gradient(180deg, #eef7f6, #ffffff);
+  --raio: 16px;
+}
+.tema-contador h1, .tema-contador h2 { font-weight: 800; letter-spacing: -0.03em; }
+
+/* Móveis planejados: areia, madeira e verde-oliva. Acolhedor */
+.tema-moveis {
+  --fundo: #f7f3ec; --fundo-2: #efe7da; --texto: #2b2420; --suave: #6b5e53; --linha: #e2d7c6;
+  --acento: #6b4f36; --acento-texto: #f7f3ec; --acento-forte: #8a6a48;
+  --escuro: #2b2420; --escuro-texto: #f3ece1;
+  --fonte-titulo: "Fraunces", Georgia, serif; --fonte-texto: "Inter", system-ui, sans-serif;
+  --raio: 4px; --raio-botao: 2px; --acento-escuro: #d2b48c;
+}
+.tema-moveis h1, .tema-moveis h2 { font-weight: 400; }
+
+/* Oficina: grafite e amarelo. Forte e direto */
+.tema-oficina {
+  --fundo: #ffffff; --fundo-2: #f4f4f5; --texto: #18181b; --suave: #52525b; --linha: #e4e4e7;
+  --acento: #facc15; --acento-texto: #18181b; --acento-forte: #a16207;
+  --escuro: #18181b; --escuro-texto: #fafafa;
+  --fonte-titulo: "Barlow Condensed", "Arial Narrow", sans-serif; --fonte-texto: "Barlow", system-ui, sans-serif;
+  --fundo-hero: #18181b;
+  --raio: 8px; --raio-botao: 6px; --acento-escuro: #facc15;
+}
+.tema-oficina h1, .tema-oficina h2 { font-weight: 700; text-transform: uppercase; letter-spacing: 0; }
+.tema-oficina .hero { color: #fafafa; }
+.tema-oficina .hero p.apoio, .tema-oficina .hero .selos { color: #d4d4d8; }
+.tema-oficina .hero .rotulo, .tema-oficina .hero .selos svg { color: #facc15; }
+.tema-oficina .hero .botao--vazado { color: #fafafa; }
+
+/* Clínica: branco, azul-claro e verde-água. Calmo e limpo */
+.tema-clinica {
+  --fundo: #ffffff; --fundo-2: #f0f7fa; --texto: #10304a; --suave: #4f6b80; --linha: #dceaf1;
+  --acento: #1f7a8c; --acento-texto: #ffffff; --acento-forte: #1f7a8c;
+  --escuro: #10304a; --escuro-texto: #eef6fa;
+  --fonte-titulo: "DM Serif Display", Georgia, serif; --fonte-texto: "DM Sans", system-ui, sans-serif;
+  --fundo-hero: radial-gradient(circle at 85% 20%, #dff1f4, transparent 55%), #ffffff;
+  --raio: 20px;
+}
+.tema-clinica h1, .tema-clinica h2 { font-weight: 400; }
+
+/* Pet shop: creme, laranja e verde. Alegre */
+.tema-pet {
+  --fundo: #fffaf3; --fundo-2: #fff1de; --texto: #2d2118; --suave: #6e5a4a; --linha: #f1e2cc;
+  --acento: #f26b1d; --acento-texto: #ffffff; --acento-forte: #c2510f;
+  --escuro: #2f4a3a; --escuro-texto: #fffaf3;
+  --fonte-titulo: "Baloo 2", system-ui, sans-serif; --fonte-texto: "Nunito", system-ui, sans-serif;
+  --raio: 22px;
+}
+.tema-pet h1, .tema-pet h2 { font-weight: 800; letter-spacing: -0.01em; }

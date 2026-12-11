@@ -5,6 +5,11 @@
      (não devem aparecer no Google), então não faz sentido listar aqui. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sounyweb.com.br/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/modelos.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/sobre.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/pacotes.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/como-funciona.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sounyweb.com.br/contato.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sounyweb.com.br/site-para-advogado.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sounyweb.com.br/site-para-contador.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sounyweb.com.br/site-para-moveis-planejados.html</loc><lastmod>2026-12-11</lastmod></url>
@@ -29,4 +34,28 @@
   <url><loc>https://sounyweb.com.br/climatizacao.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sounyweb.com.br/danca.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sounyweb.com.br/casa-lenho/</loc><lastmod>2026-12-11</lastmod></url>
+  <url>
+    <loc>https://sounyweb.com.br/modelo-advogado.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://sounyweb.com.br/modelo-contador.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://sounyweb.com.br/modelo-moveis-planejados.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://sounyweb.com.br/modelo-oficina.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://sounyweb.com.br/modelo-clinica.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://sounyweb.com.br/modelo-pet-shop.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
 </urlset>
