@@ -1,0 +1,25 @@
+Fotos do Pexels (https://www.pexels.com/pt-br/license/): uso livre, inclusive comercial, sem atribuição obrigatória.
+
+contador/abertura-1.webp  https://www.pexels.com/pt-br/foto/11163176/
+contador/abertura-2.webp  https://www.pexels.com/pt-br/foto/8297024/
+contador/abertura-3.webp  https://www.pexels.com/pt-br/foto/8297044/
+contador/escritorio.webp  https://www.pexels.com/pt-br/foto/28461034/
+contador/abrir-empresa.webp  https://www.pexels.com/pt-br/foto/8296970/
+contador/imposto.webp  https://www.pexels.com/pt-br/foto/8292880/
+contador/atendimento.webp  https://www.pexels.com/pt-br/foto/8297034/
+contador/rotina.webp  https://www.pexels.com/pt-br/foto/7654585/
+clinica/abertura-1.webp  https://www.pexels.com/pt-br/foto/8459996/
+clinica/abertura-2.webp  https://www.pexels.com/pt-br/foto/12599544/
+clinica/abertura-3.webp  https://www.pexels.com/pt-br/foto/33578681/
+clinica/pediatria.webp  https://www.pexels.com/pt-br/foto/7653116/
+clinica/fisioterapia.webp  https://www.pexels.com/pt-br/foto/4506163/
+clinica/nutricao.webp  https://www.pexels.com/pt-br/foto/15319047/
+clinica/clinica-geral.webp  https://www.pexels.com/pt-br/foto/39192383/
+clinica/consultorio.webp  https://www.pexels.com/pt-br/foto/7789603/
+pet/abertura-1.webp  https://www.pexels.com/pt-br/foto/7093394/
+pet/abertura-2.webp  https://www.pexels.com/pt-br/foto/27177022/
+pet/abertura-3.webp  https://www.pexels.com/pt-br/foto/7210522/
+pet/tosa.webp  https://www.pexels.com/pt-br/foto/6816837/
+pet/yorkshire.webp  https://www.pexels.com/pt-br/foto/6222967/
+pet/gato.webp  https://www.pexels.com/pt-br/foto/41577634/
+pet/tutora.webp  https://www.pexels.com/pt-br/foto/7210512/

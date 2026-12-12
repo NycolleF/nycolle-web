@@ -22,23 +22,18 @@
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-
 <header class="topo">
-  <a href="#inicio" class="marca" aria-label="Casa Lenho Móveis Planejados">
+  <a href="./" class="marca" aria-label="Casa Lenho Móveis Planejados, início">
     <span class="marca-texto">Casa Lenho</span>
   </a>
-  <nav class="menu" aria-label="Seções">
-    <a href="#cozinhas">Cozinhas</a>
-    <a href="#dormitorios">Dormitórios</a>
-    <a href="#home-office">Home office</a>
-    <a href="#processo">Como funciona</a>
-    <a href="#portfolio">Portfólio</a>
-    <a href="#contato" class="menu-cta">Orçamento</a>
+  <nav class="menu" aria-label="Páginas">
+    <a href="ambientes.html">Ambientes</a>
+    <a href="como-funciona.html">Como funciona</a>
+    <a href="portfolio.html">Portfólio</a>
+    <a href="orcamento.html" class="menu-cta">Orçamento</a>
   </nav>
 </header>
-
 <main>
-
   <!-- ABERTURA: sala vazia → nossa equipe montando → cozinha pronta -->
   <section id="inicio" class="cine" style="--altura: 440vh">
     <div class="cine-palco">
@@ -59,7 +54,7 @@
       <div class="momento momento--centro" data-de="0.72" data-ate="1">
         <div class="painel painel--vidro">
           <p class="destaque">Sua casa já tem o espaço. Falta desenhar o móvel.</p>
-          <a href="#contato" class="botao">Pedir meu orçamento</a>
+          <a href="orcamento.html" class="botao">Pedir meu orçamento</a>
         </div>
       </div>
 
@@ -67,122 +62,57 @@
     </div>
   </section>
 
-  <!-- 01 COZINHAS: arte à direita -->
-  <section id="cozinhas" class="secao">
+  <!-- RESUMO: um convite para cada página -->
+  <section id="ambientes" class="secao">
     <img class="arte arte--direita" src="assets/img/cozinhas.webp" alt="" loading="lazy">
     <div class="secao-grade">
       <div class="painel revelar">
-        <span class="rotulo">01 · Cozinhas</span>
-        <h2>A cozinha pensada para quem cozinha nela.</h2>
-        <p>Medimos cada parede, cada tomada e cada ponto de água. A partir daí desenhamos armários até o teto, gavetas onde as panelas cabem de verdade e uma ilha que vira mesa no fim de semana.</p>
-        <p>Nogueira, carvalho, laca ou a combinação que fizer sentido para a sua casa.</p>
+        <span class="rotulo">Ambientes</span>
+        <h2>Cozinhas, dormitórios e home office sob medida.</h2>
+        <p>Cada projeto começa pela medida da parede e pela rotina de quem vai usar o espaço. Nada de móvel de catálogo encaixado à força.</p>
+        <a href="ambientes.html" class="botao botao--linha">Ver os ambientes</a>
       </div>
     </div>
   </section>
 
-  <!-- 02 DORMITÓRIOS E CLOSETS: arte à esquerda -->
-  <section id="dormitorios" class="secao">
-    <img class="arte arte--esquerda" src="assets/img/dormitorios.webp" alt="" loading="lazy">
-    <div class="secao-grade secao-grade--direita">
-      <div class="painel revelar">
-        <span class="rotulo">02 · Dormitórios e closets</span>
-        <h2>Lugar para cada peça, e espaço sobrando no quarto.</h2>
-        <p>Guarda-roupas, cabeceiras e closets desenhados a partir do que você tem para guardar: cabideiro na altura certa, gaveteiro para dobrados, sapateira, iluminação embutida nas prateleiras.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 HOME OFFICE: arte de fundo -->
-  <section id="home-office" class="secao secao--centro">
-    <img class="arte arte--fundo" src="assets/img/home-office.webp" alt="" loading="lazy">
-    <div class="painel painel--estreito revelar">
-      <span class="rotulo">03 · Home office</span>
-      <h2>Trabalhar em casa sem a casa virar escritório.</h2>
-      <p>Bancadas na profundidade certa, prateleiras flutuantes e passagem de fios escondida. Cabe num canto da sala, no quarto de hóspedes ou num nicho que hoje está vazio.</p>
-    </div>
-  </section>
-
-  <!-- 04 COMO FUNCIONA: arte à esquerda, passos -->
   <section id="processo" class="secao">
     <img class="arte arte--esquerda arte--inteira" src="assets/img/processo.webp" alt="" loading="lazy">
     <div class="secao-grade secao-grade--direita">
       <div class="painel revelar">
-        <span class="rotulo">04 · Como funciona</span>
-        <h2>Do projeto à montagem, com a mesma equipe.</h2>
-        <ol class="passos">
-          <li><strong>Projeto 3D</strong><span>Você vê o ambiente pronto, com cores e acabamentos, antes de fechar qualquer coisa. Ajustamos até ficar do seu jeito.</span></li>
-          <li><strong>Fabricação própria</strong><span>Cortamos, encaixamos e acabamos cada peça na nossa marcenaria. Não terceirizamos.</span></li>
-          <li><strong>Montagem pela nossa equipe</strong><span>Quem monta é quem fabricou. Entregamos o ambiente limpo e pronto para usar.</span></li>
-        </ol>
+        <span class="rotulo">Como funciona</span>
+        <h2>Projeto 3D, fabricação própria e montagem pela mesma equipe.</h2>
         <p class="garantia"><span>5 anos</span> de garantia em todos os móveis.</p>
+        <a href="como-funciona.html" class="botao botao--linha">Entender o passo a passo</a>
       </div>
     </div>
   </section>
 
-  <!-- 05 PORTFÓLIO: imagens ilustrativas até chegarem as fotos reais das obras -->
   <section id="portfolio" class="secao secao--larga">
     <div class="painel painel--cabecalho revelar">
-      <span class="rotulo">05 · Portfólio</span>
+      <span class="rotulo">Portfólio</span>
       <h2>Salas, lavanderias, banheiros e o que mais a casa pedir.</h2>
     </div>
-    <div class="galeria">
+    <div class="galeria galeria--duas">
       <figure class="galeria-item revelar"><img class="arte arte--galeria" src="assets/img/portfolio-1.webp" alt="Sala com painel ripado de carvalho e rack em nogueira" loading="lazy"><figcaption>Painel de TV e rack</figcaption></figure>
       <figure class="galeria-item revelar"><img class="arte arte--galeria" src="assets/img/portfolio-2.webp" alt="Lavanderia com armários verde oliva e bancada de madeira" loading="lazy"><figcaption>Lavanderia</figcaption></figure>
-      <figure class="galeria-item revelar"><img class="arte arte--galeria" src="assets/img/portfolio-3.webp" alt="Gabinete de banheiro em nogueira com cuba de pedra" loading="lazy"><figcaption>Gabinete de banheiro</figcaption></figure>
-      <figure class="galeria-item revelar"><img class="arte arte--galeria" src="assets/img/portfolio-4.webp" alt="Lavanderia integrada ao banheiro com armários verdes e madeira" loading="lazy"><figcaption>Área de serviço integrada</figcaption></figure>
     </div>
-    <p class="nota">Imagens ilustrativas dos ambientes que fazemos.</p>
+    <a href="portfolio.html" class="botao botao--linha revelar">Ver o portfólio</a>
   </section>
 
-  <!-- 06 CONTATO -->
-  <section id="contato" class="secao secao--contato">
-    <img class="arte arte--fundo arte--suave" src="assets/img/contato.webp" alt="" loading="lazy">
-    <div class="painel painel--form revelar">
-      <span class="rotulo">06 · Orçamento</span>
-      <h2>Conta pra gente qual canto da casa você quer resolver.</h2>
-      <p>Respondemos com os próximos passos para medir e começar o projeto 3D. Se preferir, chame direto no <a class="link-whats" href="https://wa.me/5553999991234?text=Oi!%20Vi%20o%20site%20da%20Casa%20Lenho%20e%20quero%20fazer%20um%20or%C3%A7amento%20do%20meu%20projeto." target="_blank" rel="noopener">WhatsApp (53) 99999-1234</a>.</p>
-      <form class="form" novalidate>
-        <div class="campo">
-          <label for="f-nome">Nome</label>
-          <input id="f-nome" name="nome" autocomplete="name" required>
-        </div>
-        <div class="campo">
-          <label for="f-email">E-mail</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
-        </div>
-        <div class="campo">
-          <label for="f-tel">WhatsApp</label>
-          <input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required>
-        </div>
-        <div class="campo">
-          <label for="f-amb">Ambiente</label>
-          <select id="f-amb" name="ambiente">
-            <option>Cozinha</option>
-            <option>Dormitório ou closet</option>
-            <option>Home office</option>
-            <option>Sala</option>
-            <option>Banheiro ou lavanderia</option>
-            <option>Casa inteira</option>
-            <option>Sou arquiteto(a) e quero indicar um cliente</option>
-          </select>
-        </div>
-        <div class="campo campo--inteiro">
-          <label for="f-msg">Conte um pouco do projeto</label>
-          <textarea id="f-msg" name="mensagem" rows="4" placeholder="Bairro, tamanho do ambiente, se o imóvel é novo..."></textarea>
-        </div>
-        <input type="text" name="_honey" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="botao campo--inteiro">Enviar pedido de orçamento</button>
-        <p class="form-status campo--inteiro" role="status" aria-live="polite"></p>
-      </form>
+  <!-- PRÓXIMO PASSO -->
+  <section class="secao secao--centro secao--chamada">
+    <div class="painel painel--estreito revelar">
+      <p class="destaque">Sua casa já tem o espaço. Falta desenhar o móvel.</p>
+      <a href="orcamento.html" class="botao">Pedir meu orçamento</a>
     </div>
   </section>
-
 </main>
 
 <footer class="rodape">
   <div class="painel rodape-painel">
     <span class="marca-texto">Casa Lenho</span>
     <span>Móveis planejados · Pelotas/RS</span>
+    <nav class="rodape-links" aria-label="Páginas do site"><a href="./">Início</a> · <a href="ambientes.html">Ambientes</a> · <a href="como-funciona.html">Como funciona</a> · <a href="portfolio.html">Portfólio</a> · <a href="orcamento.html">Orçamento</a></nav>
     <span>© <span data-ano></span> Casa Lenho Móveis Planejados</span>
   </div>
 </footer>

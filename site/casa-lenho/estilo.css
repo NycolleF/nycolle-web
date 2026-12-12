@@ -255,9 +255,10 @@ h1, h2 { font-weight: 400; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .revelar, .momento:first-of-type { opacity: 1; transform: none; filter: none; }
+  /* ".cine .momento" e "body .revelar" ganham das regras de blur que vêm depois no arquivo */
+  body .revelar, .cine .momento { opacity: 1; transform: none; filter: none; }
   .cine { height: 100svh; }
-  .momento:not(:first-of-type), .cine-dica { display: none; }
+  .momento ~ .momento, .cine-dica { display: none; }
 }
 
 /* ── Texto fluido: sem caixas, o texto flutua sobre a imagem ─────────────── */
@@ -294,3 +295,34 @@ h1, h2 { font-weight: 400; }
 
 /* Linha pequena dentro do <h1>: diz ao Google (e ao visitante) o assunto da página, sem mudar o título grande */
 .h1-tipo { display: block; margin-bottom: .9em; font-size: clamp(.75rem, .7rem + .2vw, .875rem); font-weight: 600; font-style: normal; font-stretch: normal; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+
+/* ── Várias páginas ─────────────────────────────────────────────────────── */
+/* Topo das páginas internas: sem o filme, o título entra logo abaixo do menu */
+.secao--pagina { min-height: 62vh; padding-top: calc(18vh + 40px); }
+.secao--pagina h1 { font-size: clamp(38px, 5.4vw, 84px); }
+.secao--chamada { min-height: 70vh; text-align: center; }
+.secao--chamada .destaque { margin-bottom: 1em; }
+.menu a[aria-current="page"] { opacity: 1; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--madeira); }
+.menu-cta[aria-current="page"] { background: var(--texto); color: var(--fundo); text-decoration: none; }
+.botao--linha { margin-top: 12px; background: transparent; color: var(--texto); border: 1px solid var(--texto); box-shadow: none; }
+.botao--linha:hover { background: var(--texto); color: var(--fundo); filter: none; }
+.secao--larga > .botao--linha { justify-self: center; }
+.galeria--duas { grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; }
+.duvidas { margin: 8px 0 0; }
+.duvidas dt { font-family: var(--fonte-titulo); font-size: clamp(19px, 1.5vw, 23px); color: var(--texto); padding-top: 20px; border-top: 1px solid var(--linha); }
+.duvidas dt:first-child { border-top: 0; padding-top: 0; }
+.duvidas dd { margin: 6px 0 20px; color: var(--texto-suave); }
+.rodape-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.rodape-links a { text-decoration: none; }
+.rodape-links a:hover { text-decoration: underline; }
+@media (max-width: 760px) { .galeria--duas { grid-template-columns: 1fr 1fr; } }
+/* No celular o menu vira uma segunda linha que rola para o lado (antes só "Orçamento" aparecia) */
+@media (max-width: 760px) {
+  .topo { flex-wrap: wrap; row-gap: 10px; padding-block: 12px; }
+  .menu { order: 3; width: 100%; gap: 12px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; font-size: 12.5px; letter-spacing: 0; }
+  .menu a:not(.menu-cta) { display: inline; white-space: nowrap; }
+  .menu-cta { padding: 6px 10px; white-space: nowrap; }
+  .secao--pagina { padding-top: calc(14vh + 70px); }
+}
+/* No celular a última frase da abertura volta para o centro (a regra geral de .momento a empurrava para fora da tela) */
+@media (max-width: 860px) { .momento--centro { left: 50%; right: auto; } }
