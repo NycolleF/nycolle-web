@@ -152,6 +152,15 @@
 
       const dados = Object.fromEntries(new FormData(form));
       delete dados._honey;
+
+      // Modo WhatsApp: monta a mensagem com o que a pessoa preencheu e abre a conversa
+      if (S.contato.modo === "whatsapp" || !S.contato.email) {
+        const num = String((S.whatsapp && S.whatsapp.numero) || "").replace(/\D/g, "");
+        const linhas = [(S.whatsapp && S.whatsapp.mensagem) || "Olá, vim pelo site.", "", `Nome: ${dados.nome}`,
+          dados.ambiente ? `Ambiente: ${dados.ambiente}` : "", dados.mensagem ? `Projeto: ${dados.mensagem}` : ""].filter((l, i) => l || i === 1);
+        window.open(`https://wa.me/${num}?text=${encodeURIComponent(linhas.join("\n"))}`, "_blank", "noopener");
+        return avisar("Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.", "ok");
+      }
       const assunto = S.contato.assunto || `Novo contato pelo site ${S.nome || ""}`;
       let url, corpo;
       if (S.contato.web3formsChave) {
