@@ -5,9 +5,9 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Naylê Oliveira · Nutrição antes e depois da bariátrica · Rio Grande/RS</title>
-<meta name="description" content="Nutricionista em Rio Grande/RS. Preparo nutricional e acompanhamento no pós-operatório da cirurgia bariátrica, emagrecimento e saúde.">
+<meta name="description" content="Nutricionista em Rio Grande/RS. Preparo nutricional e acompanhamento no pós-operatório da cirurgia bariátrica, emagrecimento, canetas emagrecedoras e saúde.">
 <meta property="og:title" content="Naylê Oliveira · Nutricionista">
-<meta property="og:image" content="prato-ovos.webp">
+<meta property="og:image" content="nayle-retrato.png">
 <meta name="theme-color" content="#F2ECDA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%236B4A35'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' font-style='italic' text-anchor='middle' fill='%23F2ECDA'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,6 +46,18 @@ header .btn { padding:.7em 1.3em; font-size:.88rem; }
 .palco { position:relative; aspect-ratio:1; }
 .palco .bolha { inset:4%; }
 .palco .prato { position:relative; width:92%; margin:4%; filter:drop-shadow(0 30px 40px rgba(71,48,31,.28)); will-change:transform; }
+.selo { position:relative; aspect-ratio:1; }
+.palco .selo { width:92%; margin:4%; }
+.selo-anel { position:absolute; inset:0; width:100%; height:100%; overflow:visible; will-change:transform; }
+.selo-anel text { font:600 8.6px "Figtree",sans-serif; letter-spacing:.2em; fill:var(--marrom); text-transform:uppercase; }
+.selo-foto { position:absolute; inset:14%; width:72%; height:72%; border-radius:50%; object-fit:cover; box-shadow:0 30px 50px -22px rgba(71,48,31,.45); }
+.selo-mono { display:grid; place-content:center; text-align:center; background:linear-gradient(160deg,var(--creme-claro),var(--dourado)); color:var(--marrom); }
+.selo-mono b { font:italic 500 clamp(4rem,9vw,7rem)/.9 "Cormorant Garamond",serif; }
+.selo-mono small { font-size:.68rem; letter-spacing:.24em; text-transform:uppercase; margin-top:.8rem; color:var(--suave); }
+.citacao { position:relative; margin:0; width:min(100%,440px); aspect-ratio:1; border-radius:50%; background:var(--dourado); display:grid; place-content:center; text-align:center; padding:15%; box-sizing:border-box; }
+.citacao blockquote { margin:0; font:italic 500 clamp(1.7rem,3vw,2.4rem)/1.12 "Cormorant Garamond",serif; color:var(--marrom); }
+.citacao figcaption { margin-top:1.2rem; font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; color:var(--suave); }
+.retrato { aspect-ratio:4/5; max-width:420px; width:100%; border-radius:999px 999px 18px 18px; object-fit:cover; object-position:50% 20%; }
 .folha { position:absolute; width:80px; filter:drop-shadow(0 10px 12px rgba(71,48,31,.2)); animation:flutua 7s ease-in-out infinite; pointer-events:none; }
 @keyframes flutua { 50% { transform:translateY(-14px) rotate(8deg); } }
 
@@ -118,14 +130,17 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:
   <img class="folha" src="folha5.webp" alt="" style="right:3%;bottom:12%;animation-delay:-3s">
   <div class="wrap">
     <div>
-      <span class="nome revela">Naylê Oliveira</span>
+      <span class="nome revela">Naylê Oliveira · Nutricionista</span>
       <h1 class="revela">Nutrição antes <em>e depois</em> da bariátrica</h1>
-      <p class="revela">Nutricionista, farmacêutica e bioquímica, Doutora em Ciências da Saúde. Atendimento individualizado em Rio Grande/RS.</p>
+      <p class="revela">Consultas de nutrição clínica em Rio Grande/RS. Nutricionista, farmacêutica e bioquímica, Doutora em Ciências da Saúde.</p>
       <a class="btn revela" href="https://wa.me/qr/H6PLXAG7FJEKE1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg> Agendar pelo WhatsApp</a>
     </div>
     <div class="palco">
       <div class="bolha"></div>
-      <img class="prato" data-girar="0.06" src="prato-ovos.webp" alt="Prato com ovos, rúcula, tomate e pão integral" width="1100" height="1100" fetchpriority="high">
+      <div class="selo">
+        <svg class="selo-anel" data-girar="0.06" viewBox="0 0 200 200" aria-hidden="true"><path id="anel-heroi" d="M100,14 a86,86 0 1,1 0,172 a86,86 0 1,1 0,-172" fill="none"/><text textLength="536" lengthAdjust="spacing"><textPath href="#anel-heroi">Nutri bariátrica e cirúrgica · CRN 22343 · Rio Grande/RS ·</textPath></text></svg>
+        <img class="selo-foto" src="nayle-retrato.png" alt="Naylê Oliveira, nutricionista" width="441" height="470" style="object-position:50% 20%" fetchpriority="high">
+      </div>
       <img class="folha" src="folha3.webp" alt="" style="right:-2%;top:2%;width:96px;animation-delay:-1.5s">
     </div>
   </div>
@@ -133,8 +148,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:
 
 <section class="secao clara">
   <div class="wrap duas">
-    <!-- REVISAR: trocar pelo retrato real da Naylê -->
-    <div class="foto-reservada revela"><div><b>N</b><small>Foto da Naylê</small></div></div>
+    <img class="retrato revela" src="ambiente.webp" alt="Consultório de nutrição com mesa clara e planta" loading="lazy">
     <div class="texto">
       <span class="rotulo">Sobre</span>
       <h2 class="revela">Sou a Naylê</h2>
@@ -153,12 +167,15 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:
         <li class="revela"><span class="n">i.</span><div><h3>Preparo nutricional para a cirurgia</h3><p>Alimentação e exames ajustados para você chegar bem ao dia da operação.</p></div></li>
         <li class="revela"><span class="n">ii.</span><div><h3>Acompanhamento no pós-operatório</h3><p>Proteína, hidratação e suplementação acompanhadas de perto.</p></div></li>
         <li class="revela"><span class="n">iii.</span><div><h3>Reintrodução dos alimentos com segurança</h3><p>Do líquido ao sólido, no ritmo de cada fase.</p></div></li>
-        <li class="revela"><span class="n">iv.</span><div><h3>Emagrecimento e hábitos para o dia a dia</h3><p>Um plano que cabe na sua semana, com comida de verdade.</p></div></li>
+        <li class="revela"><span class="n">iv.</span><div><h3>Emagrecimento e canetas emagrecedoras</h3><p>Plano alimentar para perder peso e acompanhamento da nutrição durante o tratamento com as canetas.</p></div></li>
       </ol>
     </div>
     <div class="arte">
       <div class="bolha"></div>
-      <img data-girar="0.05" src="bowl.webp" alt="Bowl com abóbora assada, grão-de-bico, quinoa e abacate" loading="lazy">
+      <div class="selo" style="width:86%">
+        <svg class="selo-anel" data-girar="0.05" viewBox="0 0 200 200" aria-hidden="true"><path id="anel-areas" d="M100,14 a86,86 0 1,1 0,172 a86,86 0 1,1 0,-172" fill="none"/><text textLength="536" lengthAdjust="spacing"><textPath href="#anel-areas">Bariátrica · Cirurgias · Emagrecimento · Canetas ·</textPath></text></svg>
+        <div class="selo-foto selo-mono"><b>N</b><small>CRN 22343</small></div>
+      </div>
     </div>
   </div>
 </section>
@@ -167,7 +184,10 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:
   <div class="wrap duas">
     <div class="arte">
       <div class="bolha" style="opacity:.55"></div>
-      <img data-girar="-0.05" src="sopa.webp" alt="Creme de abóbora com brotos" loading="lazy" style="width:76%">
+      <figure class="citacao revela">
+        <blockquote>Nutrição clínica vai muito além do prato.</blockquote>
+        <figcaption>Naylê Oliveira · CRN 22343</figcaption>
+      </figure>
     </div>
     <div>
       <span class="rotulo">Como eu trabalho</span>
