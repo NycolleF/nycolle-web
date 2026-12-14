@@ -113,7 +113,7 @@ function iniciar() {
     });
   });
 
-  // Pratos girando com a rolagem
+  // Anéis dos selos (e pratos) girando com a rolagem
   document.querySelectorAll('[data-girar]').forEach(el => {
     gsap.fromTo(el, { rotate: -parseFloat(el.dataset.girar) }, {
       rotate: parseFloat(el.dataset.girar), ease: 'none',
@@ -139,6 +139,8 @@ function heroiCinema() {
   if (!cine) return;
   const prato = cine.querySelector('.prato--heroi');
   const bolha = cine.querySelector('.bolha--a');
+  // só o anel de texto do selo gira; a foto do centro fica de pé
+  const giro = prato.querySelector('.selo-anel') || prato;
   const m1 = cine.querySelector('.m1'), m2 = cine.querySelector('.m2'), m3 = cine.querySelector('.m3');
   const palavras = m2.querySelectorAll('.palavra, .sub');
   const folhas = cine.querySelectorAll('.folha');
@@ -148,7 +150,8 @@ function heroiCinema() {
   const entrada = gsap.timeline({ defaults: { ease: 'expo.out' } });
   entrada
     .from(bolha, { scale: 0, duration: 1.6 })
-    .from(prato, { scale: .6, rotate: -90, opacity: 0, duration: 1.8 }, '<.15')
+    .from(prato, { scale: .6, opacity: 0, duration: 1.8 }, '<.15')
+    .from(giro, { rotate: -90, duration: 1.8 }, '<')
     .from(m1.children, { y: 40, opacity: 0, duration: 1.2, stagger: .1 }, '<.2')
     .from(folhas, { opacity: 0, scale: .4, duration: 1.4, stagger: .06 }, '<');
 
@@ -169,14 +172,16 @@ function heroiCinema() {
     });
     tl.to(dica, { autoAlpha: 0, duration: .2 }, 0)
       .to(m1, { autoAlpha: 0, y: -70, duration: .6 }, 0)
-      .to(prato, { x: xEsq, rotate: 140, scale: desk ? .92 : .88, duration: 1 }, 0)
+      .to(prato, { x: xEsq, scale: desk ? .92 : .88, duration: 1 }, 0)
+      .to(giro, { rotate: 140, duration: 1 }, 0)
       .to(bolha, { x: xEsq, scale: desk ? .8 : .85, borderRadius: '46% 54% 42% 58%', duration: 1 }, 0)
       .set(m2, { autoAlpha: 1 }, .45)
       .fromTo(palavras, { y: 60, opacity: 0 }, { y: 0, opacity: 1, stagger: .14, duration: .5, ease: 'power3.out' }, .5)
       .to({}, { duration: .5 })
       .to(palavras, { y: -50, opacity: 0, stagger: .06, duration: .45 }, '+=0')
       .set(m2, { autoAlpha: 0 })
-      .to(prato, { x: xCentro, y: desk ? '-14vh' : '-4vh', rotate: 260, scale: desk ? .78 : .8, duration: 1 }, '<-.3')
+      .to(prato, { x: xCentro, y: desk ? '-14vh' : '-4vh', scale: desk ? .78 : .8, duration: 1 }, '<-.3')
+      .to(giro, { rotate: 260, duration: 1 }, '<')
       .to(bolha, { x: xCentro, y: desk ? '-14vh' : '-4vh', scale: desk ? 1.25 : 1.1, opacity: .7, borderRadius: '50%', duration: 1 }, '<')
       .fromTo(m3, { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: .7, ease: 'power3.out' }, '-=.45')
       .to({}, { duration: .3 });

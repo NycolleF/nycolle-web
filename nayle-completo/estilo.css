@@ -96,6 +96,20 @@ p { margin: 0 0 1em; }
 .folha { position: absolute; width: 90px; pointer-events: none; filter: drop-shadow(0 12px 14px rgba(71, 48, 31, .2)); will-change: transform; }
 .bolha { position: absolute; border-radius: 50%; background: var(--dourado); }
 
+/* Selo: foto ou monograma em círculo, com o nome das áreas girando em volta */
+.selo { position: relative; aspect-ratio: 1; }
+.selo-anel { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: transform; }
+.selo-anel text { font-family: var(--fonte-texto); font-size: 8.6px; font-weight: 600; letter-spacing: .2em; fill: var(--marrom); text-transform: uppercase; }
+.selo-foto { position: absolute; inset: 14%; width: 72%; height: 72%; border-radius: 50%; object-fit: cover; box-shadow: 0 30px 50px -22px rgba(71, 48, 31, .45); }
+.selo-mono { display: grid; place-content: center; text-align: center; background: linear-gradient(160deg, var(--creme-claro) 0%, var(--dourado) 100%); color: var(--marrom); }
+.selo-mono b { font-family: var(--fonte-titulo); font-weight: 500; font-style: italic; font-size: clamp(4rem, 9vw, 7.5rem); line-height: .9; }
+.selo-mono small { font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; margin-top: .8rem; color: var(--tinta-suave); }
+
+/* Frase da Naylê dentro de um círculo */
+.citacao { position: relative; margin: 0; width: min(100%, 460px); aspect-ratio: 1; border-radius: 50%; background: var(--dourado); display: grid; place-content: center; text-align: center; padding: 15%; }
+.citacao blockquote { margin: 0; font-family: var(--fonte-titulo); font-style: italic; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.12; color: var(--marrom); }
+.citacao figcaption { margin-top: 1.2rem; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--tinta-suave); }
+
 /* Espaço reservado para foto real */
 .foto-reservada {
   position: relative; background: linear-gradient(160deg, var(--dourado) 0%, #E4CB8C 100%);
@@ -183,6 +197,9 @@ p { margin: 0 0 1em; }
 .atend article { background: var(--creme-claro); border-radius: 24px; padding: 18px 18px 30px; display: flex; flex-direction: column; transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
 .atend article:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -34px rgba(71, 48, 31, .4); }
 .atend .moldura { aspect-ratio: 4 / 3.4; margin-bottom: 24px; }
+.atend--texto { grid-template-columns: repeat(2, 1fr); }
+.atend--texto article { padding: 34px 30px 36px; }
+.atend--texto .n { font-family: var(--fonte-titulo); font-style: italic; font-size: 2.6rem; line-height: 1; color: var(--dourado-forte); margin: 0 8px 18px; }
 .atend h3 { padding: 0 8px; margin-bottom: .7rem; }
 .atend p { padding: 0 8px; color: var(--tinta-suave); font-size: .97rem; margin: 0; }
 
