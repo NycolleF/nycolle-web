@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vão Livre Planejados</title>
+<meta name="claude:search" content="Site de exemplo de uma loja fictícia de móveis planejados. A pessoa arrasta para ver a cozinha montada, navega pelos ambientes e monta um pedido com medida e acabamento. Visual oliva, branco e amarelo de trena. Landing page de marcenaria para anúncios.">
+<meta name="description" content="Móveis planejados sob medida para cozinha, closet, sala, lavanderia, banheiro e escritório. Site de exemplo criado pela Nyweb.">
+<meta name="theme-color" content="#2b3521">
+<meta property="og:title" content="Vão Livre Planejados">
+<meta property="og:description" content="Da parede vazia à cozinha montada. Site de exemplo para marcenarias.">
+<meta property="og:image" content="https://sounyweb.com.br/vao-livre/img/compartilhar.jpg">
+<meta property="og:url" content="https://sounyweb.com.br/vao-livre/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://sounyweb.com.br/vao-livre/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%232b3521'/%3E%3Cpath d='M7 8v16M25 8v16M7 16h18' stroke='%23ffd028' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#pedido">Ir para o orçamento</a>
+
+<div class="aviso">
+  <p>Site de exemplo, loja fictícia</p>
+  <a href="#seu-site">Quero um site assim</a>
+</div>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Vão Livre Planejados, início"><span>vão</span><i aria-hidden="true"></i><span>livre</span></a>
+  <nav aria-label="Principal">
+    <a href="#ambientes">Ambientes</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a class="botao" href="#pedido">Montar meu pedido</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="comparar" id="comparar">
+      <picture>
+        <source media="(max-width: 860px)" srcset="img/depois-m.webp">
+        <img src="img/depois.webp" width="1280" height="720" alt="A mesma parede com a cozinha planejada de madeira clara já montada" fetchpriority="high" draggable="false">
+      </picture>
+      <picture class="antes">
+        <source media="(max-width: 860px)" srcset="img/antes-m.webp">
+        <img src="img/antes.webp" width="1280" height="720" alt="Parede vazia, com a planta do projeto colada" fetchpriority="high" draggable="false">
+      </picture>
+      <span class="tag tag-a">Antes</span><span class="tag tag-d">Depois</span>
+      <input type="range" id="corte" min="0" max="100" value="50" aria-label="Comparar antes e depois da montagem">
+      <span class="puxador" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="hero-texto">
+      <h1>Da parede vazia à cozinha montada</h1>
+      <p>Móveis planejados na medida exata do seu espaço. Você aprova o projeto em 3D antes de a gente cortar a primeira chapa.</p>
+      <a class="botao" href="#pedido">Montar meu pedido</a>
+      <p class="nota">Ambiente, medida e acabamento. O pedido vai pronto pelo WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="ambientes" id="ambientes">
+    <div class="cabeca">
+      <h2>Escolha por onde começar</h2>
+      <div class="setas">
+        <button type="button" id="ant" aria-label="Ambientes anteriores"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" id="prox" aria-label="Próximos ambientes"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="trilho" id="trilho" tabindex="0" aria-label="Ambientes">
+      <li><a href="#pedido" data-amb="cozinha"><img src="img/cozinha.webp" width="800" height="1000" loading="lazy" alt="Cozinha com armários grafite, bancada de madeira e cuba preta"><h3>Cozinha</h3><p>Armário até o teto, gaveta funda para panela e canto sem espaço perdido.</p><b>Montar cozinha</b></a></li>
+      <li><a href="#pedido" data-amb="closet"><img src="img/closet.webp" width="800" height="1000" loading="lazy" alt="Closet aberto com nichos, gavetas de madeira e luz embutida"><h3>Closet e quarto</h3><p>Cabideiro, gaveta e nicho divididos pelo que você realmente guarda.</p><b>Montar closet</b></a></li>
+      <li><a href="#pedido" data-amb="sala"><img src="img/sala.webp" width="800" height="1000" loading="lazy" alt="Sala com painel de TV, rack suspenso e estante iluminada"><h3>Sala</h3><p>Painel e rack com os fios escondidos e lugar certo para cada aparelho.</p><b>Montar sala</b></a></li>
+      <li><a href="#pedido" data-amb="lavanderia"><img src="img/lavanderia.webp" width="800" height="1000" loading="lazy" alt="Lavanderia com máquinas embutidas sob a bancada e prateleiras de madeira"><h3>Lavanderia</h3><p>Máquina embutida, bancada para dobrar roupa e tudo fora do chão.</p><b>Montar lavanderia</b></a></li>
+      <li><a href="#pedido" data-amb="banheiro"><img src="img/banheiro.webp" width="800" height="1000" loading="lazy" alt="Gabinete de banheiro suspenso em madeira escura com cuba branca"><h3>Banheiro</h3><p>Gabinete suspenso, em material próprio para lugar úmido.</p><b>Montar banheiro</b></a></li>
+      <li><a href="#pedido" data-amb="escritorio"><img src="img/escritorio.webp" width="800" height="1000" loading="lazy" alt="Escritório com estante escura embutida e mesa de madeira"><h3>Escritório</h3><p>Mesa na altura certa, estante e gaveta no tamanho do cantinho que sobrou.</p><b>Montar escritório</b></a></li>
+    </ul>
+  </section>
+
+  <section class="pedido" id="pedido">
+    <div class="miolo">
+      <h2>Monte seu pedido</h2>
+      <form id="form">
+        <figure class="desenho">
+          <svg id="planta" role="img" aria-label="Desenho do móvel"></svg>
+          <figcaption>Desenho ilustrativo. O projeto final sai da medição na sua casa.</figcaption>
+        </figure>
+        <div class="campos">
+          <fieldset><legend>Qual ambiente?</legend><div class="fichas" id="ambs"></div></fieldset>
+          <div class="medida">
+            <label for="largura">Largura da parede</label>
+            <output id="leitura" for="largura">3,00 m</output>
+            <input type="range" id="largura" min="100" max="500" step="10" value="300">
+            <div class="regua" aria-hidden="true"><span>1 m</span><span>2</span><span>3</span><span>4</span><span>5 m</span></div>
+            <p class="nota">Não sabe? Chuta. A gente mede certinho depois.</p>
+          </div>
+          <fieldset><legend>Acabamento: <span id="nomeAcab"></span></legend><div class="amostras" id="acabs"></div></fieldset>
+          <button class="botao" type="submit">Enviar pelo WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="processo" id="como-funciona">
+    <img src="img/oficina.webp" width="1600" height="1066" loading="lazy" alt="Marceneiro cortando uma chapa de madeira na oficina">
+    <div class="passos">
+      <h2>Do seu recado até a última gaveta</h2>
+      <ol>
+        <li><h3>Medição</h3><p>Vamos até a sua casa, medimos a parede e vemos tomada, cano e janela.</p></li>
+        <li><h3>Projeto em 3D</h3><p>Você vê o móvel no seu espaço e muda o que quiser antes de fechar.</p></li>
+        <li><h3>Fabricação</h3><p>Com o projeto aprovado, cortamos e montamos cada peça na marcenaria.</p></li>
+        <li><h3>Montagem</h3><p>Instalamos, regulamos portas e gavetas e deixamos o lugar limpo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="duvidas" id="duvidas">
+    <h2>Dúvidas de quem vai fazer o primeiro planejado</h2>
+    <div>
+      <details open><summary>Quanto custa?</summary><p>Depende do tamanho, do material e das ferragens. Com o ambiente e a medida aproximada já dá para conversar sobre uma faixa de valor. O preço fechado vem com o projeto.</p></details>
+      <details><summary>Preciso saber a medida certa?</summary><p>Não. Uma medida aproximada serve para começar. A medida que vale é a que tiramos na sua casa.</p></details>
+      <details><summary>Posso mudar o projeto depois de ver?</summary><p>Pode. O 3D existe para isso: trocar cor, mudar gaveta de lugar, tirar o que não faz falta. A fabricação só começa com o seu ok.</p></details>
+      <details><summary>Em quanto tempo fica pronto?</summary><p>O prazo muda conforme o tamanho do projeto e fica escrito no contrato antes de você assinar.</p></details>
+      <details><summary>Meu apartamento ainda está na obra. Já posso pedir?</summary><p>Já. Quanto antes o projeto existir, mais fácil é deixar tomada e ponto de água no lugar certo.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <picture><source media="(max-width: 700px)" srcset="img/final-m.webp"><img src="img/final.webp" width="1700" height="1134" loading="lazy" alt="Cozinha grafite com mesa, cadeiras de madeira e estante iluminada"></picture>
+    <div>
+      <h2>Conta pra gente o tamanho da sua parede</h2>
+      <a class="botao" href="#pedido">Montar meu pedido</a>
+    </div>
+  </section>
+
+  <section class="seu-site" id="seu-site">
+    <div class="miolo">
+      <h2>Tem marcenaria? Este site pode ser o seu.</h2>
+      <div>
+        <p>A Vão Livre não existe. Ela foi criada pela Nyweb para mostrar como um site de planejados pode trabalhar por você.</p>
+        <ul>
+          <li>O cliente já chega no WhatsApp dizendo o ambiente, a medida e o acabamento.</li>
+          <li>Entram o seu nome, as suas cores e as fotos dos seus trabalhos.</li>
+          <li>Funciona bem no celular, que é onde o anúncio aparece.</li>
+        </ul>
+        <a class="botao escuro" data-nyweb="faixa" href="https://wa.me/5553991250329" target="_blank" rel="noopener">Quero um site assim</a>
+        <p class="nota">WhatsApp da Nyweb: (53) 99125-0329</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="marca"><span>vão</span><i aria-hidden="true"></i><span>livre</span></span>
+  <p>Loja fictícia. Site de exemplo criado pela <a href="https://sounyweb.com.br" target="_blank" rel="noopener">Nyweb</a>. Fotos dos ambientes: Pexels.</p>
+</footer>
+
+<a class="botao fixo" id="fixo" href="#pedido">Montar meu pedido</a>
+
+<dialog id="previa" aria-labelledby="previaT">
+  <h2 id="previaT">É assim que o pedido chega</h2>
+  <p>No site da sua marcenaria, este botão abre o WhatsApp com a mensagem já escrita:</p>
+  <div class="conversa"><p id="msg"></p></div>
+  <a class="botao" data-nyweb="previa" href="https://wa.me/5553991250329" target="_blank" rel="noopener">Quero um site assim</a>
+  <button type="button" class="fechar" id="fechar">Voltar ao site</button>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
