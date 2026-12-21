@@ -1,0 +1,55 @@
+/* =========================================================
+   COOKIES.CSS
+   Aviso de cookies (o texto e os botões são criados pelo js/cookies.js)
+   ========================================================= */
+.cookies {
+  position: fixed;
+  right: 100px;   /* deixa livre o título (à esquerda) e o botão do WhatsApp (no canto) */
+  bottom: 20px;
+  z-index: 1100;
+  width: 460px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 20px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: 0 10px 40px rgba(35, 32, 43, .18);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+.cookies[hidden],
+.cookies [hidden] { display: none; }
+
+.cookies form { display: grid; gap: 12px; margin-bottom: 16px; }
+.cookies label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.cookies label:first-child { cursor: default; }
+.cookies label strong { display: block; }
+.cookies input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--cor-marca); }
+
+/* Aceitar e Recusar têm o mesmo peso: a escolha é da pessoa */
+.cookies-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.cookies button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--cor-texto);
+  border-radius: 999px;
+  background: var(--cor-texto);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cookies button:hover { background: var(--cor-marca); border-color: var(--cor-marca); }
+.cookies [data-cookies=customizar] { background: transparent; color: var(--cor-texto); }
+.cookies [data-cookies=customizar]:hover { background: var(--cor-marca-clara); color: var(--cor-texto); }
+
+.cookies-link { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 760px) {
+  .cookies { left: 12px; right: auto; bottom: 12px; width: calc(100vw - 24px); padding: 16px; }
+  .cookies [data-cookies=customizar] { flex-basis: 100%; order: 1; }
+  .com-cookies .whats-flutuante { bottom: calc(var(--altura-cookies, 0px) + 24px); }
+}
