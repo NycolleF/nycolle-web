@@ -6,3 +6,10 @@ desktop.ini
 
 # Vídeos e fotos originais gerados por IA (grandes; o site usa só as versões leves)
 videos-ia/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

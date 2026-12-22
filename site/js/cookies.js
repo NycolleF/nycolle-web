@@ -56,7 +56,7 @@
   aviso.tabIndex = -1;
   aviso.setAttribute('aria-label', 'Aviso de cookies');
   aviso.innerHTML = `
-    <p>Utilizamos cookies para melhorar sua experiência. As tags do Google podem enviar sinais sem cookies mesmo sem aceitar. Você pode personalizar suas preferências.</p>
+    <p>Utilizamos cookies para melhorar sua experiência. As tags do Google podem enviar sinais sem cookies mesmo sem aceitar. Você pode personalizar suas preferências. <a href="/privacidade.html">Política de privacidade</a></p>
     <form id="cookies-opcoes" hidden>
       <label><input type="checkbox" checked disabled><span><strong>Necessários</strong> Guardam esta escolha e fazem o site funcionar. Sempre ativos.</span></label>
       <label><input type="checkbox" name="medicao"><span><strong>Medição</strong> Mostram quais páginas são mais visitadas.</span></label>

@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sounyweb",
+  "main": "worker/index.js",
+  "routes": [
+    { "pattern": "sounyweb.com.br", "custom_domain": true },
+    { "pattern": "www.sounyweb.com.br", "custom_domain": true }
+  ],
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "site",
+    "binding": "ASSETS",
+    // Serve as páginas pelo endereço com .html, igual ao GitHub Pages (sem redirecionar)
+    "html_handling": "none"
+  }
+}
