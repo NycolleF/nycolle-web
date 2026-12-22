@@ -58,6 +58,29 @@ function reiniciarAnimacao(elemento, classe) {
   elemento.classList.add(classe);
 }
 
+/* A palavra do título "digita": apaga a anterior letra por letra e escreve a nova,
+   com um cursor piscando no fim (o cursor é desenhado no CSS: .troca-texto::after).
+   "vez" funciona como uma senha: se outra troca começar no meio, a antiga para sozinha */
+let vezDigitar = 0;
+function escreverPalavra(nova) {
+  const vez = ++vezDigitar;
+  if (reduzirMovimento) { palavra.textContent = nova; return; }   // sem animação: troca direto
+  palavra.classList.add('digitando');
+  (function passo() {
+    if (vez !== vezDigitar) return;
+    const atualTexto = palavra.textContent;
+    if (!nova.startsWith(atualTexto)) {                 // 1º apaga até sobrar só o que as duas têm em comum
+      palavra.textContent = atualTexto.slice(0, -1);
+      setTimeout(passo, 40);
+    } else if (atualTexto.length < nova.length) {        // 2º escreve a nova, uma letra por vez
+      palavra.textContent = nova.slice(0, atualTexto.length + 1);
+      setTimeout(passo, 85);
+    } else {
+      palavra.classList.remove('digitando');             // terminou: o cursor volta a piscar
+    }
+  })();
+}
+
 function mostrarSite(numero) {
   atual = numero;
   const botao = botoesVitrine[numero];
@@ -68,8 +91,7 @@ function mostrarSite(numero) {
   });
   botoesVitrine.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === numero)); });
 
-  palavra.textContent = botao.dataset.palavra;
-  reiniciarAnimacao(palavra, 'entrando');
+  escreverPalavra(botao.dataset.palavra);
 
   celular.href = botao.dataset.pagina;
   celular.setAttribute('aria-label', 'Abrir o site: ' + botao.textContent.replace(/^\S+\s/, ''));
@@ -356,11 +378,12 @@ if (!reduzirMovimento && 'IntersectionObserver' in window) {
 /* ---------- 10. FAIXA QUE ACELERA ----------
    Quanto mais rápido você rola, mais rápido a faixa corre e mais ela "entorta".
    Quando para, ela volta ao normal devagar */
-const faixa = document.querySelector('.faixa');
-if (!reduzirMovimento && faixa && faixa.getAnimations) {
+// As duas faixas (serviços e ramos). A de ramos entorta para o lado contrário: forma um "X"
+const faixas = document.querySelectorAll('.faixa');
+if (!reduzirMovimento && faixas.length && document.body.getAnimations) {
   let torto = 0;
   let ultimaPosicao = window.scrollY;
-  const trilhos = faixa.querySelectorAll('.faixa-trilho');
+  const trilhos = document.querySelectorAll('.faixa-trilho');
 
   function quadroFaixa() {
     // Sem a Lenis, calculamos a velocidade pela diferença de posição entre um quadro e outro
@@ -368,7 +391,10 @@ if (!reduzirMovimento && faixa && faixa.getAnimations) {
     ultimaPosicao = window.scrollY;
 
     torto = aproximar(torto, Math.max(-3, Math.min(3, v * 0.15)), 0.1);
-    faixa.style.setProperty('--torto', torto.toFixed(2) + 'deg');
+    faixas.forEach(function (faixa) {
+      const lado = faixa.classList.contains('faixa-ramos') ? -1 : 1;
+      faixa.style.setProperty('--torto', (torto * lado).toFixed(2) + 'deg');
+    });
     const rapidez = 1 + Math.min(6, Math.abs(v) * 0.25);
     trilhos.forEach(function (trilho) {
       trilho.getAnimations().forEach(function (a) { a.playbackRate = aproximar(a.playbackRate, rapidez, 0.1); });
@@ -434,6 +460,249 @@ if (temMouse && !reduzirMovimento) {
 }
 
 
+/* =========================================================
+   NOVIDADES (dezembro de 2026)
+   A. Menu em tela cheia
+   B. Botões principais: o texto sobe e entra outro
+   C. Botão "Ver modelos": bolinha com seta que atravessa
+   D. Botão flutuante do WhatsApp com janelinha
+   Ficam ANTES do confete (13) de propósito: assim os botões de WhatsApp
+   criados aqui também ganham confete, e o cookies.js (que roda depois)
+   também os encontra para contar o lead.
+   ========================================================= */
+
+// O mesmo link de WhatsApp de todos os botões (lido da página, para não repetir o número aqui)
+const linkWhats = document.querySelector('a[href*="wa.me"]');
+const enderecoWhats = linkWhats ? linkWhats.href : 'https://wa.me/5553991250329';
+
+// Trava e destrava a rolagem da página por baixo de uma janela aberta
+function travarRolagem(travar) {
+  document.documentElement.classList.toggle('travada', travar);
+  if (rolagem) travar ? rolagem.stop() : rolagem.start();
+}
+
+// Prende o Tab dentro de uma janela: do último item volta para o primeiro (e vice-versa).
+// Quem navega pelo teclado não "escapa" para a página escondida atrás
+function prenderTab(janela, e) {
+  if (e.key !== 'Tab') return;
+  const itens = Array.from(janela.querySelectorAll('a[href], button')).filter(function (el) { return el.offsetParent !== null; });
+  if (!itens.length) return;
+  const primeiro = itens[0], ultimo = itens[itens.length - 1];
+  if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+  else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+}
+
+// Mostra/esconde com animação: tira o "hidden", espera um quadro e coloca a classe "aberto".
+// Para fechar, faz o contrário e só esconde de vez quando a animação acaba
+function abrirComAnimacao(el) {
+  clearTimeout(el._timer);
+  el.hidden = false;
+  requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('aberto'); }); });
+}
+function fecharComAnimacao(el, tempo) {
+  el.classList.remove('aberto');
+  el._timer = setTimeout(function () { el.hidden = true; }, reduzirMovimento ? 0 : tempo);
+}
+
+
+/* ---------- A. MENU EM TELA CHEIA ----------
+   O JavaScript lê os links que já estão no menu de cada página e monta, com eles,
+   um menu que cobre a tela toda, com os itens grandes e numerados (01, 02...).
+   Sem JavaScript, continua o menu normal de sempre. Fecha no X e na tecla Esc */
+const navOriginal = menu && menu.querySelector('nav');
+if (navOriginal) {
+  const marca = menu.querySelector('.marca');
+  const itens = [{ texto: 'Início', href: marca ? marca.getAttribute('href') : 'index.html' }]
+    .concat(Array.from(navOriginal.querySelectorAll('a')).map(function (a) {
+      return { texto: a.textContent, href: a.getAttribute('href'), atual: a.getAttribute('aria-current') };
+    }));
+
+  const abrir = document.createElement('button');
+  abrir.type = 'button';
+  abrir.className = 'menu-abrir';
+  abrir.setAttribute('aria-expanded', 'false');
+  abrir.setAttribute('aria-controls', 'menu-cheio');
+  abrir.innerHTML = '<span class="menu-abrir-texto">Menu</span><span class="menu-risquinhos" aria-hidden="true"><i></i><i></i></span>';
+  menu.appendChild(abrir);
+  menu.classList.add('menu-com-botao');   // o CSS esconde os links antigos só quando o botão existe
+
+  const cheio = document.createElement('div');
+  cheio.className = 'menu-cheio';
+  cheio.id = 'menu-cheio';
+  cheio.hidden = true;
+  cheio.setAttribute('role', 'dialog');
+  cheio.setAttribute('aria-modal', 'true');
+  cheio.setAttribute('aria-label', 'Menu');
+  cheio.innerHTML =
+    '<div class="menu-cheio-topo">' +
+      '<span class="marca" aria-hidden="true">Nyweb</span>' +
+      '<button type="button" class="menu-fechar" aria-label="Fechar menu"><span aria-hidden="true">×</span></button>' +
+    '</div>' +
+    '<nav aria-label="Menu principal"><ol class="menu-cheio-lista">' +
+      itens.map(function (item, i) {
+        return '<li style="--i:' + i + '"><a href="' + item.href + '"' + (item.atual ? ' aria-current="page"' : '') + '>' +
+          '<span class="menu-num">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<span class="menu-item-texto">' + item.texto + '</span></a></li>';
+      }).join('') +
+    '</ol></nav>' +
+    '<div class="menu-cheio-pe">' +
+      '<a class="btn btn-principal" href="' + enderecoWhats + '" target="_blank" rel="noopener">Pedir orçamento</a>' +
+      '<a class="menu-insta" href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a>' +
+    '</div>';
+  document.body.appendChild(cheio);
+  const fechar = cheio.querySelector('.menu-fechar');
+
+  function abrirMenu() {
+    abrir.setAttribute('aria-expanded', 'true');
+    abrirComAnimacao(cheio);
+    travarRolagem(true);
+    fechar.focus();
+  }
+  function fecharMenu() {
+    abrir.setAttribute('aria-expanded', 'false');
+    fecharComAnimacao(cheio, 500);
+    travarRolagem(false);
+    abrir.focus();   // o foco volta para o botão que abriu
+  }
+  abrir.addEventListener('click', abrirMenu);
+  fechar.addEventListener('click', fecharMenu);
+  cheio.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') fecharMenu();
+    prenderTab(cheio, e);
+  });
+  // Clicou num link que leva para outro ponto DESTA página (ex.: #topo): fecha o menu antes
+  cheio.querySelectorAll('nav a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (a.getAttribute('href').charAt(0) === '#') fecharMenu();
+    });
+  });
+}
+
+
+/* ---------- B. TEXTO QUE SOBE NOS BOTÕES PRINCIPAIS ----------
+   Cada botão verde ganha duas "camadas" de texto, uma em cima da outra.
+   Ao passar o mouse, a primeira sobe e some, e a segunda ("Bora começar") sobe no lugar.
+   A segunda tem aria-hidden: o leitor de tela continua lendo só o texto original.
+   Para trocar a frase de um botão específico, é só colocar data-troca="..." nele */
+document.querySelectorAll('.btn-principal').forEach(function (botao) {
+  const original = botao.textContent.trim();
+  const outra = botao.dataset.troca || 'Bora começar';
+  botao.textContent = '';
+  const rolo = document.createElement('span');
+  rolo.className = 'btn-rolo';
+  const a = document.createElement('span');
+  const b = document.createElement('span');
+  a.textContent = original;
+  b.textContent = outra;
+  b.setAttribute('aria-hidden', 'true');
+  rolo.append(a, b);
+  botao.appendChild(rolo);
+});
+
+
+/* ---------- C. "VER MODELOS": BOLINHA COM SETA ----------
+   Os botões de contorno que levam para modelos.html ganham uma bolinha com seta.
+   Ao passar o mouse, a bolinha atravessa o botão de um lado ao outro (o movimento é do CSS) */
+document.querySelectorAll('.btn-secundario[href$="modelos.html"]').forEach(function (botao) {
+  const texto = document.createElement('span');
+  texto.className = 'btn-bola-texto';
+  texto.textContent = botao.textContent.trim();
+  botao.textContent = '';
+  botao.classList.add('btn-bola');
+  botao.innerHTML = '<span class="btn-bola-seta" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  botao.appendChild(texto);
+});
+
+
+/* ---------- D. BOTÃO FLUTUANTE DO WHATSAPP COM JANELINHA ----------
+   1. O botão tem uma bolinha vermelha com "1", como uma mensagem não lida.
+      Some no primeiro clique e não volta (o navegador lembra, até em outras páginas).
+   2. O clique abre uma janelinha com o fundo desfocado, a minha foto, o meu nome
+      e o botão "Iniciar conversa", que vai direto para o WhatsApp.
+   3. Com a janelinha aberta, o botão flutuante vira um X.
+   LEAD: abrir a janelinha NÃO conta (data-sem-lead). Quem conta é o "Iniciar conversa",
+   uma vez por clique, pelo mesmo código de sempre (cookies.js).
+   Sem JavaScript, o botão continua levando direto para o WhatsApp. */
+const flutuante = document.querySelector('.whats-flutuante');
+if (flutuante) {
+  const CHAVE_VISTO = 'nyweb-zap-visto';
+  let visto = false;
+  try { visto = !!localStorage.getItem(CHAVE_VISTO); } catch (e) {}
+
+  flutuante.setAttribute('data-sem-lead', '');          // abrir a janelinha não é lead
+  flutuante.setAttribute('role', 'button');
+  flutuante.setAttribute('aria-expanded', 'false');
+  flutuante.setAttribute('aria-controls', 'zap-janela');
+  flutuante.setAttribute('aria-label', 'Abrir conversa no WhatsApp');
+  flutuante.removeAttribute('target');
+  // O ícone do WhatsApp que já existe + um X (o CSS mostra um ou outro)
+  flutuante.insertAdjacentHTML('beforeend',
+    '<svg class="zap-x" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>' +
+    (visto ? '' : '<span class="zap-aviso" aria-hidden="true">1</span>'));
+
+  const janela = document.createElement('div');
+  janela.className = 'zap-janela';
+  janela.id = 'zap-janela';
+  janela.hidden = true;
+  janela.setAttribute('role', 'dialog');
+  janela.setAttribute('aria-modal', 'true');
+  janela.setAttribute('aria-labelledby', 'zap-nome');
+  janela.innerHTML =
+    '<div class="zap-fundo" data-fechar></div>' +
+    '<div class="zap-cartao">' +
+      '<div class="zap-topo">' +
+        '<span class="zap-foto"><img src="img/nycolle-avatar.webp" alt="" width="56" height="56"></span>' +
+        '<div><p class="zap-nome" id="zap-nome">Nycolle</p><p class="zap-sub">Nyweb · criação de sites</p></div>' +
+      '</div>' +
+      '<p class="zap-balao">Me chama no WhatsApp e eu respondo pessoalmente.</p>' +
+      '<a class="btn btn-principal zap-iniciar" href="' + enderecoWhats + '" target="_blank" rel="noopener">Iniciar conversa</a>' +
+    '</div>';
+  document.body.appendChild(janela);
+  const iniciar = janela.querySelector('.zap-iniciar');
+
+  function abrirZap() {
+    flutuante.classList.add('aberto');
+    flutuante.setAttribute('aria-expanded', 'true');
+    flutuante.setAttribute('aria-label', 'Fechar janela do WhatsApp');
+    abrirComAnimacao(janela);
+    iniciar.focus();
+    // A bolinha "1" some no primeiro clique, e o navegador lembra
+    const aviso = flutuante.querySelector('.zap-aviso');
+    if (aviso) aviso.remove();
+    try { localStorage.setItem(CHAVE_VISTO, '1'); } catch (e) {}
+  }
+  function fecharZap(devolverFoco) {
+    flutuante.classList.remove('aberto');
+    flutuante.setAttribute('aria-expanded', 'false');
+    flutuante.setAttribute('aria-label', 'Abrir conversa no WhatsApp');
+    fecharComAnimacao(janela, 350);
+    if (devolverFoco) flutuante.focus();
+  }
+
+  flutuante.addEventListener('click', function (e) {
+    e.preventDefault();   // não vai para o WhatsApp: abre (ou fecha) a janelinha
+    janela.hidden || !janela.classList.contains('aberto') ? abrirZap() : fecharZap(true);
+  });
+  // role="button": a barra de espaço também precisa funcionar, como num botão de verdade
+  flutuante.addEventListener('keydown', function (e) {
+    if (e.key === ' ') { e.preventDefault(); flutuante.click(); }
+  });
+  janela.querySelector('[data-fechar]').addEventListener('click', function () { fecharZap(true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !janela.hidden) fecharZap(true);
+  });
+  janela.addEventListener('keydown', function (e) {
+    // Tab circula entre o "Iniciar conversa" e o X do botão flutuante
+    if (e.key === 'Tab') { e.preventDefault(); flutuante.focus(); }
+  });
+  flutuante.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab' && !janela.hidden) { e.preventDefault(); iniciar.focus(); }
+  });
+  // Clicou em "Iniciar conversa": o WhatsApp abre em outra aba e a janelinha fecha sozinha
+  iniciar.addEventListener('click', function () { setTimeout(function () { fecharZap(false); }, 600); });
+}
+
+
 /* ---------- 13. CONFETE NO WHATSAPP ----------
    Clicou em qualquer botão de WhatsApp: estoura um confete colorido de onde foi o clique.
    (O WhatsApp abre em outra aba normalmente; o confete é só a comemoração) */
@@ -441,7 +710,8 @@ if (!reduzirMovimento && document.body.animate) {
   const cores = ['#b4235a', '#ffb3cf', '#0f7a3f', '#f4c542', '#23202b'];
   const enfeites = ['💬', '✨', '💖'];
 
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function (botao) {
+  // O botão flutuante fica de fora: ele só abre a janelinha (o confete vem no "Iniciar conversa")
+  document.querySelectorAll('a[href*="wa.me"]:not(.whats-flutuante)').forEach(function (botao) {
     botao.addEventListener('click', function (e) {
       const caixa = botao.getBoundingClientRect();
       // Pelo teclado (Enter) não tem posição de clique: usa o meio do botão

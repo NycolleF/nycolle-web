@@ -2314,3 +2314,482 @@ main > section.cine {
 
 /* Botão "ver mais" no fim das prévias (modelos e pacotes), que levam para as páginas completas */
 .ver-mais { margin-top: 36px; }
+
+
+/* =========================================================
+   NOVIDADES (dezembro de 2026)
+   1. Cursor piscando na palavra que troca no título
+   2. Segunda faixa (ramos), no sentido contrário
+   3. Etiqueta "Projeto demonstrativo"
+   4. Botões principais: o texto sobe e entra outro
+   5. Botão "Ver modelos": bolinha com seta que atravessa
+   6. Menu em tela cheia
+   7. Botão flutuante do WhatsApp: bolinha "1", X e janelinha
+   ========================================================= */
+
+/* ---------- 1. CURSOR PISCANDO ----------
+   Um tracinho desenhado depois da palavra (::after). Pisca parado;
+   enquanto a palavra está sendo digitada (classe "digitando"), fica aceso */
+.js .troca-texto::after {
+  content: "";
+  display: inline-block;
+  width: 0.06em;
+  height: 0.85em;
+  margin-left: 0.08em;
+  vertical-align: -0.05em;
+  background: currentColor;
+  animation: piscar 1s steps(1) infinite;
+}
+
+.js .troca-texto.digitando::after {
+  animation: none;
+}
+
+@keyframes piscar {
+  50% { opacity: 0; }
+}
+
+
+/* ---------- 2. SEGUNDA FAIXA: RAMOS ----------
+   Fundo framboesa e "reverse": a mesma animação, tocada de trás para a frente */
+.faixa-ramos {
+  background: var(--cor-marca);
+  color: #fff;
+}
+
+.faixa-ramos .faixa-trilho {
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+
+.faixa-ramos .faixa-trilho li::before {
+  content: "✦";
+  color: var(--cor-fundo);
+}
+
+
+/* ---------- 3. ETIQUETA "PROJETO DEMONSTRATIVO" ---------- */
+.selo-demo {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 0.3em 0.8em;
+  border-radius: 999px;
+  background: var(--cor-marca-clara);
+  color: var(--cor-marca) !important;   /* vence o ".cartao p" que deixa o texto cinza */
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+
+/* ---------- 4. TEXTO QUE SOBE NOS BOTÕES PRINCIPAIS ----------
+   As duas frases ficam na MESMA célula de uma grade (grid-area: 1 / 1), uma em cima da outra.
+   A janela (.btn-rolo) tem overflow: hidden, então só aparece a que está "dentro".
+   A segunda começa escondida embaixo (110%). No mouse: a primeira sobe para fora e a segunda entra.
+   Por estarem na mesma célula, o botão fica com a largura da frase maior e não "pula" */
+.btn-rolo {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.12em;     /* espaço para o "ç" e o "g" não serem cortados */
+  margin-block: -0.12em;
+}
+
+.btn-rolo > span {
+  grid-area: 1 / 1;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.btn-rolo > span + span {
+  transform: translateY(115%);
+}
+
+/* Só em aparelho com mouse e para quem não pediu "reduzir movimento" */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:hover .btn-rolo > span:first-child { transform: translateY(-115%); }
+  .btn:hover .btn-rolo > span + span { transform: none; }
+}
+
+
+/* ---------- 5. "VER MODELOS": BOLINHA COM SETA ----------
+   A bolinha fica na esquerda do botão. No mouse, ela atravessa até a direita
+   e o texto anda para a esquerda, trocando de lugar com ela */
+.btn-bola {
+  position: relative;
+  padding-left: 3.1em;   /* espaço da bolinha */
+  padding-right: 1.4em;
+}
+
+.btn-bola-seta {
+  position: absolute;
+  top: 50%;
+  left: 0.3em;
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  margin-top: -1.05em;
+  border-radius: 50%;
+  background: var(--cor-marca);
+  color: #fff;
+  transition: left 0.6s cubic-bezier(0.7, 0, 0.2, 1), rotate 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.btn-bola-texto {
+  display: inline-block;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-bola:hover .btn-bola-seta {
+    left: calc(100% - 2.4em);
+    rotate: 360deg;               /* dá uma volta enquanto atravessa, como uma bola rolando */
+  }
+  .btn-bola:hover .btn-bola-texto {
+    transform: translateX(-1.7em);
+  }
+}
+
+
+/* ---------- 6. MENU EM TELA CHEIA ---------- */
+/* Com o botão "Menu", os links antigos do cabeçalho saem de cena (o menu cheio tem todos eles) */
+.menu-com-botao nav {
+  display: none;
+}
+
+/* O botão verde e o botão do menu ficam juntos, na direita */
+.menu-com-botao .btn {
+  margin-left: auto;
+}
+
+.menu-abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.62em 0.95em;
+  border: 1.5px solid var(--cor-texto);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cor-texto);
+  font: 700 0.95rem var(--fonte);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-abrir:hover {
+  background: var(--cor-texto);
+  color: var(--cor-fundo);
+}
+
+/* Os dois risquinhos do ícone de menu */
+.menu-risquinhos {
+  display: grid;
+  gap: 5px;
+  width: 18px;
+}
+
+.menu-risquinhos i {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+/* No celular, só o ícone: a palavra "Menu" fica só para o leitor de tela */
+@media (max-width: 559px) {
+  .menu-abrir-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .menu-abrir { padding: 0.75em; }
+}
+
+/* Página travada enquanto o menu ou a janelinha estão abertos */
+html.travada {
+  overflow: hidden;
+}
+
+/* A tela cheia. clip-path "recorta" o que aparece: começa com a parte de baixo
+   toda cortada (100%) e, ao abrir, o corte vai para 0: parece uma cortina descendo */
+.menu-cheio {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  padding: 16px max(20px, 5vw) 28px;
+  overflow-y: auto;
+  background: var(--cor-texto);
+  color: var(--cor-fundo);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.menu-cheio[hidden] {
+  display: none;
+}
+
+.menu-cheio.aberto {
+  clip-path: inset(0 0 0 0);
+}
+
+.menu-cheio-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-cheio .marca {
+  color: var(--cor-fundo);
+}
+
+.menu-fechar {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid rgba(251, 247, 242, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cor-fundo);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s, rotate 0.4s;
+}
+
+.menu-fechar:hover {
+  background: var(--cor-marca);
+  rotate: 90deg;
+}
+
+.menu-cheio-lista {
+  margin: auto 0;          /* centraliza a lista na altura da tela */
+  padding: 32px 0;
+  list-style: none;
+}
+
+/* Cada item sobe um pouquinho depois do outro (--i vem do JavaScript: 0, 1, 2...) */
+.menu-cheio-lista li {
+  opacity: 0;
+  translate: 0 40px;
+  transition: opacity 0.5s, translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(0.2s + var(--i) * 0.06s);
+}
+
+.menu-cheio.aberto .menu-cheio-lista li {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.menu-cheio-lista a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  padding: 0.12em 0;
+  border-bottom: 1px solid rgba(251, 247, 242, 0.1);
+  color: var(--cor-fundo);
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.2rem, 7vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+/* O número (01, 02...): pequeno, em itálico elegante, rosa claro */
+.menu-num {
+  min-width: 1.6em;
+  color: #ff7aa8;
+  font-family: var(--fonte-enfeite);
+  font-size: 0.4em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.menu-item-texto {
+  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s;
+}
+
+.menu-cheio-lista a:hover .menu-item-texto,
+.menu-cheio-lista a:focus-visible .menu-item-texto {
+  translate: 0.25em 0;
+  color: #ff7aa8;
+}
+
+/* A página em que a pessoa está aparece em itálico rosa */
+.menu-cheio-lista a[aria-current="page"] .menu-item-texto {
+  color: #ff7aa8;
+  font-family: var(--fonte-enfeite);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.menu-cheio-pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.menu-insta {
+  color: var(--cor-fundo);
+  font-weight: 700;
+}
+
+
+/* ---------- 7. BOTÃO FLUTUANTE DO WHATSAPP E JANELINHA ---------- */
+/* Aberto: o ícone do WhatsApp sai, entra o X (girando), e o botão fica escuro e para de pulsar */
+.zap-x { display: none; }
+
+.whats-flutuante.aberto {
+  z-index: 1060;            /* fica por cima do fundo desfocado */
+  background: var(--cor-texto);
+  animation: none;
+}
+
+.whats-flutuante.aberto > svg:not(.zap-x) { display: none; }
+
+.whats-flutuante.aberto .zap-x {
+  display: block;
+  animation: x-gira 0.35s ease-out;
+}
+
+@keyframes x-gira {
+  from { rotate: -90deg; scale: 0.5; }
+}
+
+/* A bolinha vermelha com "1", como mensagem não lida */
+.zap-aviso {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border: 2px solid var(--cor-fundo);
+  border-radius: 999px;
+  background: #e0242f;
+  color: #fff;
+  font: 800 0.72rem/18px var(--fonte);
+  text-align: center;
+  animation: aviso-chega 0.5s 1.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+@keyframes aviso-chega {
+  from { scale: 0; }
+}
+
+.zap-janela {
+  position: fixed;
+  inset: 0;
+  z-index: 1055;
+}
+
+.zap-janela[hidden] {
+  display: none;
+}
+
+/* O fundo: escurece um pouco e desfoca o que está atrás */
+.zap-fundo {
+  position: absolute;
+  inset: 0;
+  background: rgba(35, 32, 43, 0.3);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.zap-cartao {
+  position: absolute;
+  right: 18px;
+  bottom: 92px;             /* logo acima do botão flutuante */
+  width: min(340px, calc(100% - 36px));
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--cor-superficie);
+  box-shadow: 0 24px 60px rgba(35, 32, 43, 0.25);
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateY(16px) scale(0.95);
+  transition: opacity 0.3s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.zap-janela.aberto .zap-fundo { opacity: 1; }
+.zap-janela.aberto .zap-cartao { opacity: 1; transform: none; }
+
+/* Com o aviso de cookies aberto no celular, o botão sobe; a janelinha sobe junto */
+@media (max-width: 760px) {
+  .com-cookies .zap-cartao { bottom: calc(var(--altura-cookies, 0px) + 98px); }
+}
+
+.zap-topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.zap-foto {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.zap-foto img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Bolinha verde de "online" no canto da foto */
+.zap-foto::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--cor-superficie);
+  border-radius: 50%;
+  background: #25d366;
+}
+
+.zap-nome {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.zap-sub {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.88rem;
+}
+
+/* A mensagem, desenhada como um balão de conversa */
+.zap-balao {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: 4px 16px 16px 16px;
+  background: var(--cor-fundo);
+  font-size: 0.95rem;
+}
+
+.zap-iniciar {
+  display: block;
+  width: 100%;
+}
+
+/* "Reduzir movimento": sem cursor piscando e sem a bolinha pulando */
+@media (prefers-reduced-motion: reduce) {
+  .js .troca-texto::after { display: none; }
+  .zap-aviso { animation: none; }
+}

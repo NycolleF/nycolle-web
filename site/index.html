@@ -244,16 +244,16 @@
           </div>
         </div>
 
-        <!-- Etiqueta que diz se é um site no ar (cliente de verdade) ou um modelo -->
-        <p class="flutuante etiqueta-site so-js" aria-hidden="true" data-etiqueta>✅ Site no ar</p>
+        <!-- Etiqueta que diz se é um projeto demonstrativo ou um modelo -->
+        <p class="flutuante etiqueta-site so-js" aria-hidden="true" data-etiqueta>🎨 Projeto demonstrativo · Torque</p>
 
         <!-- Botões para escolher qual site ver. Cada um guarda os dados nos atributos data-*:
              data-palavra = como o título começa | data-pagina = página que o celular abre
              data-nome = quem manda a mensagem | data-msg = a mensagem da notificação
-             data-tipo = "Site no ar" (cliente real) ou "Modelo" -->
+             data-tipo = "Projeto demonstrativo" ou "Modelo" -->
         <div class="vitrine-botoes so-js" role="group" aria-label="Escolha um site para ver no celular">
-          <button type="button" aria-pressed="true" data-palavra="Sua oficina" data-pagina="torque.html" data-nome="Cliente da Torque" data-tipo="✅ Site no ar · Torque" data-msg="Oi! Vi o site de vocês. Dá para revisar o carro amanhã?">🔧 Oficina</button>
-          <button type="button" aria-pressed="false" data-palavra="Seu estúdio" data-pagina="fotografia.html" data-nome="Cliente da Lina" data-tipo="📷 Fotografia · Lina Prado" data-msg="Oi, Lina! Ainda tem data para ensaio de gestante?">📷 Fotógrafa</button>
+          <button type="button" aria-pressed="true" data-palavra="Sua oficina" data-pagina="torque.html" data-nome="Cliente da Torque" data-tipo="🎨 Projeto demonstrativo · Torque" data-msg="Oi! Vi o site de vocês. Dá para revisar o carro amanhã?">🔧 Oficina</button>
+          <button type="button" aria-pressed="false" data-palavra="Seu estúdio" data-pagina="fotografia.html" data-nome="Cliente da Lina" data-tipo="🎨 Projeto demonstrativo · Lina Prado" data-msg="Oi, Lina! Ainda tem data para ensaio de gestante?">📷 Fotógrafa</button>
           <button type="button" aria-pressed="false" data-palavra="Seu salão" data-pagina="salao.html" data-nome="Cliente do salão" data-tipo="🎨 Modelo · Landing page" data-msg="Oi! Tem horário para escova no sábado?">💇 Salão</button>
           <button type="button" aria-pressed="false" data-palavra="Seu pet shop" data-pagina="casa-de-racao.html" data-nome="Cliente do pet shop" data-tipo="🎨 Modelo · Site simples" data-msg="Oi! Vocês entregam ração no Cassino hoje?">🐾 Pet shop</button>
           <button type="button" aria-pressed="false" data-palavra="Sua padaria" data-pagina="padaria.html" data-nome="Pedido pelo site" data-tipo="🎨 Modelo · Site com pedidos" data-msg="10 pães franceses e 1 cuca de uva, para buscar às 17h 🥖">🥖 Padaria</button>
@@ -284,13 +284,47 @@
       </ul>
     </section>
 
+    <!-- ===================== 3A. SEGUNDA FAIXA: OS RAMOS QUE EU ATENDO =====================
+         Mesma receita da faixa de cima, mas corre no sentido contrário (classe faixa-ramos no CSS).
+         As duas juntas formam um "X" de faixas quando a página rola -->
+    <section class="faixa faixa-ramos" aria-label="Ramos que eu atendo">
+      <ul class="faixa-trilho">
+        <li>Advocacia</li>
+        <li>Contabilidade</li>
+        <li>Móveis planejados</li>
+        <li>Oficina mecânica</li>
+        <li>Clínicas e consultórios</li>
+        <li>Nutrição</li>
+        <li>Pet shop</li>
+        <li>Salão de beleza</li>
+        <li>Barbearia</li>
+        <li>Padaria</li>
+        <li>Pizzaria</li>
+        <li>Fotografia</li>
+      </ul>
+      <ul class="faixa-trilho" aria-hidden="true">
+        <li>Advocacia</li>
+        <li>Contabilidade</li>
+        <li>Móveis planejados</li>
+        <li>Oficina mecânica</li>
+        <li>Clínicas e consultórios</li>
+        <li>Nutrição</li>
+        <li>Pet shop</li>
+        <li>Salão de beleza</li>
+        <li>Barbearia</li>
+        <li>Padaria</li>
+        <li>Pizzaria</li>
+        <li>Fotografia</li>
+      </ul>
+    </section>
+
     <!-- ===================== 3B. TRABALHOS ===================== -->
-    <!-- A imagem é um print do início de cada site -->
+    <!-- A imagem é um print do início de cada site.
+         "selo-demo" = etiqueta "Projeto demonstrativo": o site foi feito para mostrar o meu trabalho, não é de um cliente -->
     <section id="trabalhos">
       <p class="sobre">Portfólio</p>
       <h2>Sites que eu criei</h2>
       <p>Trabalhos feitos para negócios de todo o Rio Grande do Sul. <a href="criacao-de-sites-rio-grande.html">Veja como é a criação de sites em Rio Grande</a>.</p>
-      <p class="nota-privacidade"><small>Para preservar os clientes, alguns sites aparecem aqui com nome, fotos e contatos fictícios.</small></p>
 
       <div class="trabalhos">
         <article class="trabalho">
@@ -298,6 +332,7 @@
             <img src="img/portfolio/torque.jpg" alt="Início do site da Torque Centro Automotivo" width="960" height="600" loading="lazy">
           </a>
           <div class="trabalho-texto">
+            <p class="selo-demo">Projeto demonstrativo</p>
             <p class="trabalho-tipo">Centro automotivo · Rio Grande</p>
             <h3>Torque Centro Automotivo</h3>
             <p>Um site de 5 páginas com abertura de cinema: a câmera entra na oficina conforme a pessoa rola. Tem a história dos sócios, os serviços, a sala de espera com fliperama e agendamento direto pelo WhatsApp.</p>
@@ -310,6 +345,7 @@
             <img src="img/portfolio/fotografia.jpg" alt="Início do site da Lina Prado Fotografia" width="960" height="600" loading="lazy">
           </a>
           <div class="trabalho-texto">
+            <p class="selo-demo">Projeto demonstrativo</p>
             <p class="trabalho-tipo">Fotografia · Rio Grande</p>
             <h3>Lina Prado Fotografia</h3>
             <p>Um site delicado, feito para as fotos falarem: ensaios de gestante, bebê e família, pacotes com valores e reserva de data pelo WhatsApp.</p>
@@ -322,6 +358,7 @@
             <img src="img/portfolio/casa-lenho.jpg" alt="Início do site da Casa Lenho Móveis Planejados" width="960" height="600" loading="lazy">
           </a>
           <div class="trabalho-texto">
+            <p class="selo-demo">Projeto demonstrativo</p>
             <p class="trabalho-tipo">Móveis planejados · Pelotas</p>
             <h3>Casa Lenho Móveis Planejados</h3>
             <p>Abertura de cinema em que a cozinha vai sendo montada conforme a pessoa rola. Tem cozinhas, dormitórios, home office, o passo a passo do projeto 3D à montagem e pedido de orçamento por formulário ou WhatsApp.</p>
@@ -517,6 +554,35 @@
 
 
 
+
+    <!-- ===================== 9. PERGUNTAS FREQUENTES =====================
+         <details> + <summary> = pergunta que abre e fecha sozinha, sem JavaScript.
+         As respostas usam as mesmas informações das páginas Pacotes e Como funciona.
+         A lista completa (com os dados para o Google) está em como-funciona.html -->
+    <section id="perguntas">
+      <p class="sobre">Dúvidas</p>
+      <h2>Perguntas frequentes</h2>
+      <details>
+        <summary>Quanto custa um site?</summary>
+        <p>Landing page a partir de R$ 600, site simples a partir de R$ 980 e site com pedidos a partir de R$ 1.500. Depois da nossa conversa você recebe uma proposta personalizada, com o preço fechado antes de começar, sem surpresa.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo leva para ficar pronto?</summary>
+        <p>Landing page: 1 semana. Site simples: 2 semanas. Site com pedidos: 3 semanas. O prazo começa a contar quando eu recebo as fotos e as informações do seu negócio.</p>
+      </details>
+      <details>
+        <summary>Como posso pagar?</summary>
+        <p>Em 3x sem juros ou em até 12x no cartão. Também dá para pagar metade para começar e a outra metade quando o site ficar pronto.</p>
+      </details>
+      <details>
+        <summary>O domínio está incluído?</summary>
+        <p>Sim. Todos os pacotes vêm com 1 ano de domínio (o endereço .com.br) incluído, registrado no seu CPF ou CNPJ, no Registro.br. Depois do primeiro ano, a renovação do domínio custa cerca de R$ 40 por ano.</p>
+      </details>
+      <details>
+        <summary>E depois que o site fica pronto, tenho suporte?</summary>
+        <p>Sim. O site tem 1 ano de garantia: se algo que eu entreguei parar de funcionar nesse período, eu corrijo sem custo. Mudanças de texto, fotos ou preços são manutenção, a partir de R$ 90, sem mensalidade. <a href="como-funciona.html#perguntas">Ver todas as perguntas</a></p>
+      </details>
+    </section>
 
     <!-- ===================== 10. CHAMADA FINAL ===================== -->
     <section id="contato">
