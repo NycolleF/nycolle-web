@@ -35,6 +35,13 @@
     }));
   }
 
+  // Conta como lead todo clique em um link de WhatsApp
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      window.gtag?.('event', 'generate_lead', { method: 'whatsapp' });
+    });
+  });
+
   // Quem mudou de ideia: apaga os cookies que o Google já tinha gravado
   const apagar = prefixo => document.cookie.split('; ').map(c => c.split('=')[0]).filter(n => prefixo.test(n)).forEach(n => {
     const fim = n + '=; Max-Age=0; path=/';
