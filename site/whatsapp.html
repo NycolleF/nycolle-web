@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Página de passagem: o Google não precisa mostrar nas buscas -->
+  <meta name="robots" content="noindex">
+  <title>Abrindo o WhatsApp | Nyweb</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<!-- data-sem-aviso: o aviso de cookies não aparece aqui (a página some em 1,5 s) -->
+<body data-sem-aviso>
+  <!-- data-sem-lead: o cookies.js não conta este clique, o lead já foi contado ao abrir a página -->
+  <p>Abrindo o WhatsApp... <a id="zap" data-sem-lead href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento.">Toque aqui se não abrir</a></p>
+  <script src="js/cookies.js"></script>
+  <script>
+    // Vai para o WhatsApp assim que o Google confirmar o lead, ou em 1,5 s, o que vier primeiro
+    var foi = false;
+    function abrir() {
+      if (foi) return;
+      foi = true;
+      location.href = document.getElementById('zap').href;
+    }
+    window.gtag?.('event', 'generate_lead', { method: 'whatsapp', event_callback: abrir });
+    setTimeout(abrir, 1500);
+  </script>
+</body>
+</html>

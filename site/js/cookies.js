@@ -35,8 +35,8 @@
     }));
   }
 
-  // Conta como lead todo clique em um link de WhatsApp
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+  // Conta como lead todo clique em um link de WhatsApp (menos os marcados com data-sem-lead)
+  document.querySelectorAll('a[href*="wa.me"]:not([data-sem-lead])').forEach(function (link) {
     link.addEventListener('click', function () {
       window.gtag?.('event', 'generate_lead', { method: 'whatsapp' });
     });
@@ -111,5 +111,6 @@
   };
   document.querySelector('.credito')?.append(' · ', link);
 
-  if (!escolha) mostrar(true);
+  // Páginas que só redirecionam (data-sem-aviso) não mostram o aviso
+  if (!escolha && !document.body.hasAttribute('data-sem-aviso')) mostrar(true);
 }
