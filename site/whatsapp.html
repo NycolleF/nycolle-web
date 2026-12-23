@@ -21,7 +21,7 @@
       foi = true;
       location.href = document.getElementById('zap').href;
     }
-    window.gtag?.('event', 'generate_lead', { method: 'whatsapp', event_callback: abrir });
+    window.contarLead?.(abrir);
     setTimeout(abrir, 1500);
   </script>
 </body>
