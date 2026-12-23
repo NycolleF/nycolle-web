@@ -7,6 +7,9 @@
 {
   // Cole aqui o código da tag do Google (G-XXXX ou AW-XXXX). Vazio = nada do Google é carregado.
   const TAG_GOOGLE = 'G-4G0H7H74C8';
+  // Google Ads: a conta e a conversão "Solicitar cotação"
+  const TAG_ADS = 'AW-18621442679';
+  const CONVERSAO_ADS = TAG_ADS + '/rqwUCJqzktIdEPfUsq9F';
 
   const CHAVE = 'nyweb-cookies';
   const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE)); } catch (e) { return null; } };
@@ -30,15 +33,22 @@
     gtag('consent', 'default', permissoes(escolha));
     gtag('js', new Date());
     gtag('config', TAG_GOOGLE);
+    gtag('config', TAG_ADS);
     document.head.append(Object.assign(document.createElement('script'), {
       async: true, src: 'https://www.googletagmanager.com/gtag/js?id=' + TAG_GOOGLE
     }));
   }
 
+  // Lead = conversão no Google Ads + evento no Analytics (o whatsapp.html também usa)
+  window.contarLead = function (depois) {
+    window.gtag?.('event', 'conversion', { send_to: CONVERSAO_ADS });
+    window.gtag?.('event', 'generate_lead', { method: 'whatsapp', event_callback: depois });
+  };
+
   // Conta como lead todo clique em um link de WhatsApp (menos os marcados com data-sem-lead)
   document.querySelectorAll('a[href*="wa.me"]:not([data-sem-lead])').forEach(function (link) {
     link.addEventListener('click', function () {
-      window.gtag?.('event', 'generate_lead', { method: 'whatsapp' });
+      window.contarLead();
     });
   });
 
