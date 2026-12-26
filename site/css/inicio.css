@@ -397,6 +397,303 @@
 }
 
 
+/* ---------- 4B. DA CONVERSA AO SITE ----------
+   Sem JavaScript, a cena já está no estado final (o site pronto, a conversa pequena no canto).
+   O inicio.js monta a animação a partir daqui: no computador, a seção fica fixa e a rolagem
+   "anda" a cena; no celular, a cena gruda no topo e muda quando cada etapa passa por baixo.
+   Os textos das etapas nunca somem: a etapa da vez (classe .ativa) só ganha cor */
+.tema-creme { background: var(--cor-fundo); color: var(--cor-texto); }
+
+.conversa { overflow-x: clip; }   /* os cartões que passam da borda não criam rolagem de lado (clip não atrapalha o sticky) */
+
+.conversa-palco {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.conversa h2 { margin: 0 0 28px; font-size: clamp(2.1rem, 3.6vw + 1rem, 3.8rem); line-height: 1.02; }
+
+.conversa-etapas-caixa {
+  display: grid;
+  grid-template-columns: 3px 1fr;
+  gap: 22px;
+}
+.conversa-barra {
+  border-radius: 3px;
+  background: var(--cor-borda);
+  overflow: hidden;
+}
+.conversa-barra i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(var(--cor-marca), var(--cor-whats));
+  transform-origin: top;
+  transform: scaleY(var(--progresso, 1));
+}
+
+.conversa-etapas { margin: 0; padding: 0; list-style: none; }
+.conversa-etapa {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--cor-borda);
+  transition: transform 0.4s cubic-bezier(.2, .8, .2, 1);
+}
+.conversa-etapa:last-child { border-bottom: 0; }
+.etapa-n {
+  font: italic 400 1.7rem/1.1 var(--fonte-enfeite);
+  color: var(--cor-texto-suave);
+  transition: color 0.3s;
+}
+.conversa-etapa h3 { margin: 0 0 4px; font-size: 1.2rem; transition: color 0.3s; }
+.conversa-etapa p { margin: 0; font-size: 0.98rem; color: var(--cor-texto-suave); }
+.conversa-etapa.ativa { transform: translateX(6px); }
+.conversa-etapa.ativa .etapa-n,
+.conversa-etapa.ativa h3 { color: var(--cor-marca); }
+
+/* ----- A cena ----- */
+.conversa-cena {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1.18;
+  container-type: inline-size;   /* o texto da conversa acompanha o tamanho da cena (unidade cqi) */
+}
+
+/* A conversa: no estado final, pequena no canto de cima */
+.cv-chat {
+  position: absolute;
+  z-index: 4;
+  left: -6%;
+  top: -6%;
+  width: 64%;
+  transform: scale(0.46);
+  transform-origin: top left;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #efeae2;
+  box-shadow: 0 24px 50px rgba(35, 32, 43, 0.18);
+}
+.cv-chat-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--cor-whats-escura);
+  color: #fff;
+  line-height: 1.2;
+}
+.cv-chat-topo small { display: block; font-size: 0.75rem; opacity: 0.8; }
+.cv-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f3c9a0;
+  color: #5a2d0c;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.cv-chat-corpo { display: grid; gap: clamp(6px, 1.6cqi, 10px); padding: clamp(10px, 2.6cqi, 16px); }
+.cv-msg {
+  max-width: 84%;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 12px 12px 12px 4px;
+  background: #fff;
+  font-size: clamp(0.68rem, 2.5cqi, 0.95rem);
+  line-height: 1.4;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+.cv-msg-eu { justify-self: end; border-radius: 12px 12px 4px 12px; background: #d9fdd3; }
+
+/* O esboço: linhas a lápis num papel. stroke-dasharray 1 + pathLength 1 = o traço inteiro;
+   o inicio.js anima o stroke-dashoffset de 1 (nada desenhado) a 0 (tudo desenhado) */
+.cv-esboco {
+  position: absolute;
+  z-index: 1;
+  left: 5%;
+  top: 9.5%;
+  width: 78%;
+  opacity: 0;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle, rgba(93, 88, 102, 0.18) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    #fffdf9;
+  box-shadow: 0 18px 40px rgba(35, 32, 43, 0.12);
+  stroke: #5d5866;
+  stroke-width: 2.2;
+}
+.cv-esboco path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+/* O notebook. container-type: as letras do site lá dentro crescem junto com a tela (unidade cqi) */
+.cv-notebook {
+  position: absolute;
+  z-index: 2;
+  left: 1%;
+  top: 7%;
+  width: 86%;
+  container-type: inline-size;
+}
+.cv-tela {
+  aspect-ratio: 16 / 10;
+  padding: 2.2cqi 2.2cqi 0;
+  border-radius: 2.4cqi 2.4cqi 0 0;
+  background: #0d0b10;
+  box-shadow: 0 30px 60px rgba(35, 32, 43, 0.22);
+}
+.cv-base {
+  height: 3cqi;
+  margin: 0 -5%;
+  border-radius: 0 0 2cqi 2cqi;
+  background: linear-gradient(#e2ddd6, #a9a39b);
+}
+.cv-site {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1cqi 1cqi 0 0;
+  background: #fbf3e8;
+  color: #2b1a10;
+}
+.cv-site-menu { display: flex; justify-content: space-between; align-items: center; padding: 2.4cqi 4cqi; }
+.cv-site-menu b { font: 800 2.6cqi var(--fonte-titulo); color: #7a3e12; }
+.cv-site-menu span { font-size: 1.5cqi; color: #8a7565; }
+.cv-site-hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3cqi;
+  align-items: center;
+  padding: 0 4cqi;
+}
+.cv-site-hero small { font-size: 1.5cqi; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #c4661f; }
+.cv-site-titulo { margin: 0.6cqi 0 2.2cqi; font: 800 5.4cqi/1 var(--fonte-titulo); letter-spacing: -0.03em; }
+.cv-site-titulo em, .cv-celular-tela em { font: italic 400 1.1em var(--fonte-enfeite); color: #c4661f; }
+.cv-site-hero img { width: 100%; aspect-ratio: 1.15; object-fit: cover; border-radius: 2cqi; }
+.cv-site-botao {
+  display: inline-block;
+  padding: 0.65em 1.1em;
+  border-radius: 999px;
+  background: var(--cor-whats);
+  color: #fff;
+  font-size: 1.7cqi;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cv-site-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqi; padding: 2.4cqi 4cqi 3cqi; }
+.cv-site-cards span { display: grid; gap: 0.4cqi; padding: 1.6cqi 2cqi; border-radius: 1.6cqi; background: #fff; font-size: 1.5cqi; color: #8a7565; }
+.cv-site-cards b { font-size: 1.8cqi; color: #2b1a10; }
+
+/* O celular, na frente do notebook */
+.cv-celular {
+  position: absolute;
+  z-index: 3;
+  right: 1%;
+  bottom: 3%;
+  width: 25%;
+  aspect-ratio: 9 / 18.5;
+  padding: 3.2%;
+  border-radius: 15% / 7.3%;
+  background: #0d0b10;
+  box-shadow: 0 24px 50px rgba(35, 32, 43, 0.28), inset 0 0 0 2px #3d3744;
+  container-type: inline-size;
+}
+.cv-celular-tela {
+  display: flex;
+  flex-direction: column;
+  gap: 4cqi;
+  height: 100%;
+  overflow: hidden;
+  padding: 13cqi 7cqi 7cqi;
+  border-radius: 12% / 6%;
+  background: #fbf3e8;
+  color: #2b1a10;
+}
+.cv-celular-tela b { font: 800 8.5cqi var(--fonte-titulo); color: #7a3e12; }
+.cv-celular-tela img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6cqi; }
+.cv-celular-tela p { margin: 0; font: 800 10cqi/1 var(--fonte-titulo); letter-spacing: -0.03em; }
+.cv-celular-tela .cv-site-botao { margin-top: auto; font-size: 6.5cqi; text-align: center; }
+
+/* Cartões flutuando. O balanço usa "translate" (e não "transform"),
+   para não brigar com a animação do GSAP, que mexe no transform */
+.cv-cartao {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 4px;
+  padding: 10px 13px 12px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(35, 32, 43, 0.16);
+  animation: balanca 6s ease-in-out infinite;
+}
+.cv-cartao small { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cor-texto-suave); }
+.cv-paleta { right: -3%; top: 0; }
+.cv-paleta span { display: flex; gap: 6px; }
+.cv-paleta i { width: 22px; height: 22px; border-radius: 50%; }
+.cv-paleta i:nth-child(1) { background: #7a3e12; }
+.cv-paleta i:nth-child(2) { background: #c4661f; }
+.cv-paleta i:nth-child(3) { background: #fbf3e8; box-shadow: inset 0 0 0 1px #e0d4c4; }
+.cv-paleta i:nth-child(4) { background: #2b1a10; }
+.cv-fonte { left: -4%; bottom: 16%; animation-delay: -2s; }
+.cv-fonte b { font: 800 1.9rem/1 var(--fonte-titulo); }
+.cv-fonte span { font-size: 0.72rem; color: var(--cor-texto-suave); }
+.cv-botao { left: 34%; bottom: -3%; animation-delay: -4s; }
+.cv-botao .cv-site-botao { font-size: 0.78rem; }
+
+@keyframes balanca {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+
+/* ----- Computador: texto à esquerda, cena à direita, tudo numa tela ----- */
+@media (min-width: 900px) {
+  .inicio #como-funciona.conversa { padding-block: 0; }
+  .cv-chat { left: -10%; top: -19%; }   /* no computador, a conversa pequena fica acima do notebook */   /* o id vence a regra antiga do index.css */
+  .conversa-palco {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 64px;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: 110px 70px;
+  }
+}
+
+/* ----- Celular e tablet com a animação ligada (classe colocada pelo inicio.js) -----
+   A cena gruda logo abaixo do menu e cada etapa ganha altura, para dar tempo de ver a cena mudar */
+@media (max-width: 899px) {
+  .conversa-movel .conversa-textos { display: contents; }
+  .conversa-movel .conversa-palco { gap: 0; }
+  .conversa-movel .conversa-cena {
+    position: sticky;
+    z-index: 2;
+    top: 76px;
+    width: min(100%, 46svh * 1.18);
+    margin-bottom: 8px;
+    box-shadow: 0 0 0 16px var(--cor-fundo);   /* fundo creme em volta: as etapas passam "por baixo" */
+    background: var(--cor-fundo);
+  }
+  .conversa-movel .conversa-cena { order: 1; }
+  .conversa-movel .conversa-etapas-caixa { order: 2; margin-top: 24px; }
+  .conversa-movel .conversa-etapa { min-height: 46svh; align-content: start; }
+  /* Cartões menores e dentro da cena (scale = propriedade separada do transform que o GSAP usa) */
+  .cv-cartao { scale: 0.72; }
+  .cv-paleta { right: 0; top: 2%; transform-origin: top right; }
+  .cv-fonte { left: 0; bottom: 22%; transform-origin: bottom left; }
+  .cv-botao { left: 30%; bottom: -2%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-cartao { animation: none; }
+}
+
+
 /* ---------- 5. MENOS MOVIMENTO ----------
    Tudo fica parado: as luzes, o chão, os cartões que flutuam */
 @media (prefers-reduced-motion: reduce) {

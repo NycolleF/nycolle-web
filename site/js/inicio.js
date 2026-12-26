@@ -4,6 +4,7 @@
    1. Menu claro quando está em cima de uma seção escura
    2. Abertura: o "N" 3D (carrega o Three.js só quando precisa)
    3. Simulador: o nome que se digita sozinho na cena
+   4. Da conversa ao site: a cena que anda com a rolagem
    Regra da casa: nenhum texto fica escondido esperando animação.
    ========================================================= */
 (function () {
@@ -133,5 +134,94 @@
         else if (!visivel) { ativo = false; clearTimeout(timer); }
       }, { threshold: 0.3 }).observe(cena);
     }
+  }
+
+
+  /* ---------- 4. DA CONVERSA AO SITE ----------
+     Uma linha do tempo (timeline) do GSAP com 3 trechos, um por etapa:
+     0 a 1: as mensagens chegam | 1 a 2: a conversa vai para o canto e o esboço se desenha,
+     os cartões de paleta, fonte e botão aparecem | 2 a 3: o site pronto no notebook e no celular.
+     O CSS já deixa a cena no estado final; aqui a linha do tempo "volta" tudo para o começo.
+     Computador: a seção fica fixa (pin) e a rolagem anda a linha do tempo (scrub).
+     Celular: nada fica fixo; a cena gruda no topo (sticky) e anda até a etapa que passa embaixo */
+  const conversa = document.querySelector('.conversa');
+  if (conversa && temGsap && !reduzir) {
+    const q = function (s) { return conversa.querySelector(s); };
+    const etapas = conversa.querySelectorAll('.conversa-etapa');
+    const barra = q('.conversa-barra');
+    let etapaAtual = -1;
+    function marcar(n) {
+      if (n === etapaAtual) return;
+      etapaAtual = n;
+      etapas.forEach(function (etapa, i) { etapa.classList.toggle('ativa', i === n); });
+    }
+    function progresso(valor) { barra.style.setProperty('--progresso', valor); }
+    marcar(0);
+    progresso(0);
+
+    // Onde a conversa pequena termina (o mesmo lugar que o CSS usa): acima do notebook no computador
+    const largo = window.matchMedia('(min-width: 900px)').matches;
+    const chatFim = largo ? { left: '-10%', top: '-19%' } : { left: '-6%', top: '-6%' };
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+    // Etapa 1: a conversa grande no meio e as mensagens chegando
+    tl.from(q('.cv-msg-1'), { opacity: 0, y: 16, duration: 0.2 }, 0.1)
+      .from(q('.cv-msg-2'), { opacity: 0, y: 16, duration: 0.2 }, 0.35)
+      .from(q('.cv-msg-3'), { opacity: 0, y: 16, duration: 0.2 }, 0.6)
+    // Etapa 2: a conversa encolhe para o canto, o esboço se desenha, os cartões chegam
+      .fromTo(q('.cv-chat'), { left: '18%', top: '8%', scale: 1 }, { left: chatFim.left, top: chatFim.top, scale: 0.46, duration: 0.35 }, 1)
+      .fromTo(q('.cv-esboco'), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.05)
+      .fromTo(conversa.querySelectorAll('.cv-esboco path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.25, stagger: 0.07, ease: 'none' }, 1.1)
+      .from(conversa.querySelectorAll('.cv-cartao'), { opacity: 0, scale: 0.6, y: 30, duration: 0.25, stagger: 0.1 }, 1.5)
+    // Etapa 3: o esboço vira o site pronto, e o celular entra
+      .to(q('.cv-esboco'), { opacity: 0, scale: 0.97, duration: 0.2 }, 2.05)
+      .from(q('.cv-notebook'), { opacity: 0, y: 50, duration: 0.35 }, 2)
+      .from(q('.cv-celular'), { opacity: 0, x: 60, rotation: 8, duration: 0.3 }, 2.3)
+      .to({}, { duration: 0.4 }, 2.6);   // uma pausa no fim, com o site pronto na tela
+
+    if (largo) {
+      ScrollTrigger.create({
+        trigger: conversa,
+        start: 'top top',
+        end: '+=220%',          // 2,2 telas de rolagem para passar pelas 3 etapas
+        pin: true,
+        scrub: 0.6,
+        animation: tl,
+        onUpdate: function (s) {
+          marcar(Math.min(2, Math.floor(s.progress * 3)));
+          progresso(s.progress);
+        }
+      });
+    } else {
+      conversa.classList.add('conversa-movel');
+      const paradas = [0.9, 1.95, 3];   // até onde a cena anda em cada etapa
+      etapas.forEach(function (etapa, i) {
+        ScrollTrigger.create({
+          trigger: etapa,
+          start: 'top 75%',
+          end: 'bottom 75%',
+          onToggle: function (s) {
+            if (!s.isActive) return;
+            marcar(i);
+            tl.tweenTo(paradas[i], { duration: 1.2, ease: 'power1.inOut' });
+          }
+        });
+      });
+      ScrollTrigger.create({
+        trigger: q('.conversa-etapas'),
+        start: 'top 75%',
+        end: 'bottom 75%',
+        onUpdate: function (s) { progresso(s.progress); }
+      });
+    }
+  }
+
+  /* ---------- 5. RECALCULAR AS POSIÇÕES ----------
+     Quando a página abre já rolada (link com #, ou voltar de outra página), o ScrollTrigger
+     pode medir antes da hora. Medimos de novo depois que tudo carregou e as fontes chegaram */
+  if (temGsap) {
+    const recalcular = function () { setTimeout(function () { ScrollTrigger.refresh(); }, 120); };
+    if (document.readyState === 'complete') recalcular();
+    else window.addEventListener('load', recalcular);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(recalcular);
   }
 })();
