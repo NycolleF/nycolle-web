@@ -5,6 +5,7 @@
    2. Abertura: o "N" 3D (carrega o Three.js só quando precisa)
    3. Simulador: o nome que se digita sozinho na cena
    4. Da conversa ao site: a cena que anda com a rolagem
+   5. Recalcular as posições | 6. Portfólio em carrossel 3D | 7. Janela "Abrir aqui"
    Regra da casa: nenhum texto fica escondido esperando animação.
    ========================================================= */
 (function () {
@@ -232,6 +233,166 @@
         onUpdate: function (s) { progresso(s.progress); }
       });
     }
+  }
+
+
+  /* ---------- 6. PORTFÓLIO: CARROSSEL 3D ----------
+     Os projetos ficam em volta de um cilindro. O giro (em graus) vai para a variável --giro do CSS.
+     - Setas, teclado (← →) e clique num projeto de lado: vai para o projeto
+     - Arrastar (mouse ou dedo): gira junto e, ao soltar, para no projeto mais perto
+     - Só o projeto da frente recebe o Tab (os outros ficam "inert")
+     Com "menos movimento", nada disso liga: fica a fileira que desliza (CSS) */
+  const secaoPortfolio = document.querySelector('.portfolio');
+  const carrossel = secaoPortfolio && secaoPortfolio.querySelector('.carrossel');
+  if (carrossel && !reduzir) {
+    const trilho = carrossel.querySelector('.carrossel-trilho');
+    const projetos = Array.from(carrossel.querySelectorAll('.projeto'));
+    const total = projetos.length;
+    const passo = 360 / total;
+    const contador = secaoPortfolio.querySelector('.portfolio-contador b');
+    const aviso = document.createElement('p');      // avisa o leitor de tela qual projeto está na frente
+    aviso.className = 'so-leitor';
+    aviso.setAttribute('aria-live', 'polite');
+    carrossel.appendChild(aviso);
+
+    const estadoGiro = { graus: 0 };
+    let atual = -1;
+
+    carrossel.classList.add('carrossel-3d');
+    secaoPortfolio.classList.add('portfolio-3d');
+    projetos.forEach(function (projeto, i) { projeto.style.setProperty('--i', i); });
+    trilho.style.setProperty('--passo', passo + 'deg');
+
+    // Largura dos cartões e raio do cilindro: o raio é o que faz os cartões ficarem lado a lado sem encostar
+    function medir() {
+      const largura = Math.min(Math.max(window.innerWidth * (window.innerWidth < 760 ? 0.8 : 0.44), 280), 560);
+      const raio = (largura / 2) / Math.tan(Math.PI / total) + 30;
+      trilho.style.setProperty('--largura', largura + 'px');
+      trilho.style.setProperty('--raio', raio + 'px');
+      let altura = 0;
+      projetos.forEach(function (projeto) { altura = Math.max(altura, projeto.offsetHeight); });
+      trilho.style.setProperty('--altura', altura + 'px');
+    }
+
+    function aplicar() {
+      trilho.style.setProperty('--giro', estadoGiro.graus + 'deg');
+      const frente = ((Math.round(-estadoGiro.graus / passo) % total) + total) % total;
+      if (frente !== atual) {
+        atual = frente;
+        projetos.forEach(function (projeto, i) {
+          const ativo = i === frente;
+          projeto.classList.toggle('ativo', ativo);
+          projeto.inert = !ativo;
+        });
+        if (contador) contador.textContent = String(frente + 1).padStart(2, '0');
+        aviso.textContent = 'Projeto ' + (frente + 1) + ' de ' + total + ': ' + projetos[frente].querySelector('h3').textContent;
+      }
+    }
+
+    function irPara(grausAlvo) {
+      gsap.to(estadoGiro, { graus: grausAlvo, duration: 0.9, ease: 'power3.out', onUpdate: aplicar, overwrite: true });
+    }
+    function andar(quantos) {
+      const base = Math.round(estadoGiro.graus / passo) * passo;
+      irPara(base - quantos * passo);
+    }
+
+    secaoPortfolio.querySelector('.seta-anterior').addEventListener('click', function () { andar(-1); });
+    secaoPortfolio.querySelector('.seta-proxima').addEventListener('click', function () { andar(1); });
+    carrossel.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); andar(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); andar(-1); }
+    });
+
+    // Arrastar. touch-action: pan-y (no CSS) deixa a rolagem para baixo livre no celular
+    let inicioX = 0, grausNoInicio = 0, arrastou = false, segurando = false, ultimoX = 0, ultimoT = 0, velocidade = 0;
+    carrossel.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      segurando = true; arrastou = false;
+      inicioX = ultimoX = e.clientX; ultimoT = performance.now(); velocidade = 0;
+      grausNoInicio = estadoGiro.graus;
+      gsap.killTweensOf(estadoGiro);
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!segurando) return;
+      const dx = e.clientX - inicioX;
+      if (!arrastou && Math.abs(dx) > 6) { arrastou = true; carrossel.classList.add('arrastando'); }
+      if (!arrastou) return;
+      const largura = parseFloat(trilho.style.getPropertyValue('--largura')) || 400;
+      estadoGiro.graus = grausNoInicio + dx / largura * passo * 1.1;
+      const agora = performance.now();
+      velocidade = (e.clientX - ultimoX) / Math.max(1, agora - ultimoT);
+      ultimoX = e.clientX; ultimoT = agora;
+      aplicar();
+    });
+    function soltar() {
+      if (!segurando) return;
+      segurando = false;
+      carrossel.classList.remove('arrastando');
+      if (!arrastou) return;
+      // um "empurrão" rápido avança mais de um projeto
+      const largura = parseFloat(trilho.style.getPropertyValue('--largura')) || 400;
+      const extra = Math.max(-2 * passo, Math.min(2 * passo, velocidade * 180 / largura * passo));   // no máximo 2 projetos
+      irPara(Math.round((estadoGiro.graus + extra) / passo) * passo);
+    }
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+
+    // Depois de arrastar, o clique que vem junto não abre links. Clique num projeto de lado: traz para a frente
+    carrossel.addEventListener('click', function (e) {
+      if (arrastou) { e.preventDefault(); e.stopPropagation(); arrastou = false; return; }
+      const projeto = e.target.closest('.projeto');
+      if (projeto && !projeto.classList.contains('ativo')) {
+        e.preventDefault();
+        const i = projetos.indexOf(projeto);
+        let diferenca = i - atual;
+        if (diferenca > total / 2) diferenca -= total;
+        if (diferenca < -total / 2) diferenca += total;
+        andar(diferenca);
+      }
+    }, true);
+
+    medir();
+    aplicar();
+    window.addEventListener('resize', function () { medir(); });
+    window.addEventListener('load', medir);
+  }
+
+
+  /* ---------- 7. "ABRIR AQUI": O SITE NUMA JANELA DENTRO DA PÁGINA ----------
+     <dialog> nativo: prende o Tab, fecha com Esc e devolve o foco para o botão.
+     O <iframe> só recebe o endereço ao abrir, e volta para vazio ao fechar (não fica carregando nada) */
+  const janela = document.querySelector('.janela-site');
+  if (janela && typeof janela.showModal === 'function') {
+    const quadro = janela.querySelector('iframe');
+    const tituloJanela = janela.querySelector('#janela-site-titulo');
+    const linkNova = janela.querySelector('.janela-site-nova');
+    const botoesTamanho = janela.querySelectorAll('[data-tamanho]');
+
+    function tamanho(qual) {
+      janela.classList.toggle('modo-celular', qual === 'celular');
+      botoesTamanho.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tamanho === qual)); });
+    }
+    botoesTamanho.forEach(function (b) { b.addEventListener('click', function () { tamanho(b.dataset.tamanho); }); });
+
+    document.querySelectorAll('.projeto-abrir').forEach(function (botao) {
+      botao.addEventListener('click', function () {
+        tituloJanela.textContent = botao.dataset.nome;
+        linkNova.href = botao.dataset.site;
+        quadro.title = 'Site ' + botao.dataset.nome + ' (projeto demonstrativo)';
+        quadro.src = botao.dataset.site;
+        tamanho('computador');
+        janela.showModal();
+        if (typeof travarRolagem === 'function') travarRolagem(true);
+      });
+    });
+    janela.querySelector('.janela-site-fechar').addEventListener('click', function () { janela.close(); });
+    // Clique no fundo escuro (fora da janela) também fecha
+    janela.addEventListener('click', function (e) { if (e.target === janela) janela.close(); });
+    janela.addEventListener('close', function () {
+      quadro.src = 'about:blank';
+      if (typeof travarRolagem === 'function') travarRolagem(false);
+    });
   }
 
   /* ---------- 5. RECALCULAR AS POSIÇÕES ----------

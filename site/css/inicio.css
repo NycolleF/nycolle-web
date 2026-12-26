@@ -777,6 +777,192 @@
 }
 
 
+/* ---------- 4C. PORTFÓLIO: CARROSSEL 3D ----------
+   Sem JavaScript (ou com "menos movimento"): uma fileira que desliza para o lado.
+   Com JavaScript (classe .carrossel-3d): os projetos ficam em volta de um cilindro.
+   O inicio.js calcula o raio (--raio), o ângulo entre os projetos (--passo) e o giro (--giro) */
+.portfolio { overflow-x: clip; }
+.inicio #trabalhos.portfolio { padding-block: clamp(72px, 9vw, 120px); }
+
+.portfolio-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.portfolio h2 { margin: 0 0 14px; font-size: clamp(2.1rem, 3.6vw + 1rem, 3.8rem); line-height: 1.02; }
+.portfolio-topo p:not(.sobre) { max-width: 54ch; margin: 0; color: var(--creme-suave); }
+.portfolio-topo a { color: var(--framboesa-clara); }
+
+.portfolio-setas { display: none; align-items: center; gap: 14px; }
+.portfolio-3d .portfolio-setas { display: flex; }
+.seta {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1.5px solid rgba(246, 238, 228, 0.45);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--creme-claro);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.seta:hover { background: var(--creme-claro); color: var(--vinho-fundo); border-color: var(--creme-claro); }
+.portfolio-contador { margin: 0; font-size: 0.95rem; color: var(--creme-suave); font-variant-numeric: tabular-nums; }
+.portfolio-contador b { color: var(--creme-claro); }
+
+/* O cartão de cada projeto */
+.projeto {
+  display: grid;
+  gap: 16px;
+  padding: 12px 12px 20px;
+  border: 1px solid rgba(246, 238, 228, 0.12);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)), #2a0a17;
+}
+.projeto-print {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f1ebe3;
+}
+.projeto-barra { display: flex; gap: 6px; padding: 9px 12px; }
+.projeto-barra i { width: 9px; height: 9px; border-radius: 50%; background: #d8cfc4; }
+.projeto-print img { display: block; width: 100%; height: auto; aspect-ratio: 960 / 600; object-fit: cover; }
+.projeto-texto { padding: 0 8px; }
+.projeto .selo-demo { margin: 0 0 10px; }
+.projeto .trabalho-tipo { margin: 0 0 4px; color: var(--framboesa-clara); }
+.projeto h3 { margin: 0 0 8px; font-size: 1.45rem; }
+.projeto-texto > p:not(.selo-demo):not(.trabalho-tipo) { margin: 0 0 18px; font-size: 0.98rem; color: var(--creme-suave); }
+.projeto-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.projeto .link-trabalho { color: var(--creme-claro); }
+
+/* Fileira (sem 3D) */
+.carrossel-trilho {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+}
+.carrossel-trilho .projeto { flex: 0 0 min(84vw, 440px); scroll-snap-align: start; }
+
+/* Cilindro 3D */
+.carrossel-3d {
+  perspective: 2200px;
+  touch-action: pan-y;          /* rolar a página para baixo continua livre; o arraste de lado gira */
+  cursor: grab;
+  user-select: none;
+}
+.carrossel-3d.arrastando { cursor: grabbing; }
+.carrossel-3d .carrossel-trilho {
+  display: block;
+  position: relative;
+  overflow: visible;
+  height: var(--altura, 600px);
+  padding: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--raio) * -1)) rotateY(var(--giro));
+}
+.carrossel-3d .projeto {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--largura);
+  margin-left: calc(var(--largura) / -2);
+  transform: rotateY(calc(var(--i) * var(--passo))) translateZ(var(--raio));
+  backface-visibility: hidden;
+  transition: box-shadow 0.4s, border-color 0.4s;
+}
+.carrossel-3d .projeto img { transition: filter 0.4s; }
+.carrossel-3d .projeto:not(.ativo) img { filter: brightness(0.6) saturate(0.85); }
+.carrossel-3d .projeto:not(.ativo) { cursor: pointer; }
+.carrossel-3d .projeto.ativo {
+  border-color: rgba(255, 179, 207, 0.35);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45);
+}
+.carrossel-3d img { pointer-events: none; -webkit-user-drag: none; }
+
+.carrossel-dica { display: none; margin: 20px 0 0; text-align: center; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--creme-suave); }
+.portfolio-3d .carrossel-dica { display: block; }
+
+/* ----- A janela "Abrir aqui" ----- */
+.janela-site {
+  width: min(1240px, 96vw);
+  height: min(860px, 92vh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #14040a;
+  color: var(--creme-claro);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+}
+.janela-site[open] { display: flex; flex-direction: column; animation: janela-abre 0.35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes janela-abre { from { opacity: 0; transform: translateY(20px) scale(0.98); } }
+.janela-site::backdrop { background: rgba(12, 3, 7, 0.72); backdrop-filter: blur(6px); }
+.janela-site-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 14px 16px 14px 20px;
+  border-bottom: 1px solid rgba(246, 238, 228, 0.1);
+}
+.janela-site-topo .selo-demo { margin: 0; }
+.janela-site-topo h3 { margin: 0; margin-right: auto; font-size: 1.1rem; color: var(--creme-claro); }
+.janela-site-tamanho { display: flex; padding: 3px; border-radius: 999px; background: rgba(246, 238, 228, 0.08); }
+.janela-site-tamanho button {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--creme-suave);
+  font: 600 0.85rem var(--fonte);
+  cursor: pointer;
+}
+.janela-site-tamanho button[aria-pressed="true"] { background: var(--creme-claro); color: var(--vinho-fundo); }
+.janela-site-nova { font-size: 0.9rem; color: var(--framboesa-clara); }
+.janela-site-fechar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(246, 238, 228, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--creme-claro);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.janela-site-fechar:hover { background: var(--creme-claro); color: var(--vinho-fundo); }
+.janela-site-palco { flex: 1; display: flex; justify-content: center; min-height: 0; padding: 14px; }
+.janela-site iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  transition: width 0.4s cubic-bezier(.2, .8, .2, 1);
+}
+.janela-site.modo-celular iframe { width: min(390px, 100%); border-radius: 28px; box-shadow: 0 0 0 8px #0d0b10; }
+
+@media (max-width: 640px) {
+  .janela-site { width: 100vw; height: 100dvh; border-radius: 0; }
+  .janela-site-tamanho { display: none; }   /* no celular, o site já aparece do tamanho de celular */
+  .janela-site-palco { padding: 0; }
+  .janela-site iframe { border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .janela-site[open] { animation: none; }
+}
+
+
 /* ---------- 5. MENOS MOVIMENTO ----------
    Tudo fica parado: as luzes, o chão, os cartões que flutuam */
 @media (prefers-reduced-motion: reduce) {
