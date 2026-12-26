@@ -144,6 +144,51 @@
   <!-- <main> = o conteúdo principal. Só existe um por página -->
   <main>
 
+    <!-- ===================== 1B. ABERTURA CINEMATOGRÁFICA ===================== -->
+    <!-- Um vídeo (feito com IA) que "toca" conforme a pessoa rola a página.
+         Não é um <video>: são 144 fotos (quadros) do vídeo, e o JavaScript desenha
+         no <canvas> a foto que corresponde a quanto a pessoa já rolou.
+         Por isso dá para ir para a frente e para trás, como se a rolagem fosse o "play".
+         A seção é bem alta e o "palco" fica grudado na tela (sticky) enquanto ela passa.
+         Os 3 textos (data-de / data-ate) aparecem em cada terço do vídeo:
+         o rascunho, o notebook e o celular.
+         Sem JavaScript ou com "menos movimento": aparece a última foto, parada, com os textos. -->
+    <section class="cine" aria-label="Do rascunho ao cliente no seu WhatsApp">
+      <!-- Fica aqui, e não no index.js, para o espaço já nascer do tamanho certo (senão o texto "pula") -->
+      <script>
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.style.setProperty('--altura-menu', document.querySelector('.menu').offsetHeight + 'px');
+          document.currentScript.parentElement.classList.add('cine-ativa');
+        }
+      </script>
+      <div class="cine-palco">
+        <!-- A foto de capa: aparece enquanto o canvas não está pronto (e sem JavaScript) -->
+        <!-- <picture>: o celular baixa a versão menor. fetchpriority="high" = baixa antes das outras -->
+        <picture>
+          <source media="(max-width: 760px)" srcset="img/abertura/mobile/f_0001.webp" width="900" height="900">
+          <img class="cine-capa" src="img/abertura/desktop/f_0001.webp" alt="Mesa de trabalho com o rascunho de um site no papel, uma xícara e um notebook" width="1600" height="900" fetchpriority="high">
+        </picture>
+        <canvas class="cine-canvas" aria-hidden="true"></canvas>
+        <div class="cine-veu" aria-hidden="true"></div>
+
+        <div class="cine-momentos">
+          <div class="momento ativo" data-de="0" data-ate="0.3">
+            <p class="sobre">Sites e landing pages</p>
+            <p class="momento-titulo">Sites profissionais para negócios de todo o RS, <em>por R$ 599,00</em>.</p>
+          </div>
+          <!-- O terceiro momento ("o cliente chama no WhatsApp") agora é o próprio topo logo abaixo:
+               o vídeo termina no celular e "derrete" direto no título principal, sem repetir a ideia -->
+          <div class="momento" data-de="0.36" data-ate="0.78">
+            <p class="sobre">Do rascunho ao site</p>
+            <p class="momento-titulo">Eu transformo a sua ideia em um site <em>bonito e rápido</em>.</p>
+          </div>
+        </div>
+
+        <!-- Dica de "role para baixo", que some assim que a pessoa começa a rolar -->
+        <p class="cine-dica" aria-hidden="true">Role para ver <span>↓</span></p>
+      </div>
+    </section>
+
     <!-- ===================== 2. ABERTURA =====================
          Fundo vinho com luzes que andam devagar e o "N" da Nyweb em 3D (Three.js),
          que gira com o mouse e com a rolagem.

@@ -86,7 +86,7 @@
 /* ---------- 3. ABERTURA ----------
    Celular: o "N" em cima, o texto embaixo. Computador: texto à esquerda, "N" à direita.
    O título usa vh no tamanho para caber inteiro na primeira tela, mesmo em notebook baixinho */
-.inicio main > section,
+.inicio main > section:not(.cine),   /* o vídeo de abertura continua de ponta a ponta, como antes */
 .inicio .menu,
 .inicio footer {
   padding-inline: max(20px, (100% - 1240px) / 2);
@@ -110,6 +110,17 @@
   z-index: -1;
   overflow: hidden;
   background: radial-gradient(90% 75% at 72% 42%, #5a1230 0%, #2a0816 48%, #12030a 100%);
+}
+
+/* Logo depois do vídeo de abertura: o creme do fim do vídeo "derrete" no vinho, sem corte */
+.cine + .abertura .abertura-fundo::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 220px;
+  background: linear-gradient(to bottom, var(--cor-fundo) 0%, rgba(251, 247, 242, 0.55) 30%, rgba(251, 247, 242, 0) 100%);
+  pointer-events: none;
 }
 
 .luz {
