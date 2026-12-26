@@ -435,173 +435,281 @@
 .conversa-etapas { margin: 0; padding: 0; list-style: none; }
 .conversa-etapa {
   display: grid;
-  grid-template-columns: 2.6rem 1fr;
-  gap: 12px;
-  padding: 16px 0;
+  grid-template-columns: 3.4rem 1fr;
+  gap: 14px;
+  padding: 20px 0;
   border-bottom: 1px solid var(--cor-borda);
   transition: transform 0.4s cubic-bezier(.2, .8, .2, 1);
 }
 .conversa-etapa:last-child { border-bottom: 0; }
 .etapa-n {
-  font: italic 400 1.7rem/1.1 var(--fonte-enfeite);
+  font: italic 400 2.4rem/1 var(--fonte-enfeite);
   color: var(--cor-texto-suave);
   transition: color 0.3s;
 }
-.conversa-etapa h3 { margin: 0 0 4px; font-size: 1.2rem; transition: color 0.3s; }
+.conversa-etapa h3 { margin: 0 0 6px; font-size: 1.3rem; transition: color 0.3s; }
 .conversa-etapa p { margin: 0; font-size: 0.98rem; color: var(--cor-texto-suave); }
 .conversa-etapa.ativa { transform: translateX(6px); }
 .conversa-etapa.ativa .etapa-n,
 .conversa-etapa.ativa h3 { color: var(--cor-marca); }
 
-/* ----- A cena ----- */
+/* ----- A cena -----
+   Medidas em % da cena (que tem proporção fixa), para tudo ficar no lugar em qualquer tamanho.
+   container-type: os textos lá dentro crescem junto com a cena (unidade cqi) */
 .conversa-cena {
   position: relative;
   justify-self: center;
   width: 100%;
-  max-width: 640px;
+  max-width: 720px;
   aspect-ratio: 1.18;
-  container-type: inline-size;   /* o texto da conversa acompanha o tamanho da cena (unidade cqi) */
+  container-type: inline-size;
 }
 
 /* A conversa: no estado final, pequena no canto de cima */
 .cv-chat {
   position: absolute;
   z-index: 4;
-  left: -6%;
+  left: -4%;
   top: -6%;
-  width: 64%;
-  transform: scale(0.46);
+  width: 60%;
+  transform: scale(0.42);
   transform-origin: top left;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 3cqi;
   background: #efeae2;
-  box-shadow: 0 24px 50px rgba(35, 32, 43, 0.18);
+  box-shadow: 0 2cqi 6cqi rgba(35, 32, 43, 0.16);
 }
 .cv-chat-topo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  background: var(--cor-whats-escura);
+  gap: 2cqi;
+  padding: 2.2cqi 3cqi;
+  background: #075e3a;
   color: #fff;
+  font-size: 2.6cqi;
   line-height: 1.2;
 }
-.cv-chat-topo small { display: block; font-size: 0.75rem; opacity: 0.8; }
+.cv-chat-topo small { display: block; font-size: 0.78em; opacity: 0.8; }
 .cv-avatar {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 6.5cqi;
+  height: 6.5cqi;
   border-radius: 50%;
   background: #f3c9a0;
   color: #5a2d0c;
-  font-size: 0.8rem;
+  font-size: 2.2cqi;
   font-weight: 800;
 }
-.cv-chat-corpo { display: grid; gap: clamp(6px, 1.6cqi, 10px); padding: clamp(10px, 2.6cqi, 16px); }
+.cv-chat-corpo {
+  position: relative;
+  display: grid;
+  gap: 1.6cqi;
+  min-height: 46cqi;
+  padding: 3cqi 3cqi 9cqi;
+  align-content: start;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.035) 2px, transparent 3px) 0 0 / 7cqi 7cqi,
+    #efeae2;
+}
 .cv-msg {
   max-width: 84%;
   margin: 0;
-  padding: 9px 12px;
-  border-radius: 12px 12px 12px 4px;
+  padding: 1.6cqi 2.2cqi 1.2cqi;
+  border-radius: 2cqi 2cqi 2cqi 0.6cqi;
   background: #fff;
-  font-size: clamp(0.68rem, 2.5cqi, 0.95rem);
+  font-size: 2.5cqi;
   line-height: 1.4;
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
 }
-.cv-msg-eu { justify-self: end; border-radius: 12px 12px 4px 12px; background: #d9fdd3; }
+.cv-msg time { display: block; margin-top: 0.4cqi; text-align: right; font-size: 0.72em; color: #8a8a8a; }
+.cv-msg time b { color: #34b7f1; letter-spacing: -0.2em; }
+.cv-msg-eu { justify-self: end; border-radius: 2cqi 2cqi 0.6cqi 2cqi; background: #d9fdd3; }
 
-/* O esboço: linhas a lápis num papel. stroke-dasharray 1 + pathLength 1 = o traço inteiro;
-   o inicio.js anima o stroke-dashoffset de 1 (nada desenhado) a 0 (tudo desenhado) */
-.cv-esboco {
+/* "digitando…": três bolinhas que pulam */
+.cv-digitando {
   position: absolute;
-  z-index: 1;
-  left: 5%;
-  top: 9.5%;
-  width: 78%;
+  left: 3cqi;
+  bottom: 2.6cqi;
+  display: flex;
+  gap: 0.8cqi;
+  padding: 1.8cqi 2.2cqi;
+  border-radius: 2cqi;
+  background: #fff;
   opacity: 0;
-  border-radius: 8px;
-  background:
-    radial-gradient(circle, rgba(93, 88, 102, 0.18) 1px, transparent 1.5px) 0 0 / 18px 18px,
-    #fffdf9;
-  box-shadow: 0 18px 40px rgba(35, 32, 43, 0.12);
-  stroke: #5d5866;
-  stroke-width: 2.2;
 }
-.cv-esboco path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.cv-digitando i { width: 1.2cqi; height: 1.2cqi; border-radius: 50%; background: #9a9a9a; animation: pula 1s ease-in-out infinite; }
+.cv-digitando i:nth-child(2) { animation-delay: 0.15s; }
+.cv-digitando i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pula { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-0.8cqi); } }
 
-/* O notebook. container-type: as letras do site lá dentro crescem junto com a tela (unidade cqi) */
-.cv-notebook {
+/* A janela do navegador */
+.cv-janela {
   position: absolute;
   z-index: 2;
-  left: 1%;
-  top: 7%;
-  width: 86%;
-  container-type: inline-size;
-}
-.cv-tela {
-  aspect-ratio: 16 / 10;
-  padding: 2.2cqi 2.2cqi 0;
-  border-radius: 2.4cqi 2.4cqi 0 0;
-  background: #0d0b10;
-  box-shadow: 0 30px 60px rgba(35, 32, 43, 0.22);
-}
-.cv-base {
-  height: 3cqi;
-  margin: 0 -5%;
-  border-radius: 0 0 2cqi 2cqi;
-  background: linear-gradient(#e2ddd6, #a9a39b);
-}
-.cv-site {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  left: 6%;
+  top: 23%;
+  width: 80%;
   overflow: hidden;
-  border-radius: 1cqi 1cqi 0 0;
+  border-radius: 2cqi;
+  background: #fffdf9;
+  box-shadow: 0 0 0 1px rgba(35, 32, 43, 0.08), 0 3cqi 8cqi rgba(35, 32, 43, 0.14);
+}
+.cv-janela-barra {
+  display: flex;
+  align-items: center;
+  gap: 1cqi;
+  padding: 1.6cqi 2cqi;
+  background: #f1ebe3;
+  border-bottom: 1px solid #e6ddd2;
+}
+.cv-janela-barra i { width: 1.4cqi; height: 1.4cqi; border-radius: 50%; background: #d8cfc4; }
+.cv-janela-barra span {
+  margin: 0 auto;
+  padding: 0.5cqi 3cqi;
+  border-radius: 999px;
+  background: #fffdf9;
+  font-size: 1.7cqi;
+  color: #8a7f74;
+}
+.cv-janela-corpo {
+  position: relative;
+  aspect-ratio: 1000 / 600;
+  background: radial-gradient(circle, rgba(93, 88, 102, 0.16) 1px, transparent 1.4px) 0 0 / 2.4cqi 2.4cqi, #fffdf9;
+}
+
+/* O esboço a lápis. stroke-dasharray 1 + pathLength 1 = o traço inteiro;
+   o inicio.js anima o stroke-dashoffset de 1 (nada) a 0 (tudo desenhado) */
+.cv-esboco,
+.cv-setas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cv-esboco { stroke: #6b6474; stroke-width: 3.2; }
+.cv-esboco path,
+.cv-setas path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+/* O site pronto, por cima do esboço: cada parte no mesmo lugar do seu traço.
+   No estado final ele cobre o esboço; o inicio.js revela ele da esquerda para a direita */
+.cv-site {
+  position: absolute;
+  inset: 0;
   background: #fbf3e8;
   color: #2b1a10;
 }
-.cv-site-menu { display: flex; justify-content: space-between; align-items: center; padding: 2.4cqi 4cqi; }
-.cv-site-menu b { font: 800 2.6cqi var(--fonte-titulo); color: #7a3e12; }
-.cv-site-menu span { font-size: 1.5cqi; color: #8a7565; }
-.cv-site-hero {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 3cqi;
+.cv-site > * { position: absolute; margin: 0; }
+.cv-s-logo { left: 6%; top: 5.5%; font: 800 2.5cqi var(--fonte-titulo); color: #7a3e12; }
+.cv-s-links { right: 6%; top: 6.4%; font-size: 1.45cqi; color: #8a7565; }
+.cv-s-sobre { left: 6%; top: 18%; font-size: 1.4cqi; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #c4661f; }
+.cv-s-titulo { left: 6%; top: 24%; width: 50%; font: 800 4.3cqi/1.02 var(--fonte-titulo); letter-spacing: -0.03em; }
+.cv-s-titulo em, .cv-celular-tela em { font: italic 400 1.1em var(--fonte-enfeite); color: #c4661f; }
+.cv-s-botao {
+  display: inline-flex;
   align-items: center;
-  padding: 0 4cqi;
-}
-.cv-site-hero small { font-size: 1.5cqi; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #c4661f; }
-.cv-site-titulo { margin: 0.6cqi 0 2.2cqi; font: 800 5.4cqi/1 var(--fonte-titulo); letter-spacing: -0.03em; }
-.cv-site-titulo em, .cv-celular-tela em { font: italic 400 1.1em var(--fonte-enfeite); color: #c4661f; }
-.cv-site-hero img { width: 100%; aspect-ratio: 1.15; object-fit: cover; border-radius: 2cqi; }
-.cv-site-botao {
-  display: inline-block;
-  padding: 0.65em 1.1em;
+  justify-content: center;
+  padding: 0.7em 1.2em;
   border-radius: 999px;
   background: var(--cor-whats);
   color: #fff;
-  font-size: 1.7cqi;
+  font-size: 1.6cqi;
   font-weight: 700;
   white-space: nowrap;
 }
-.cv-site-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqi; padding: 2.4cqi 4cqi 3cqi; }
-.cv-site-cards span { display: grid; gap: 0.4cqi; padding: 1.6cqi 2cqi; border-radius: 1.6cqi; background: #fff; font-size: 1.5cqi; color: #8a7565; }
-.cv-site-cards b { font-size: 1.8cqi; color: #2b1a10; }
+.cv-site .cv-s-botao { left: 6%; top: 48.3%; height: 9.3%; width: 30%; padding: 0; }
+.cv-s-foto { left: 59%; top: 18.3%; width: 35%; height: 43.3%; object-fit: cover; border-radius: 1.4cqi; }
+.cv-s-card {
+  top: 71.7%;
+  width: 26%;
+  height: 20%;
+  display: grid;
+  align-content: center;
+  gap: 0.4cqi;
+  padding: 0 2cqi;
+  border-radius: 1.4cqi;
+  background: #fff;
+  font-size: 1.4cqi;
+  color: #8a7565;
+}
+.cv-s-card b { font-size: 1.75cqi; color: #2b1a10; }
+.cv-s-card-1 { left: 6%; }
+.cv-s-card-2 { left: 37%; }
+.cv-s-card-3 { left: 68%; }
 
-/* O celular, na frente do notebook */
-.cv-celular {
+/* Anotações à mão: letra cursiva (Instrument Serif itálico) e setas na cor da marca */
+.cv-setas { z-index: 3; stroke: var(--cor-marca); stroke-width: 3; opacity: 0; pointer-events: none; }
+.cv-nota {
   position: absolute;
   z-index: 3;
-  right: 1%;
-  bottom: 3%;
-  width: 25%;
+  margin: 0;
+  font: italic 400 3.6cqi/1 var(--fonte-enfeite);
+  color: var(--cor-marca);
+  white-space: nowrap;
+  opacity: 0;
+}
+.cv-nota-1 { left: 44%; top: 4%; rotate: -3deg; }
+.cv-nota-2 { left: 8%; top: 89%; rotate: 2deg; }
+
+/* Amostra de cores, como as de loja de tinta, e o cartão da fonte. A "fita" é o ::before */
+.cv-amostra,
+.cv-tipo {
+  position: absolute;
+  z-index: 5;
+  background: #fff;
+  box-shadow: 0 1.4cqi 3cqi rgba(35, 32, 43, 0.14);
+}
+.cv-amostra::before,
+.cv-tipo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -1.6cqi;
+  width: 9cqi;
+  height: 3cqi;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: rgba(243, 226, 200, 0.75);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.cv-amostra {
+  right: -2%;
+  top: 6%;
+  display: grid;
+  width: 15%;
+  padding: 1cqi 1cqi 2.4cqi;
+  rotate: 6deg;
+}
+.cv-amostra span {
+  display: flex;
+  align-items: flex-end;
+  height: 5.6cqi;
+  padding: 0.6cqi 0.8cqi;
+  background: var(--c);
+  color: #fff;
+  font: 600 1.25cqi ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+.cv-amostra .cv-claro { color: #8a7565; box-shadow: inset 0 0 0 1px #eadfce; }
+.cv-tipo {
+  left: -9%;
+  top: 66%;
+  display: grid;
+  gap: 0.4cqi;
+  padding: 2.4cqi 2.8cqi 2.2cqi;
+  rotate: -5deg;
+}
+.cv-tipo b { font: 800 7cqi/1 var(--fonte-titulo); letter-spacing: -0.03em; }
+.cv-tipo span { font-size: 1.5cqi; color: var(--cor-texto-suave); }
+.cv-tipo em { font: italic 400 2cqi var(--fonte-enfeite); color: var(--cor-marca); }
+
+/* O celular, na frente da janela */
+.cv-celular {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  bottom: 0;
+  width: 23%;
   aspect-ratio: 9 / 18.5;
   padding: 3.2%;
   border-radius: 15% / 7.3%;
   background: #0d0b10;
-  box-shadow: 0 24px 50px rgba(35, 32, 43, 0.28), inset 0 0 0 2px #3d3744;
+  box-shadow: 0 3cqi 6cqi rgba(35, 32, 43, 0.28), inset 0 0 0 2px #3d3744;
   container-type: inline-size;
 }
 .cv-celular-tela {
@@ -618,38 +726,16 @@
 .cv-celular-tela b { font: 800 8.5cqi var(--fonte-titulo); color: #7a3e12; }
 .cv-celular-tela img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6cqi; }
 .cv-celular-tela p { margin: 0; font: 800 10cqi/1 var(--fonte-titulo); letter-spacing: -0.03em; }
-.cv-celular-tela .cv-site-botao { margin-top: auto; font-size: 6.5cqi; text-align: center; }
+.cv-celular-tela .cv-s-botao { margin-top: auto; font-size: 6.5cqi; }
 
-/* Cartões flutuando. O balanço usa "translate" (e não "transform"),
-   para não brigar com a animação do GSAP, que mexe no transform */
-.cv-cartao {
+/* O cursor que clica no botão no fim. No estado final, em cima do botão do site */
+.cv-cursor {
   position: absolute;
-  z-index: 5;
-  display: grid;
-  gap: 4px;
-  padding: 10px 13px 12px;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 14px 34px rgba(35, 32, 43, 0.16);
-  animation: balanca 6s ease-in-out infinite;
-}
-.cv-cartao small { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cor-texto-suave); }
-.cv-paleta { right: -3%; top: 0; }
-.cv-paleta span { display: flex; gap: 6px; }
-.cv-paleta i { width: 22px; height: 22px; border-radius: 50%; }
-.cv-paleta i:nth-child(1) { background: #7a3e12; }
-.cv-paleta i:nth-child(2) { background: #c4661f; }
-.cv-paleta i:nth-child(3) { background: #fbf3e8; box-shadow: inset 0 0 0 1px #e0d4c4; }
-.cv-paleta i:nth-child(4) { background: #2b1a10; }
-.cv-fonte { left: -4%; bottom: 16%; animation-delay: -2s; }
-.cv-fonte b { font: 800 1.9rem/1 var(--fonte-titulo); }
-.cv-fonte span { font-size: 0.72rem; color: var(--cor-texto-suave); }
-.cv-botao { left: 34%; bottom: -3%; animation-delay: -4s; }
-.cv-botao .cv-site-botao { font-size: 0.78rem; }
-
-@keyframes balanca {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -9px; }
+  z-index: 6;
+  left: 25%;
+  top: 56%;
+  width: 4.4%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
 }
 
 /* ----- Computador: texto à esquerda, cena à direita, tudo numa tela ----- */
@@ -657,8 +743,8 @@
   .inicio #como-funciona.conversa { padding-block: 0; }
   .cv-chat { left: -10%; top: -19%; }   /* no computador, a conversa pequena fica acima do notebook */   /* o id vence a regra antiga do index.css */
   .conversa-palco {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 64px;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 72px;
     min-height: 100vh;
     min-height: 100svh;
     padding-block: 110px 70px;
@@ -682,15 +768,12 @@
   .conversa-movel .conversa-cena { order: 1; }
   .conversa-movel .conversa-etapas-caixa { order: 2; margin-top: 24px; }
   .conversa-movel .conversa-etapa { min-height: 46svh; align-content: start; }
-  /* Cartões menores e dentro da cena (scale = propriedade separada do transform que o GSAP usa) */
-  .cv-cartao { scale: 0.72; }
-  .cv-paleta { right: 0; top: 2%; transform-origin: top right; }
-  .cv-fonte { left: 0; bottom: 22%; transform-origin: bottom left; }
-  .cv-botao { left: 30%; bottom: -2%; }
+  .cv-amostra { right: 0; }
+  .cv-tipo { left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cv-cartao { animation: none; }
+  .cv-digitando i { animation: none; }
 }
 
 

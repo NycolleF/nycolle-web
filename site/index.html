@@ -256,61 +256,82 @@
           </div>
         </div>
 
-        <!-- A cena (ilustração, aria-hidden). Três camadas no mesmo lugar: conversa, esboço, site pronto -->
+        <!-- A cena (ilustração, aria-hidden). Tudo acontece no mesmo lugar:
+             a conversa, o esboço a lápis dentro da janela do navegador, as anotações,
+             e o site "pintado" por cima do esboço -->
         <div class="conversa-cena" aria-hidden="true">
           <!-- 1. A conversa no WhatsApp -->
           <div class="cv-chat">
             <div class="cv-chat-topo"><span class="cv-avatar">FV</span><div><b>Forno da Vila</b><small>online</small></div></div>
             <div class="cv-chat-corpo">
-              <p class="cv-msg cv-msg-1">Oi, Nycolle! Tenho uma padaria e queria um site para receber encomendas 🥖</p>
-              <p class="cv-msg cv-msg-2">Dá para mostrar os pães com preço e um botão pro WhatsApp?</p>
-              <p class="cv-msg cv-msg-eu cv-msg-3">Dá sim! Me manda o nome e umas fotos que eu já começo ✨</p>
+              <p class="cv-msg cv-msg-1">Oi, Nycolle! Tenho uma padaria e queria um site para receber encomendas 🥖<time>09:12</time></p>
+              <p class="cv-msg cv-msg-2">Dá para mostrar os pães com preço e um botão pro WhatsApp?<time>09:12</time></p>
+              <p class="cv-msg cv-msg-eu cv-msg-3">Dá sim! Me manda o nome e umas fotos que eu já começo ✨<time>09:14 <b>✓✓</b></time></p>
+              <span class="cv-digitando"><i></i><i></i><i></i></span>
             </div>
           </div>
 
-          <!-- 2. O esboço: um desenho de linhas que se desenha sozinho (stroke-dashoffset) -->
-          <svg class="cv-esboco" viewBox="0 0 560 380" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path pathLength="1" d="M14 18h532v344H14z"/>
-            <path pathLength="1" d="M14 46h532"/>
-            <path pathLength="1" d="M30 32h4M42 32h4M54 32h4"/>
-            <path pathLength="1" d="M40 74h90M430 74h40M486 74h40"/>
-            <path pathLength="1" d="M40 118h210M40 142h170M40 178h120"/>
-            <path pathLength="1" d="M40 206h150a14 14 0 0 1 0 28H40a14 14 0 0 1 0-28z"/>
-            <path pathLength="1" d="M300 100h220v150H300zM300 100l220 150M520 100L300 250"/>
-            <path pathLength="1" d="M40 280h140v60H40zM210 280h140v60H210zM380 280h140v60H380z"/>
-          </svg>
-
-          <!-- 3. O site pronto no notebook e no celular -->
-          <div class="cv-notebook">
-            <div class="cv-tela">
+          <!-- 2 e 3. A janela do navegador: o esboço e o site no mesmo lugar -->
+          <div class="cv-janela">
+            <div class="cv-janela-barra"><i></i><i></i><i></i><span>fornodavila.com.br</span></div>
+            <div class="cv-janela-corpo">
+              <svg class="cv-esboco" viewBox="0 0 1000 600" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="1" d="M60 52c40-2 110 1 160-1"/>
+                <path pathLength="1" d="M700 52h60M790 53h60M880 51h60"/>
+                <path pathLength="1" d="M60 122c50 1 110-1 150 0"/>
+                <path pathLength="1" d="M60 178c140-3 300 2 460-1M60 238c120 2 250-2 380 1"/>
+                <path pathLength="1" d="M88 290h244c16 0 28 12 28 28s-12 28-28 28H88c-16 0-28-12-28-28s12-28 28-28z"/>
+                <path pathLength="1" d="M590 110c120-1 230 1 350 0 1 90-1 170 0 260-120 1-230-1-350 0-1-90 1-170 0-260z"/>
+                <path pathLength="1" d="M594 114l342 252M936 114L594 366"/>
+                <path pathLength="1" d="M60 430h260v120H60zM370 431h260v119H370zM680 430h260v120H680z"/>
+              </svg>
               <div class="cv-site">
-                <div class="cv-site-menu"><b>Forno da Vila</b><span>Pães · Doces · Encomendas</span></div>
-                <div class="cv-site-hero">
-                  <div>
-                    <small>Padaria artesanal</small>
-                    <p class="cv-site-titulo">Pão quentinho <em>todo dia</em></p>
-                    <span class="cv-site-botao">💬 Encomendar pelo WhatsApp</span>
-                  </div>
-                  <img src="img/montagem/padaria.webp" alt="" width="640" height="640" loading="lazy">
-                </div>
-                <div class="cv-site-cards"><span><b>Pão francês</b>R$ 18/kg</span><span><b>Cuca de uva</b>R$ 32</span><span><b>Bolo de festa</b>R$ 90</span></div>
+                <b class="cv-s-logo">Forno da Vila</b>
+                <span class="cv-s-links">Pães · Doces · Encomendas</span>
+                <small class="cv-s-sobre">Padaria artesanal · Rio Grande</small>
+                <p class="cv-s-titulo">Pão quentinho,<br><em>todo dia</em></p>
+                <span class="cv-s-botao">💬 Encomendar pelo WhatsApp</span>
+                <img class="cv-s-foto" src="img/montagem/padaria.webp" alt="" width="640" height="640" loading="lazy">
+                <span class="cv-s-card cv-s-card-1"><b>Pão francês</b>R$ 18/kg</span>
+                <span class="cv-s-card cv-s-card-2"><b>Cuca de uva</b>R$ 32</span>
+                <span class="cv-s-card cv-s-card-3"><b>Bolo de festa</b>R$ 90</span>
               </div>
             </div>
-            <div class="cv-base"></div>
           </div>
+
+          <!-- Anotações à mão por cima do esboço -->
+          <svg class="cv-setas" viewBox="0 0 1180 1000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path pathLength="1" d="M575 88c85-4 180 50 190 225"/>
+            <path pathLength="1" d="M748 290l17 24 15-26"/>
+            <path pathLength="1" d="M250 885c-12-90-4-180 22-262"/>
+            <path pathLength="1" d="M254 642l18-20 8 27"/>
+          </svg>
+          <p class="cv-nota cv-nota-1">foto que dá fome</p>
+          <p class="cv-nota cv-nota-2">botão direto pro WhatsApp</p>
+
+          <!-- Amostra de cores e cartão da fonte, presos com fita -->
+          <div class="cv-amostra">
+            <span style="--c:#7a3e12">#7A3E12</span>
+            <span style="--c:#c4661f">#C4661F</span>
+            <span style="--c:#fbf3e8" class="cv-claro">#FBF3E8</span>
+            <span style="--c:#2b1a10">#2B1A10</span>
+          </div>
+          <div class="cv-tipo">
+            <b>Aa</b>
+            <span>Bricolage Grotesque</span>
+            <em>Instrument Serif</em>
+          </div>
+
+          <!-- O celular, e o cursor que clica no botão do WhatsApp no fim -->
           <div class="cv-celular">
             <div class="cv-celular-tela">
               <b>Forno da Vila</b>
               <img src="img/montagem/padaria.webp" alt="" width="640" height="640" loading="lazy">
-              <p>Pão quentinho <em>todo dia</em></p>
-              <span class="cv-site-botao">💬 Encomendar</span>
+              <p>Pão quentinho, <em>todo dia</em></p>
+              <span class="cv-s-botao">💬 Encomendar</span>
             </div>
           </div>
-
-          <!-- Cartões flutuando: paleta, fonte e botão -->
-          <div class="cv-cartao cv-paleta"><small>Paleta</small><span><i></i><i></i><i></i><i></i></span></div>
-          <div class="cv-cartao cv-fonte"><small>Fonte</small><b>Aa</b><span>Bricolage</span></div>
-          <div class="cv-cartao cv-botao"><small>Botão</small><span class="cv-site-botao">💬 Encomendar</span></div>
+          <svg class="cv-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#23202b" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
         </div>
       </div>
     </section>

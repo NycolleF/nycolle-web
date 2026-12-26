@@ -12,6 +12,10 @@
   const celular = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
   const temGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
   if (temGsap) gsap.registerPlugin(ScrollTrigger);
+  // Ao recarregar, o navegador "devolve" a rolagem de antes depois que as medidas da seção fixa
+  // já foram feitas, e a cena fica fora do lugar. Na página inicial, recarregar sempre volta ao topo
+  // (clearScrollMemory é o jeito do próprio ScrollTrigger: ele mesmo mexe nessa configuração)
+  if (temGsap) ScrollTrigger.clearScrollMemory('manual');
 
 
   /* ---------- 1. MENU CLARO SOBRE SEÇÕES ESCURAS ----------
@@ -159,24 +163,39 @@
     marcar(0);
     progresso(0);
 
-    // Onde a conversa pequena termina (o mesmo lugar que o CSS usa): acima do notebook no computador
     const largo = window.matchMedia('(min-width: 900px)').matches;
-    const chatFim = largo ? { left: '-10%', top: '-19%' } : { left: '-6%', top: '-6%' };
+    const todos = function (s) { return conversa.querySelectorAll(s); };
+    const digitando = q('.cv-digitando');
+
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
-    // Etapa 1: a conversa grande no meio e as mensagens chegando
-    tl.from(q('.cv-msg-1'), { opacity: 0, y: 16, duration: 0.2 }, 0.1)
-      .from(q('.cv-msg-2'), { opacity: 0, y: 16, duration: 0.2 }, 0.35)
-      .from(q('.cv-msg-3'), { opacity: 0, y: 16, duration: 0.2 }, 0.6)
-    // Etapa 2: a conversa encolhe para o canto, o esboço se desenha, os cartões chegam
-      .fromTo(q('.cv-chat'), { left: '18%', top: '8%', scale: 1 }, { left: chatFim.left, top: chatFim.top, scale: 0.46, duration: 0.35 }, 1)
-      .fromTo(q('.cv-esboco'), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.05)
-      .fromTo(conversa.querySelectorAll('.cv-esboco path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.25, stagger: 0.07, ease: 'none' }, 1.1)
-      .from(conversa.querySelectorAll('.cv-cartao'), { opacity: 0, scale: 0.6, y: 30, duration: 0.25, stagger: 0.1 }, 1.5)
-    // Etapa 3: o esboço vira o site pronto, e o celular entra
-      .to(q('.cv-esboco'), { opacity: 0, scale: 0.97, duration: 0.2 }, 2.05)
-      .from(q('.cv-notebook'), { opacity: 0, y: 50, duration: 0.35 }, 2)
-      .from(q('.cv-celular'), { opacity: 0, x: 60, rotation: 8, duration: 0.3 }, 2.3)
-      .to({}, { duration: 0.4 }, 2.6);   // uma pausa no fim, com o site pronto na tela
+    // Etapa 1: a conversa grande no meio; "digitando…" antes de cada mensagem
+    tl.fromTo(q('.cv-chat'), { left: '20%', top: '8%', scale: 1 }, { left: '20%', top: '8%', scale: 1, duration: 0.01 }, 0)
+      .fromTo(digitando, { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.02)
+      .to(digitando, { opacity: 0, duration: 0.05 }, 0.14)
+      .from(q('.cv-msg-1'), { opacity: 0, y: 14, duration: 0.15 }, 0.15)
+      .to(digitando, { opacity: 1, duration: 0.05 }, 0.27)
+      .to(digitando, { opacity: 0, duration: 0.05 }, 0.39)
+      .from(q('.cv-msg-2'), { opacity: 0, y: 14, duration: 0.15 }, 0.4)
+      .to(digitando, { opacity: 1, duration: 0.05 }, 0.52)
+      .to(digitando, { opacity: 0, duration: 0.05 }, 0.64)
+      .from(q('.cv-msg-3'), { opacity: 0, y: 14, duration: 0.15 }, 0.65)
+    // Etapa 2: a conversa vai para o canto, a janela abre, o esboço e as anotações se desenham
+      .to(q('.cv-chat'), { left: '-4%', top: '-6%', scale: 0.42, duration: 0.3 }, 1)
+      .from(q('.cv-janela'), { opacity: 0, y: 30, duration: 0.25 }, 1.05)
+      .fromTo(q('.cv-site'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', duration: 0.01 }, 1)
+      .fromTo(todos('.cv-esboco path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.18, stagger: 0.06, ease: 'none' }, 1.15)
+      .fromTo(q('.cv-setas'), { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.55)
+      .fromTo(todos('.cv-setas path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.12, stagger: 0.08, ease: 'none' }, 1.55)
+      .fromTo(todos('.cv-nota'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.15, stagger: 0.12 }, 1.6)
+      .from(q('.cv-amostra'), { opacity: 0, y: -30, rotation: -10, duration: 0.22 }, 1.6)
+      .from(q('.cv-tipo'), { opacity: 0, y: 30, rotation: 8, duration: 0.22 }, 1.72)
+    // Etapa 3: as anotações saem, o site é "pintado" por cima do esboço, o celular entra e o cursor clica
+      .to(todos('.cv-nota, .cv-setas'), { opacity: 0, duration: 0.12 }, 2)
+      .to(q('.cv-site'), { clipPath: 'inset(0 0% 0 0)', duration: 0.4, ease: 'power1.inOut' }, 2.05)
+      .from(q('.cv-celular'), { opacity: 0, x: 50, rotation: 6, duration: 0.28 }, 2.35)
+      .from(q('.cv-cursor'), { opacity: 0, x: 120, y: 90, duration: 0.25 }, 2.5)
+      .to(q('.cv-site .cv-s-botao'), { scale: 0.94, duration: 0.05, yoyo: true, repeat: 1 }, 2.76)
+      .to({}, { duration: 0.3 }, 2.7);   // uma pausa no fim, com o site pronto na tela
 
     if (largo) {
       ScrollTrigger.create({
