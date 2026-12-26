@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!-- SIMULADOR DE SITE (sounyweb.com.br/simulador/)
+     A pessoa digita o nome da empresa, escolhe ramo e cores e vê a prévia do site na hora.
+     Tudo acontece no navegador: nada é enviado para servidor.
+     Arquivos desta pasta:
+       index.html     -> a estrutura (este arquivo)
+       simulador.css  -> o visual
+       ramos.js       -> os textos, fotos e cores de cada ramo
+       simulador.js   -> a lógica (o que acontece quando a pessoa digita ou clica)
+     Fotos: Pexels, licença livre para uso comercial (lista em img/CREDITOS.txt) -->
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Se o JavaScript carregar, a classe vira "js" (usada para esconder o aviso de "precisa de JavaScript") -->
+  <script>document.documentElement.classList.replace('sem-js', 'js');</script>
+
+  <!-- SEO: título (até 60 caracteres) e descrição (entre 140 e 160) -->
+  <title>Simulador de Site Grátis para sua Empresa | Nyweb</title>
+  <meta name="description" content="Veja agora como fica o site da sua empresa: digite o nome, escolha o ramo e as cores e confira a prévia no celular e no computador. Grátis e sem cadastro.">
+  <link rel="canonical" href="https://sounyweb.com.br/simulador/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#151116">
+
+  <!-- Open Graph: a prévia que aparece quando o link é colado no WhatsApp ou Instagram -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Nyweb">
+  <meta property="og:url" content="https://sounyweb.com.br/simulador/">
+  <meta property="og:title" content="Simulador de Site Grátis para sua Empresa | Nyweb">
+  <meta property="og:description" content="Veja agora como fica o site da sua empresa: digite o nome, escolha o ramo e as cores e confira a prévia no celular e no computador. Grátis e sem cadastro.">
+  <meta property="og:image" content="https://sounyweb.com.br/img/compartilhar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fontes: Bricolage e Instrument Serif (as da Nyweb) + Fraunces e Inter (as do site de exemplo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap"></noscript>
+
+  <!-- A foto da abertura começa a baixar logo, porque é a primeira coisa que aparece na prévia -->
+  <link rel="preload" as="image" href="img/abertura.webp" type="image/webp">
+
+  <link rel="stylesheet" href="../css/cookies.css">
+  <link rel="stylesheet" href="simulador.css">
+  <!-- defer: os scripts rodam só depois que o HTML inteiro foi lido.
+       ramos.js vem antes porque o simulador.js usa a lista que ele cria -->
+  <script src="ramos.js" defer></script>
+  <script src="simulador.js" defer></script>
+  <script src="../js/cookies.js" defer></script>
+</head>
+<body>
+
+  <!-- ===================== MENU DA NYWEB ===================== -->
+  <header class="menu">
+    <a href="../" class="marca">Nyweb<span>.</span></a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="../modelos.html">Modelos</a></li>
+        <li><a href="../pacotes.html">Pacotes</a></li>
+        <li><a href="../como-funciona.html">Como funciona</a></li>
+        <li><a href="../contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="topo">
+
+    <!-- ===================== ABERTURA DO SIMULADOR ===================== -->
+    <section class="intro">
+      <p class="selo"><span class="ponto" aria-hidden="true"></span> Simulador grátis · leva 1 minuto</p>
+      <!-- O ÚNICO h1 da página (regra de SEO) -->
+      <h1>Veja agora como fica <em>o site da sua empresa</em></h1>
+      <p class="intro-texto">Digite o nome do seu negócio, escolha as cores e veja a prévia se montar na hora, no celular e no computador.</p>
+    </section>
+
+    <!-- Aviso para quem está sem JavaScript: o simulador precisa dele -->
+    <p class="sem-js-aviso">Para usar o simulador, ative o JavaScript do navegador, ou <a href="https://wa.me/5553991250329">fale com a Nycolle no WhatsApp</a>.</p>
+
+    <!-- ===================== O ESTÚDIO: formulário + prévia ===================== -->
+    <div class="estudio">
+
+      <!-- FORMULÁRIO. novalidate: as mensagens de erro são nossas, em português e mais gentis.
+           Nada daqui é enviado para servidor: o JavaScript só lê os campos. -->
+      <form class="painel" id="painel" novalidate>
+
+        <!-- PASSO 1 -->
+        <fieldset class="passo">
+          <legend><span class="num" aria-hidden="true">01</span> Seu negócio</legend>
+          <div class="campo">
+            <label for="f-nome">Nome da empresa</label>
+            <!-- maxlength: limita o tamanho para o título não quebrar a prévia -->
+            <input id="f-nome" name="nome" type="text" maxlength="40" autocomplete="organization" placeholder="Ex.: Atelier Carvalho" required aria-describedby="erro-nome">
+            <p class="erro" id="erro-nome" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="f-cidade">Cidade</label>
+            <input id="f-cidade" name="cidade" type="text" maxlength="40" autocomplete="address-level2" placeholder="Ex.: Pelotas">
+          </div>
+          <!-- Opcionais: lado a lado, aparecem no contato da prévia.
+               inputmode="tel" abre o teclado de números no celular -->
+          <div class="campos-duplos">
+            <div class="campo">
+              <label for="f-whats">WhatsApp <small>(opcional)</small></label>
+              <input id="f-whats" name="whats" type="text" inputmode="tel" maxlength="16" placeholder="(53) 99999-9999">
+            </div>
+            <div class="campo">
+              <label for="f-insta">Instagram <small>(opcional)</small></label>
+              <input id="f-insta" name="insta" type="text" maxlength="31" autocapitalize="none" spellcheck="false" placeholder="@suaempresa">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- PASSO 2: os botões dos ramos são criados pelo simulador.js a partir do ramos.js -->
+        <fieldset class="passo">
+          <legend><span class="num" aria-hidden="true">02</span> Ramo</legend>
+          <div class="opcoes-ramo" id="lista-ramos"></div>
+          <p class="dica">Mais ramos em breve. O seu não está aqui? <a href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle!%20Usei%20o%20simulador%20e%20queria%20um%20site%20para%20o%20meu%20ramo." target="_blank" rel="noopener">Me chama no WhatsApp</a>.</p>
+        </fieldset>
+
+        <!-- PASSO 3 -->
+        <fieldset class="passo">
+          <legend><span class="num" aria-hidden="true">03</span> Cores</legend>
+          <div class="opcoes-cor" id="lista-paletas"></div>
+          <!-- Cor própria: dois seletores de cor nativos do navegador -->
+          <div class="cor-propria">
+            <label class="seletor">
+              <input type="color" id="f-cor1" value="#2f241d">
+              <span>Cor principal</span>
+            </label>
+            <label class="seletor">
+              <input type="color" id="f-cor2" value="#c89b6d">
+              <span>Cor de destaque</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- PASSO 4 -->
+        <fieldset class="passo">
+          <legend><span class="num" aria-hidden="true">04</span> Logo e foto <small>(opcional)</small></legend>
+          <div class="envios">
+            <div class="envio">
+              <!-- accept="image/*": o celular já abre a galeria de fotos -->
+              <input type="file" id="f-logo" accept="image/*" class="visualmente-oculto">
+              <label for="f-logo" class="caixa-envio" id="caixa-logo">
+                <span class="caixa-icone" aria-hidden="true">＋</span>
+                <span class="caixa-texto">Enviar logo</span>
+              </label>
+              <button type="button" class="remover" data-remover="logo" hidden>Remover logo</button>
+            </div>
+            <div class="envio">
+              <input type="file" id="f-foto" accept="image/*" class="visualmente-oculto">
+              <label for="f-foto" class="caixa-envio" id="caixa-foto">
+                <span class="caixa-icone" aria-hidden="true">＋</span>
+                <span class="caixa-texto">Enviar foto</span>
+              </label>
+              <button type="button" class="remover" data-remover="foto" hidden>Remover foto</button>
+            </div>
+          </div>
+          <p class="dica"><span aria-hidden="true">🔒</span> As imagens ficam só no seu aparelho. Nada é enviado para a internet.</p>
+          <p class="erro" id="erro-envio" aria-live="polite"></p>
+        </fieldset>
+
+        <!-- CHAMADA FINAL: o link é atualizado pelo JavaScript a cada mudança,
+             com uma mensagem pronta contendo o que a pessoa escolheu -->
+        <div class="final">
+          <a class="btn-whats" id="btn-quero" href="https://wa.me/5553991250329" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.04.7C5.77.7.67 5.8.67 12.07c0 2 .52 3.96 1.52 5.68L.57 23.7l6.08-1.6a11.3 11.3 0 0 0 5.39 1.37h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
+            Quero esse site
+          </a>
+          <p class="final-nota">Abre o WhatsApp com suas escolhas prontas. Sem compromisso.</p>
+        </div>
+      </form>
+
+      <!-- ===================== A PRÉVIA ===================== -->
+      <section class="previa" id="previa" aria-label="Prévia do site">
+        <div class="previa-barra">
+          <!-- Os dois botões funcionam como um interruptor: aria-pressed diz qual está ligado -->
+          <div class="alternar" role="group" aria-label="Ver a prévia como">
+            <button type="button" data-modo="celular" aria-pressed="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              Celular
+            </button>
+            <button type="button" data-modo="computador" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8" stroke="currentColor" stroke-width="2"/></svg>
+              Computador
+            </button>
+          </div>
+          <p class="previa-dica">Role a tela <span aria-hidden="true">↓</span></p>
+        </div>
+
+        <!-- O aviso obrigatório, sempre visível em cima da prévia -->
+        <p class="aviso-previa"><strong>Isto é uma prévia.</strong> Seu site final é personalizado e mais completo.</p>
+
+        <!-- "palco" = área disponível. "aparelho" = a moldura (celular ou navegador),
+             que o JavaScript diminui com transform: scale() para caber no palco -->
+        <div class="palco" id="palco">
+          <div class="encaixe" id="encaixe">
+            <div class="aparelho" id="aparelho" data-modo="celular">
+              <div class="navegador-barra" aria-hidden="true">
+                <span class="bolinhas"><i></i><i></i><i></i></span>
+                <span class="endereco"><span aria-hidden="true">🔒</span> <span id="endereco">www.suaempresa.com.br</span></span>
+              </div>
+              <div class="ilha" aria-hidden="true"></div>
+              <!-- "tela" é onde o site de exemplo é montado pelo simulador.js -->
+              <div class="tela" id="tela" tabindex="0" aria-label="Site de exemplo. Role para ver todas as partes."></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== O QUE MUDA NO SITE DE VERDADE ===================== -->
+    <section class="depois">
+      <h2>No seu site de verdade, <em>tudo é seu</em></h2>
+      <ul class="depois-lista">
+        <li><strong>Seus textos e suas fotos</strong><span>Escritos para o seu negócio, com os seus trabalhos e a sua forma de atender.</span></li>
+        <li><strong>Feito para aparecer no Google</strong><span>Título, descrição e estrutura pensados para quem procura o seu serviço na sua cidade.</span></li>
+        <li><strong>Domínio e garantia de 1 ano</strong><span>O endereço .com.br e ajustes inclusos no primeiro ano.</span></li>
+      </ul>
+      <p class="depois-links"><a href="../modelos.html">Ver modelos completos</a> · <a href="../pacotes.html">Ver pacotes e preços</a></p>
+    </section>
+  </main>
+
+  <!-- Barra fixa no celular: atalho para a prévia e para o WhatsApp -->
+  <div class="barra-celular" id="barra-celular">
+    <a href="#previa" class="barra-ver">Ver prévia</a>
+    <a href="https://wa.me/5553991250329" class="barra-quero" id="btn-quero-barra" target="_blank" rel="noopener">Quero esse site</a>
+  </div>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <a href="../" class="marca">Nyweb<span>.</span></a>
+    <p>Criação de sites profissionais para empresas e profissionais liberais de todo o Rio Grande do Sul.</p>
+    <p class="credito">© <span id="ano">2026</span> Nyweb · <a href="../privacidade.html">Política de privacidade</a> · <a href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a></p>
+  </footer>
+</body>
+</html>

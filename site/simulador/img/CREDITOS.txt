@@ -1,0 +1,25 @@
+Fotos do Pexels (https://www.pexels.com/pt-br/license/): uso livre, inclusive comercial, sem atribuição obrigatória.
+
+abertura.webp     https://www.pexels.com/pt-br/foto/7031582/
+cozinha.webp      https://www.pexels.com/pt-br/foto/8143944/
+closet.webp       https://www.pexels.com/pt-br/foto/39829436/
+dormitorio.webp   https://www.pexels.com/pt-br/foto/4993094/
+home-office.webp  https://www.pexels.com/pt-br/foto/38055033/
+galeria-1.webp    https://www.pexels.com/pt-br/foto/6580380/
+galeria-2.webp    https://www.pexels.com/pt-br/foto/6585617/
+galeria-3.webp    https://www.pexels.com/pt-br/foto/8146203/
+
+oficina/abertura.webp     https://www.pexels.com/pt-br/foto/8985615/
+oficina/motor.webp        https://www.pexels.com/pt-br/foto/8986040/
+oficina/oficina.webp      https://www.pexels.com/pt-br/foto/33814735/
+oficina/mecanico.webp     https://www.pexels.com/pt-br/foto/34011409/
+oficina/suspensao.webp    https://www.pexels.com/pt-br/foto/40300575/
+oficina/diagnostico.webp  https://www.pexels.com/pt-br/foto/37809544/
+
+advocacia/abertura.webp     https://www.pexels.com/pt-br/foto/8112166/
+advocacia/reuniao.webp      https://www.pexels.com/pt-br/foto/8112153/
+advocacia/consulta.webp     https://www.pexels.com/pt-br/foto/8112178/
+advocacia/escritorio.webp   https://www.pexels.com/pt-br/foto/8112231/
+advocacia/atendimento.webp  https://www.pexels.com/pt-br/foto/7876191/
+
+Contabilidade: usa as fotos de ../img/cine/contador/ (créditos em ../img/cine/CREDITOS.txt).
