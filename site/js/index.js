@@ -345,7 +345,7 @@ if (temMouse && !reduzirMovimento) {
 
 
 /* ---------- 9. PREÇOS QUE CONTAM ----------
-   Quando os pacotes aparecem, "R$ 600" conta de 0 até 600 em pouco mais de 1 segundo */
+   Quando o preço aparece, "R$ 599,00" conta de 0 até 599 em pouco mais de 1 segundo */
 if (!reduzirMovimento && 'IntersectionObserver' in window) {
   const formato = new Intl.NumberFormat('pt-BR');
 
@@ -355,7 +355,7 @@ if (!reduzirMovimento && 'IntersectionObserver' in window) {
       vigiaPrecos.unobserve(entrada.target);
       const el = entrada.target;
       const original = el.textContent;                              // ex.: "R$ 1.500"
-      const numero = parseInt(original.replace(/\D/g, ''), 10);     // tira tudo que não é número: 1500
+      const numero = parseInt((original.match(/[\d.]+/) || ['0'])[0].replace(/\./g, ''), 10); // só a parte inteira: "R$ 599,00" vira 599
       const depois = original.replace(/^R\$\s*[\d.]+/, '');         // o que vem depois, ex.: "/mês"
       const inicio = performance.now();
       const duracao = 1300;
