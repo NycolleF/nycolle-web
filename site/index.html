@@ -336,194 +336,55 @@
       </div>
     </section>
 
-    <!-- ===================== 3. PORTFÓLIO: CARROSSEL 3D =====================
-         Os projetos ficam num "cilindro" em 3D que gira com as setas, com o teclado ou arrastando.
-         O da frente fica ativo; os outros ficam inertes (não recebem o Tab).
-         "Abrir aqui" abre o site funcionando numa janela dentro da página (<dialog> com <iframe>).
-         Sem JavaScript ou com "menos movimento", vira uma fileira que desliza para o lado.
-         Todos são projetos demonstrativos (selo-demo): feitos para mostrar o meu trabalho, não são de clientes. -->
-    <section class="portfolio tema-vinho" id="trabalhos" data-tema="escuro" aria-labelledby="portfolio-titulo">
-      <div class="portfolio-topo">
-        <div>
-          <p class="sobre">Portfólio</p>
-          <h2 id="portfolio-titulo">Sites que <em>eu criei</em></h2>
-          <p>Trabalhos feitos para negócios de todo o Rio Grande do Sul. Abra qualquer um aqui mesmo e navegue como se fosse o cliente. <a href="criacao-de-sites-rio-grande.html">Veja como é a criação de sites em Rio Grande</a>.</p>
-        </div>
-        <div class="portfolio-setas so-js">
-          <button type="button" class="seta seta-anterior" aria-label="Projeto anterior">←</button>
-          <p class="portfolio-contador" aria-hidden="true"><b>01</b> / 09</p>
-          <button type="button" class="seta seta-proxima" aria-label="Próximo projeto">→</button>
-        </div>
-      </div>
+    <!-- ===================== 3B. TRABALHOS ===================== -->
+    <!-- A imagem é um print do início de cada site.
+         "selo-demo" = etiqueta "Projeto demonstrativo": o site foi feito para mostrar o meu trabalho, não é de um cliente -->
+    <section id="trabalhos">
+      <p class="sobre">Portfólio</p>
+      <h2>Sites que eu criei</h2>
+      <p>Trabalhos feitos para negócios de todo o Rio Grande do Sul. <a href="criacao-de-sites-rio-grande.html">Veja como é a criação de sites em Rio Grande</a>.</p>
 
-      <div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Projetos">
-        <div class="carrossel-trilho">
-          <article class="projeto" data-indice="0">
-            <a class="projeto-print" href="torque.html" tabindex="-1" aria-hidden="true">
-              <span class="projeto-barra"><i></i><i></i><i></i></span>
-              <img src="img/portfolio/torque.jpg" alt="Início do site da Torque Centro Automotivo" width="960" height="600" loading="lazy">
-            </a>
-            <div class="projeto-texto">
-              <p class="selo-demo">Projeto demonstrativo</p>
-              <p class="trabalho-tipo">Centro automotivo · Rio Grande</p>
-              <h3>Torque Centro Automotivo</h3>
-              <p>Um site de 5 páginas com abertura de cinema: a câmera entra na oficina conforme a pessoa rola. Tem a história dos sócios, os serviços, a sala de espera com fliperama e agendamento direto pelo WhatsApp.</p>
-              <div class="projeto-acoes">
-                <button type="button" class="btn btn-claro projeto-abrir" data-site="torque.html" data-nome="Torque Centro Automotivo">Abrir aqui</button>
-                <a class="link-trabalho" href="torque.html">Ver o site →</a>
-              </div>
-            </div>
-          </article>
-          <article class="projeto" data-indice="1">
-            <a class="projeto-print" href="fotografia.html" tabindex="-1" aria-hidden="true">
-              <span class="projeto-barra"><i></i><i></i><i></i></span>
-              <img src="img/portfolio/fotografia.jpg" alt="Início do site da Lina Prado Fotografia" width="960" height="600" loading="lazy">
-            </a>
-            <div class="projeto-texto">
-              <p class="selo-demo">Projeto demonstrativo</p>
-              <p class="trabalho-tipo">Fotografia · Rio Grande</p>
-              <h3>Lina Prado Fotografia</h3>
-              <p>Um site delicado, feito para as fotos falarem: ensaios de gestante, bebê e família, pacotes com valores e reserva de data pelo WhatsApp.</p>
-              <div class="projeto-acoes">
-                <button type="button" class="btn btn-claro projeto-abrir" data-site="fotografia.html" data-nome="Lina Prado Fotografia">Abrir aqui</button>
-                <a class="link-trabalho" href="fotografia.html">Ver o site →</a>
-              </div>
-            </div>
-          </article>
-          <article class="projeto" data-indice="2">
-            <a class="projeto-print" href="casa-lenho/" tabindex="-1" aria-hidden="true">
-              <span class="projeto-barra"><i></i><i></i><i></i></span>
-              <img src="img/portfolio/casa-lenho.jpg" alt="Início do site da Casa Lenho Móveis Planejados" width="960" height="600" loading="lazy">
-            </a>
-            <div class="projeto-texto">
-              <p class="selo-demo">Projeto demonstrativo</p>
-              <p class="trabalho-tipo">Móveis planejados · Pelotas</p>
-              <h3>Casa Lenho Móveis Planejados</h3>
-              <p>Abertura de cinema em que a cozinha vai sendo montada conforme a pessoa rola. Tem cozinhas, dormitórios, home office, o passo a passo do projeto 3D à montagem e pedido de orçamento por formulário ou WhatsApp.</p>
-              <div class="projeto-acoes">
-                <button type="button" class="btn btn-claro projeto-abrir" data-site="casa-lenho/" data-nome="Casa Lenho Móveis Planejados">Abrir aqui</button>
-                <a class="link-trabalho" href="casa-lenho/">Ver o site →</a>
-              </div>
-            </div>
-          </article>
-          <article class="projeto" data-indice="3">
-            <a class="projeto-print" href="vao-livre/" tabindex="-1" aria-hidden="true">
-              <span class="projeto-barra"><i></i><i></i><i></i></span>
-              <img src="img/portfolio/vao-livre.jpg" alt="Início do site da Vão Livre Planejados, loja fictícia" width="960" height="600" loading="lazy">
-            </a>
-            <div class="projeto-texto">
-              <p class="selo-demo">Projeto demonstrativo</p>
-              <p class="trabalho-tipo">Móveis planejados · Interativo</p>
-              <h3>Vão Livre Planejados</h3>
-              <p>A pessoa arrasta e vê a cozinha montada, escolhe ambiente, medida e acabamento, e o pedido vai pronto pelo WhatsApp.</p>
-              <div class="projeto-acoes">
-                <button type="button" class="btn btn-claro projeto-abrir" data-site="vao-livre/" data-nome="Vão Livre Planejados">Abrir aqui</button>
-                <a class="link-trabalho" href="vao-livre/">Ver o site →</a>
-              </div>
-            </div>
-          </article>
-          <article class="projeto" data-indice="4">
-            <a class="projeto-print" href="helena-vasconcellos/" tabindex="-1" aria-hidden="true">
-              <span class="projeto-barra"><i></i><i></i><i></i></span>
-              <img src="img/portfolio/helena-vasconcellos.jpg" alt="Projeto conceitual de site para o escritório de advocacia Helena Vasconcellos" width="960" height="600" loading="lazy">
-            </a>
-            <div class="projeto-texto">
-              <p class="selo-demo">Projeto demonstrativo</p>
-              <p class="trabalho-tipo">Advocacia · Cinematográfico</p>
-              <h3>Helena Vasconcellos Advocacia</h3>
-              <p>Abertura de cinema, serviços, artigos e contato para uma advogada fictícia.</p>
-              <div class="projeto-acoes">
-                <button type="button" class="btn btn-claro projeto-abrir" data-site="helena-vasconcellos/" data-nome="Helena Vasconcellos Advocacia">Abrir aqui</button>
-                <a class="link-trabalho" href="helena-vasconcellos/">Ver o site →</a>
-              </div>
-            </div>
-          </article>
-          <article class="projeto" data-indice="5">
-            <a class="projeto-print" href="lastro-contabilidade/" tabindex="-1" aria-hidden="true">
-              <span class="projeto-barra"><i></i><i></i><i></i></span>
-              <img src="img/portfolio/cine-contador.jpg" alt="Início do site da Lastro Contabilidade, escritório fictício" width="960" height="600" loading="lazy">
-            </a>
-            <div class="projeto-texto">
-              <p class="selo-demo">Projeto demonstrativo</p>
-              <p class="trabalho-tipo">Contabilidade · Cinematográfico</p>
-              <h3>Lastro Contabilidade</h3>
-              <p>As fotos do escritório mudam conforme a pessoa rola. Serviços, o escritório e contato pelo WhatsApp.</p>
-              <div class="projeto-acoes">
-                <button type="button" class="btn btn-claro projeto-abrir" data-site="lastro-contabilidade/" data-nome="Lastro Contabilidade">Abrir aqui</button>
-                <a class="link-trabalho" href="lastro-contabilidade/">Ver o site →</a>
-              </div>
-            </div>
-          </article>
-          <article class="projeto" data-indice="6">
-            <a class="projeto-print" href="clinica-sereno/" tabindex="-1" aria-hidden="true">
-              <span class="projeto-barra"><i></i><i></i><i></i></span>
-              <img src="img/portfolio/cine-clinica.jpg" alt="Início do site da Clínica Sereno, clínica fictícia" width="960" height="600" loading="lazy">
-            </a>
-            <div class="projeto-texto">
-              <p class="selo-demo">Projeto demonstrativo</p>
-              <p class="trabalho-tipo">Clínica · Cinematográfico</p>
-              <h3>Clínica Sereno</h3>
-              <p>As fotos da clínica mudam conforme a pessoa rola. Especialidades, a clínica por dentro e consulta marcada pelo WhatsApp.</p>
-              <div class="projeto-acoes">
-                <button type="button" class="btn btn-claro projeto-abrir" data-site="clinica-sereno/" data-nome="Clínica Sereno">Abrir aqui</button>
-                <a class="link-trabalho" href="clinica-sereno/">Ver o site →</a>
-              </div>
-            </div>
-          </article>
-          <article class="projeto" data-indice="7">
-            <a class="projeto-print" href="folha-miuda/" tabindex="-1" aria-hidden="true">
-              <span class="projeto-barra"><i></i><i></i><i></i></span>
-              <img src="img/portfolio/cine-nutricionista.jpg" alt="Início do site da Folha Miúda Nutrição, consultório fictício" width="960" height="600" loading="lazy">
-            </a>
-            <div class="projeto-texto">
-              <p class="selo-demo">Projeto demonstrativo</p>
-              <p class="trabalho-tipo">Nutrição · Cinematográfico</p>
-              <h3>Folha Miúda Nutrição</h3>
-              <p>O prato gira e atravessa a tela conforme a pessoa rola. Atendimentos, etapas do acompanhamento e consulta marcada pelo WhatsApp.</p>
-              <div class="projeto-acoes">
-                <button type="button" class="btn btn-claro projeto-abrir" data-site="folha-miuda/" data-nome="Folha Miúda Nutrição">Abrir aqui</button>
-                <a class="link-trabalho" href="folha-miuda/">Ver o site →</a>
-              </div>
-            </div>
-          </article>
-          <article class="projeto" data-indice="8">
-            <a class="projeto-print" href="quintal-dos-bichos/" tabindex="-1" aria-hidden="true">
-              <span class="projeto-barra"><i></i><i></i><i></i></span>
-              <img src="img/portfolio/cine-pet.jpg" alt="Início do site do Quintal dos Bichos, pet shop fictício" width="960" height="600" loading="lazy">
-            </a>
-            <div class="projeto-texto">
-              <p class="selo-demo">Projeto demonstrativo</p>
-              <p class="trabalho-tipo">Pet shop · Cinematográfico</p>
-              <h3>Quintal dos Bichos</h3>
-              <p>As fotos dos bichos mudam conforme a pessoa rola. Banho e tosa, loja com entrega e horário marcado pelo WhatsApp.</p>
-              <div class="projeto-acoes">
-                <button type="button" class="btn btn-claro projeto-abrir" data-site="quintal-dos-bichos/" data-nome="Quintal dos Bichos">Abrir aqui</button>
-                <a class="link-trabalho" href="quintal-dos-bichos/">Ver o site →</a>
-              </div>
-            </div>
-          </article>
-        </div>
+      <div class="trabalhos">
+        <article class="trabalho">
+          <a class="trabalho-print" href="torque.html">
+            <img src="img/portfolio/torque.jpg" alt="Início do site da Torque Centro Automotivo" width="960" height="600" loading="lazy">
+          </a>
+          <div class="trabalho-texto">
+            <p class="selo-demo">Projeto demonstrativo</p>
+            <p class="trabalho-tipo">Centro automotivo · Rio Grande</p>
+            <h3>Torque Centro Automotivo</h3>
+            <p>Um site de 5 páginas com abertura de cinema: a câmera entra na oficina conforme a pessoa rola. Tem a história dos sócios, os serviços, a sala de espera com fliperama e agendamento direto pelo WhatsApp.</p>
+            <a class="link-trabalho" href="torque.html">Ver o site →</a>
+          </div>
+        </article>
+
+        <article class="trabalho">
+          <a class="trabalho-print" href="fotografia.html">
+            <img src="img/portfolio/fotografia.jpg" alt="Início do site da Lina Prado Fotografia" width="960" height="600" loading="lazy">
+          </a>
+          <div class="trabalho-texto">
+            <p class="selo-demo">Projeto demonstrativo</p>
+            <p class="trabalho-tipo">Fotografia · Rio Grande</p>
+            <h3>Lina Prado Fotografia</h3>
+            <p>Um site delicado, feito para as fotos falarem: ensaios de gestante, bebê e família, pacotes com valores e reserva de data pelo WhatsApp.</p>
+            <a class="link-trabalho" href="fotografia.html">Ver o site →</a>
+          </div>
+        </article>
+
+        <article class="trabalho">
+          <a class="trabalho-print" href="casa-lenho/">
+            <img src="img/portfolio/casa-lenho.jpg" alt="Início do site da Casa Lenho Móveis Planejados" width="960" height="600" loading="lazy">
+          </a>
+          <div class="trabalho-texto">
+            <p class="selo-demo">Projeto demonstrativo</p>
+            <p class="trabalho-tipo">Móveis planejados · Pelotas</p>
+            <h3>Casa Lenho Móveis Planejados</h3>
+            <p>Abertura de cinema em que a cozinha vai sendo montada conforme a pessoa rola. Tem cozinhas, dormitórios, home office, o passo a passo do projeto 3D à montagem e pedido de orçamento por formulário ou WhatsApp.</p>
+            <a class="link-trabalho" href="casa-lenho/">Ver o site →</a>
+          </div>
+        </article>
       </div>
-      <p class="carrossel-dica so-js" aria-hidden="true">Arraste para os lados</p>
     </section>
-
-    <!-- Janela que abre o site do projeto aqui mesmo. O <iframe> só ganha endereço quando abre -->
-    <dialog class="janela-site" aria-labelledby="janela-site-titulo">
-      <div class="janela-site-topo">
-        <p class="selo-demo">Projeto demonstrativo</p>
-        <h3 id="janela-site-titulo">Projeto</h3>
-        <div class="janela-site-tamanho" role="group" aria-label="Tamanho da tela">
-          <button type="button" data-tamanho="computador" aria-pressed="true">Computador</button>
-          <button type="button" data-tamanho="celular" aria-pressed="false">Celular</button>
-        </div>
-        <a class="janela-site-nova" href="#" target="_blank" rel="noopener">Abrir em nova aba ↗</a>
-        <button type="button" class="janela-site-fechar" aria-label="Fechar">✕</button>
-      </div>
-      <div class="janela-site-palco">
-        <iframe title="Site do projeto" loading="lazy"></iframe>
-      </div>
-    </dialog>
-
 
     <!-- ===================== 5. VÍDEO ===================== -->
     <section id="video">
