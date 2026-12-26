@@ -10,12 +10,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>
     document.documentElement.classList.replace('sem-js', 'js');
-    // A abertura "Nyweb." aparece só na primeira visita da sessão (abriu outra página e voltou: não repete).
-    // try/catch: em janela anônima o sessionStorage pode dar erro, e aí só seguimos em frente
-    try {
-      if (sessionStorage.getItem('nyweb-intro')) document.documentElement.classList.add('intro-vista');
-      sessionStorage.setItem('nyweb-intro', '1');
-    } catch (e) {}
   </script>
 
   <!-- Título da aba e do resultado no Google. Curto e com o que você vende + cidade -->
@@ -94,19 +88,28 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/cookies.css">
   <link rel="stylesheet" href="css/index.css">
+  <!-- inicio.css: o visual novo da página inicial (abertura 3D, faixas de cor). Vem depois do index.css para poder ajustá-lo -->
+  <link rel="stylesheet" href="css/inicio.css">
+  <!-- Mapa de importação: diz ao navegador de onde vem o Three.js (a biblioteca do "N" em 3D).
+       Ele só é baixado quando a abertura pede, pelo js/n3d.js -->
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
   <!-- defer = o JavaScript só roda depois que o HTML inteiro foi lido -->
   <!-- Lenis: rolagem com "inércia" (a mesma do site da fotografia).
        Se não carregar, a página continua com a rolagem normal -->
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <!-- GSAP + ScrollTrigger: animações ligadas à rolagem. Se não carregarem, a página continua inteira e legível -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script src="js/index.js" defer></script>
+  <script src="js/inicio.js" defer></script>
   <script src="js/cookies.js" defer></script>
 </head>
-<body>
-  <!-- ABERTURA: uma cortina com "Nyweb." que sobe sozinha depois de 1,5 s.
-       Funciona só com CSS (não depende do JavaScript para sumir) -->
-  <div class="intro" aria-hidden="true">
-    <p class="intro-marca"><span>N</span><span>y</span><span>w</span><span>e</span><span>b</span><span class="intro-ponto">.</span></p>
-  </div>
+<body class="inicio">
   <!-- Barrinha framboesa no topo que enche conforme a página desce -->
   <div class="progresso" aria-hidden="true"></div>
 
@@ -120,6 +123,7 @@
       <!-- Cada item leva para uma página própria (o site deixou de ser uma página só).
            Lista (<ul>) porque são vários itens do mesmo tipo: leitores de tela contam "lista com 5 itens" -->
       <ul>
+        <li><a href="simulador/">Simule seu site grátis</a></li>
         <li><a href="modelos.html">Modelos</a></li>
         <li><a href="pacotes.html">Pacotes</a></li>
         <li><a href="como-funciona.html">Como funciona</a></li>
@@ -140,76 +144,44 @@
   <!-- <main> = o conteúdo principal. Só existe um por página -->
   <main>
 
-    <!-- ===================== 1B. ABERTURA CINEMATOGRÁFICA ===================== -->
-    <!-- Um vídeo (feito com IA) que "toca" conforme a pessoa rola a página.
-         Não é um <video>: são 144 fotos (quadros) do vídeo, e o JavaScript desenha
-         no <canvas> a foto que corresponde a quanto a pessoa já rolou.
-         Por isso dá para ir para a frente e para trás, como se a rolagem fosse o "play".
-         A seção é bem alta e o "palco" fica grudado na tela (sticky) enquanto ela passa.
-         Os 3 textos (data-de / data-ate) aparecem em cada terço do vídeo:
-         o rascunho, o notebook e o celular.
-         Sem JavaScript ou com "menos movimento": aparece a última foto, parada, com os textos. -->
-    <section class="cine" aria-label="Do rascunho ao cliente no seu WhatsApp">
-      <!-- Fica aqui, e não no index.js, para o espaço já nascer do tamanho certo (senão o texto "pula") -->
-      <script>
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.style.setProperty('--altura-menu', document.querySelector('.menu').offsetHeight + 'px');
-          document.currentScript.parentElement.classList.add('cine-ativa');
-        }
-      </script>
-      <div class="cine-palco">
-        <!-- A foto de capa: aparece enquanto o canvas não está pronto (e sem JavaScript) -->
-        <!-- <picture>: o celular baixa a versão menor. fetchpriority="high" = baixa antes das outras -->
-        <picture>
-          <source media="(max-width: 760px)" srcset="img/abertura/mobile/f_0001.webp" width="900" height="900">
-          <img class="cine-capa" src="img/abertura/desktop/f_0001.webp" alt="Mesa de trabalho com o rascunho de um site no papel, uma xícara e um notebook" width="1600" height="900" fetchpriority="high">
-        </picture>
-        <canvas class="cine-canvas" aria-hidden="true"></canvas>
-        <div class="cine-veu" aria-hidden="true"></div>
-
-        <div class="cine-momentos">
-          <div class="momento ativo" data-de="0" data-ate="0.3">
-            <p class="sobre">Sites e landing pages</p>
-            <p class="momento-titulo">Sites profissionais para negócios de todo o RS, <em>por R$ 599,00</em>.</p>
-          </div>
-          <!-- O terceiro momento ("o cliente chama no WhatsApp") agora é o próprio topo logo abaixo:
-               o vídeo termina no celular e "derrete" direto no título principal, sem repetir a ideia -->
-          <div class="momento" data-de="0.36" data-ate="0.78">
-            <p class="sobre">Do rascunho ao site</p>
-            <p class="momento-titulo">Eu transformo a sua ideia em um site <em>bonito e rápido</em>.</p>
-          </div>
-        </div>
-
-        <!-- Dica de "role para baixo", que some assim que a pessoa começa a rolar -->
-        <p class="cine-dica" aria-hidden="true">Role para ver <span>↓</span></p>
+    <!-- ===================== 2. ABERTURA =====================
+         Fundo vinho com luzes que andam devagar e o "N" da Nyweb em 3D (Three.js),
+         que gira com o mouse e com a rolagem.
+         O texto é HTML comum: aparece na hora, nunca espera animação.
+         O "N" 3D é só enfeite (aria-hidden). Enquanto o Three.js carrega, aparece a imagem
+         img/n-3d.svg no lugar; sem WebGL ou com "menos movimento", a imagem fica. -->
+    <section class="abertura tema-vinho" id="topo" data-tema="escuro">
+      <div class="abertura-fundo" aria-hidden="true">
+        <span class="luz luz-1"></span>
+        <span class="luz luz-2"></span>
+        <span class="luz luz-3"></span>
+        <span class="grade"></span>
       </div>
-    </section>
 
-    <!-- ===================== 2. HERO ===================== -->
-    <!-- "Hero" (herói, em inglês) é o nome que se dá à primeira área grande da página -->
-    <section class="hero" id="topo">
-      <div class="hero-texto">
-        <!-- Só pode ter UM <h1> por página: é o assunto principal para o Google.
-             O começo do título TROCA sozinho ("Sua oficina", "Seu salão"...), junto com o celular ao lado.
-             Para o Google e para o leitor de tela, o título é sempre "Seu negócio no celular...":
-             - .so-leitor: texto invisível na tela, mas lido pelo leitor de tela
-             - aria-hidden na parte que troca: o leitor de tela ignora (senão ficaria lendo cada troca) -->
+      <div class="abertura-n" aria-hidden="true">
+        <img class="abertura-n-imagem" src="img/n-3d.svg" alt="" width="600" height="640" fetchpriority="high">
+        <canvas class="abertura-canvas"></canvas>
+      </div>
+
+      <div class="abertura-texto">
+        <!-- Só pode ter UM <h1> por página: é o assunto principal para o Google -->
         <h1><span class="h1-tipo">Criação de sites profissionais no RS</span>
-          <span class="so-leitor">Seu negócio</span>
-          <span class="troca" aria-hidden="true"><span class="troca-texto" data-palavra>Seu negócio</span></span>
-          no celular do cliente, com um toque até o seu <span class="destaque">WhatsApp</span>.
+          Seu negócio no celular do cliente, com um toque até o seu <em>WhatsApp</em>.
         </h1>
-        <p>Crio sites profissionais, rápidos e bonitos para empresas e profissionais liberais de Rio Grande, Cassino, Pelotas, São José do Norte e todo o RS. Você recebe pronto, com preço fechado.</p>
 
         <div class="hero-botoes">
           <a class="btn btn-principal"
              href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento."
              target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
-          <!-- Botão secundário: leva para a página com todos os modelos -->
-          <a class="btn btn-secundario" href="modelos.html">Ver modelos</a>
+          <!-- O simulador é o diferencial da Nyweb: a pessoa vê o próprio site antes de contratar -->
+          <a class="btn btn-claro" href="simulador/">Simular meu site grátis</a>
         </div>
 
-        <!-- Três motivos para confiar, em letra pequena embaixo dos botões -->
+        <!-- Preço único e promocional, em destaque logo abaixo dos botões -->
+        <p class="abertura-preco"><span class="selo-promo">Preço promocional</span> <s>de R$ 980</s> por <strong>R$ 599,00</strong> · pronto em 5 dias</p>
+
+        <p class="abertura-desc">Crio sites profissionais, rápidos e bonitos para empresas e profissionais liberais de Rio Grande, Cassino, Pelotas, São José do Norte e todo o RS. Você recebe pronto, com preço fechado.</p>
+
         <ul class="garantias">
           <li>1 ano de domínio incluído</li>
           <li>1 ano de garantia</li>
@@ -217,105 +189,31 @@
         </ul>
       </div>
 
-      <!-- ===== A VITRINE: um celular mostrando os seus sites de verdade =====
-           O JavaScript troca o site a cada poucos segundos (e o começo do título junto).
-           Os prints são das páginas inteiras: o CSS faz a tela "rolar" de cima até embaixo -->
-      <div class="vitrine">
-        <!-- O celular é um link: tocar nele abre o site que está aparecendo (o JS troca o href) -->
-        <a class="celular" href="torque.html" data-celular aria-label="Abrir o site que aparece no celular">
-          <div class="celular-tela">
-            <!-- alt descreve cada print para o Google Imagens. O link já tem aria-label, então o leitor de tela lê só o rótulo do link -->
-            <img class="tela-site ativo" src="img/portfolio/celular-torque.jpg" alt="Site da Torque Centro Automotivo aberto no celular" width="500" height="2200" loading="lazy">
-            <img class="tela-site" src="img/portfolio/celular-fotografia.jpg" alt="Site da Lina Prado Fotografia aberto no celular" width="500" height="1080" loading="lazy">
-            <img class="tela-site" src="img/portfolio/celular-salao.jpg" alt="Site do salão de beleza Studio Aurora aberto no celular" width="500" height="2200" loading="lazy">
-            <img class="tela-site" src="img/portfolio/celular-casa-de-racao.jpg" alt="Site da casa de ração Amigo Fiel aberto no celular" width="500" height="2200" loading="lazy">
-            <img class="tela-site" src="img/portfolio/celular-padaria.jpg" alt="Site da padaria Forno da Vila aberto no celular" width="500" height="2200" loading="lazy">
-          </div>
-        </a>
+      <p class="abertura-rolar" aria-hidden="true"><span></span>Role</p>
+    </section>
 
-        <!-- Notificação do WhatsApp que "chega" em cima do celular. É ilustração: aria-hidden -->
-        <div class="notificacao so-js" data-notificacao aria-hidden="true">
-          <span class="notif-icone">
-            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
-          </span>
-          <div>
-            <p class="notif-topo"><strong data-notificacao-nome>Torque</strong> · agora</p>
-            <p class="notif-texto" data-notificacao-texto>Oi! Vi o site de vocês. Dá para revisar o carro amanhã?</p>
-          </div>
-        </div>
-
-        <!-- Etiqueta que diz se é um projeto demonstrativo ou um modelo -->
-        <p class="flutuante etiqueta-site so-js" aria-hidden="true" data-etiqueta>🎨 Projeto demonstrativo · Torque</p>
-
-        <!-- Botões para escolher qual site ver. Cada um guarda os dados nos atributos data-*:
-             data-palavra = como o título começa | data-pagina = página que o celular abre
-             data-nome = quem manda a mensagem | data-msg = a mensagem da notificação
-             data-tipo = "Projeto demonstrativo" ou "Modelo" -->
-        <div class="vitrine-botoes so-js" role="group" aria-label="Escolha um site para ver no celular">
-          <button type="button" aria-pressed="true" data-palavra="Sua oficina" data-pagina="torque.html" data-nome="Cliente da Torque" data-tipo="🎨 Projeto demonstrativo · Torque" data-msg="Oi! Vi o site de vocês. Dá para revisar o carro amanhã?">🔧 Oficina</button>
-          <button type="button" aria-pressed="false" data-palavra="Seu estúdio" data-pagina="fotografia.html" data-nome="Cliente da Lina" data-tipo="🎨 Projeto demonstrativo · Lina Prado" data-msg="Oi, Lina! Ainda tem data para ensaio de gestante?">📷 Fotógrafa</button>
-          <button type="button" aria-pressed="false" data-palavra="Seu salão" data-pagina="salao.html" data-nome="Cliente do salão" data-tipo="🎨 Modelo · Landing page" data-msg="Oi! Tem horário para escova no sábado?">💇 Salão</button>
-          <button type="button" aria-pressed="false" data-palavra="Seu pet shop" data-pagina="casa-de-racao.html" data-nome="Cliente do pet shop" data-tipo="🎨 Modelo · Site simples" data-msg="Oi! Vocês entregam ração no Cassino hoje?">🐾 Pet shop</button>
-          <button type="button" aria-pressed="false" data-palavra="Sua padaria" data-pagina="padaria.html" data-nome="Pedido pelo site" data-tipo="🎨 Modelo · Site com pedidos" data-msg="10 pães franceses e 1 cuca de uva, para buscar às 17h 🥖">🥖 Padaria</button>
-        </div>
+    <!-- ===================== 2B. SIMULADOR (o diferencial) =====================
+         Chamada para o simulador: a pessoa digita o nome do negócio e vê o site dela na hora.
+         A cena ao lado é ilustração (aria-hidden): o nome é "digitado" e aparece no celular -->
+    <section class="chamada-simulador tema-verde" id="simulador" data-tema="escuro">
+      <div class="chamada-simulador-texto">
+        <p class="sobre">Simulador grátis · leva 1 minuto</p>
+        <h2>Veja agora como fica <em>o site da sua empresa</em></h2>
+        <p>Digite o nome do seu negócio, escolha o ramo e as cores e veja a prévia se montar na hora, no celular e no computador. É grátis e sem compromisso: você só me chama se gostar.</p>
+        <a class="btn btn-claro btn-grande" href="simulador/">Abrir o simulador</a>
       </div>
-    </section>
 
-    <!-- ===================== 3. FAIXA QUE CORRE ===================== -->
-    <!-- A lista aparece DUAS vezes de propósito: no Passo 4, a animação desliza a faixa
-         e a segunda cópia preenche o buraco, dando a impressão de que nunca acaba.
-         A segunda cópia tem aria-hidden para o leitor de tela não ler tudo duas vezes. -->
-    <section class="faixa" aria-label="Serviços">
-      <ul class="faixa-trilho">
-        <li>Landing page</li>
-        <li>Site institucional</li>
-        <li>Botão de WhatsApp</li>
-        <li>Google Meu Negócio</li>
-        <li>Hospedagem</li>
-        <li>Manutenção</li>
-      </ul>
-      <ul class="faixa-trilho" aria-hidden="true">
-        <li>Landing page</li>
-        <li>Site institucional</li>
-        <li>Botão de WhatsApp</li>
-        <li>Google Meu Negócio</li>
-        <li>Hospedagem</li>
-        <li>Manutenção</li>
-      </ul>
-    </section>
-
-    <!-- ===================== 3A. SEGUNDA FAIXA: OS RAMOS QUE EU ATENDO =====================
-         Mesma receita da faixa de cima, mas corre no sentido contrário (classe faixa-ramos no CSS).
-         As duas juntas formam um "X" de faixas quando a página rola -->
-    <section class="faixa faixa-ramos" aria-label="Ramos que eu atendo">
-      <ul class="faixa-trilho">
-        <li>Advocacia</li>
-        <li>Contabilidade</li>
-        <li>Móveis planejados</li>
-        <li>Oficina mecânica</li>
-        <li>Clínicas e consultórios</li>
-        <li>Nutrição</li>
-        <li>Pet shop</li>
-        <li>Salão de beleza</li>
-        <li>Barbearia</li>
-        <li>Padaria</li>
-        <li>Pizzaria</li>
-        <li>Fotografia</li>
-      </ul>
-      <ul class="faixa-trilho" aria-hidden="true">
-        <li>Advocacia</li>
-        <li>Contabilidade</li>
-        <li>Móveis planejados</li>
-        <li>Oficina mecânica</li>
-        <li>Clínicas e consultórios</li>
-        <li>Nutrição</li>
-        <li>Pet shop</li>
-        <li>Salão de beleza</li>
-        <li>Barbearia</li>
-        <li>Padaria</li>
-        <li>Pizzaria</li>
-        <li>Fotografia</li>
-      </ul>
+      <a class="chamada-simulador-cena" href="simulador/" tabindex="-1" aria-hidden="true">
+        <span class="sim-campo"><small>Nome da empresa</small><b data-sim-nome>Casa Carvalho</b></span>
+        <span class="sim-celular">
+          <span class="sim-tela">
+            <span class="sim-topo"><i></i><b data-sim-nome-tela>Casa Carvalho</b></span>
+            <img data-sim-foto src="simulador/img/abertura.webp" alt="" width="1500" height="1001" loading="lazy">
+            <span class="sim-botao">💬 Chamar no WhatsApp</span>
+          </span>
+        </span>
+        <span class="sim-cores"><i></i><i></i><i></i></span>
+      </a>
     </section>
 
     <!-- ===================== 3B. TRABALHOS ===================== -->
@@ -366,68 +264,6 @@
           </div>
         </article>
       </div>
-    </section>
-
-    <!-- ===================== 4. MODELOS (prévia) ===================== -->
-    <!-- Aqui ficam só 4 modelos. A lista completa, com dois exemplos por ramo, está em modelos.html -->
-    <section id="modelos">
-      <p class="sobre">Modelos</p>
-      <h2>Modelos para o seu tipo de negócio</h2>
-      <p>Cada ramo tem um modelo cinematográfico, com várias páginas, e um de uma página só. Eu adapto cores, fotos e textos para a sua marca.</p>
-      <div class="cartoes">
-        <article class="cartao">
-          <a class="previa" href="projeto-helena-vasconcellos.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/helena-vasconcellos.jpg" alt="Projeto conceitual de site para o escritório de advocacia Helena Vasconcellos" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Cinematográfico · 4 páginas</p>
-          <h3>Escritório de advocacia</h3>
-          <p>Abertura de cinema, serviços, artigos e contato para uma advogada fictícia.</p>
-          <a href="projeto-helena-vasconcellos.html">Ver projeto</a>
-        </article>
-
-        <article class="cartao">
-          <a class="previa" href="casa-de-racao.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-casa-de-racao.jpg" alt="Modelo de site para casa de ração e pet shop com produtos e preços" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Site simples · 4 páginas</p>
-          <h3>Casa de ração e pet shop</h3>
-          <p>Início, produtos, banho e tosa, entrega e contato, cada um na sua página.</p>
-          <a href="casa-de-racao.html">Site para casa de ração</a>
-        </article>
-
-        <article class="cartao">
-          <a class="previa" href="salao.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-salao.jpg" alt="Modelo de site para salão de beleza com serviços e preços" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Landing page</p>
-          <h3>Salão de beleza</h3>
-          <p>Serviços com preços, trabalhos, equipe e agendamento.</p>
-          <a href="salao.html">Site para salão de beleza</a>
-        </article>
-
-        <article class="cartao">
-          <a class="previa" href="padaria.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-padaria.jpg" alt="Modelo de site para padaria com cardápio e carrinho" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Site com pedidos</p>
-          <h3>Padaria e confeitaria</h3>
-          <p>O cliente monta o pedido no site e ele chega pronto no WhatsApp.</p>
-          <a href="padaria.html">Site para padaria</a>
-        </article>
-      </div>
-
-      <!-- Sites por ramo: páginas que explicam como o site ajuda cada tipo de negócio.
-           Ajudam o Google a mostrar a Nyweb em buscas como "site para advogado" -->
-      <h3 class="ramos-titulo">Sites por ramo</h3>
-      <ul class="ramos-links">
-        <li><a href="site-para-advogado.html">Site para advogado</a></li>
-        <li><a href="site-para-contador.html">Site para contador</a></li>
-        <li><a href="site-para-moveis-planejados.html">Site para móveis planejados</a></li>
-        <li><a href="site-para-oficina-mecanica.html">Site para oficina mecânica</a></li>
-        <li><a href="site-para-clinica-e-consultorio.html">Site para clínica e consultório</a></li>
-        <li><a href="site-para-pet-shop.html">Site para pet shop</a></li>
-      </ul>
-      <p class="ver-mais"><a class="btn btn-secundario" href="modelos.html">Ver todos os modelos</a></p>
     </section>
 
     <!-- ===================== 5. VÍDEO ===================== -->
@@ -601,6 +437,7 @@
       </div>
       <nav aria-label="Rodapé">
         <ul>
+          <li><a href="simulador/">Simule seu site grátis</a></li>
           <li><a href="modelos.html">Modelos</a></li>
           <li><a href="pacotes.html">Pacotes</a></li>
           <li><a href="como-funciona.html">Como funciona</a></li>

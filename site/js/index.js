@@ -144,7 +144,10 @@ const blocos = document.querySelectorAll(
   'main > section:not(.hero):not(.faixa) > :is(.sobre, h2 + p),.trabalho, .cartao, .passos li, .diferenciais li, .tecnologias, #perguntas details, .video-grade'
 );
 
-if (!reduzirMovimento && 'IntersectionObserver' in window) {
+// Na página inicial nova (body.inicio) o texto nunca começa escondido: este efeito fica só nas outras páginas
+const paginaInicio = document.body.classList.contains('inicio');
+
+if (!reduzirMovimento && !paginaInicio && 'IntersectionObserver' in window) {
   const vigia = new IntersectionObserver(function (entradas) {
     entradas.forEach(function (entrada) {
       if (entrada.isIntersecting) {
@@ -215,11 +218,19 @@ if (!reduzirMovimento && typeof Lenis !== 'undefined') {
   rolagem = new Lenis({ lerp: 0.09 });
   rolagem.on('scroll', function (e) { velocidade = e.velocity; });
 
-  function quadroLenis(tempo) {
-    rolagem.raf(tempo);
+  // Com o GSAP na página (página inicial), o Lenis anda no mesmo relógio dele
+  // e avisa o ScrollTrigger a cada passo: as animações de rolagem ficam sincronizadas
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    rolagem.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (tempo) { rolagem.raf(tempo * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    function quadroLenis(tempo) {
+      rolagem.raf(tempo);
+      requestAnimationFrame(quadroLenis);
+    }
     requestAnimationFrame(quadroLenis);
   }
-  requestAnimationFrame(quadroLenis);
 
   // Links do menu (#pacotes...): desliza até a seção, descontando a altura do menu grudado
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
@@ -295,7 +306,7 @@ function quebrarEmPalavras(elemento, contador) {
   });
 }
 
-if (!reduzirMovimento && 'IntersectionObserver' in window) {
+if (!reduzirMovimento && !paginaInicio && 'IntersectionObserver' in window) {
   const vigiaTitulos = new IntersectionObserver(function (entradas) {
     entradas.forEach(function (entrada) {
       if (entrada.isIntersecting) {
