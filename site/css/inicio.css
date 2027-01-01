@@ -788,6 +788,184 @@
 }
 
 
+/* ---------- 4C. O QUE DÁ PARA COLOCAR NO SEU SITE ----------
+   Abas à esquerda, demonstração à direita. Sem JavaScript as demos ficam empilhadas */
+.inicio #recursos.recursos { padding-block: clamp(72px, 9vw, 120px); }
+.recursos-topo { max-width: 640px; margin-bottom: 44px; }
+.recursos h2 { margin: 0 0 14px; font-size: clamp(2.1rem, 3.6vw + 1rem, 3.8rem); line-height: 1.02; }
+.recursos-topo > p:not(.sobre) { margin: 0; color: var(--creme-suave); }
+
+.recursos-palco { display: grid; gap: 32px; }
+@media (min-width: 900px) {
+  .recursos-palco { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); align-items: start; gap: 48px; }
+  .recursos-lista { position: sticky; top: 110px; }
+}
+
+.recursos-lista { display: grid; gap: 6px; }
+.recurso-aba {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 20px;
+  border: 1px solid rgba(246, 238, 228, 0.12);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--creme-suave);
+  font: 700 clamp(1.05rem, 0.6vw + 0.9rem, 1.3rem) / 1.25 var(--fonte-titulo);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.recurso-aba:hover { color: var(--creme-claro); border-color: rgba(246, 238, 228, 0.3); }
+.recurso-aba[aria-selected="true"] { background: var(--creme-claro); color: var(--vinho-fundo); border-color: var(--creme-claro); }
+.recurso-n { font: italic 400 1.5rem/1 var(--fonte-enfeite); color: var(--framboesa-clara); }
+.recurso-aba[aria-selected="true"] .recurso-n { color: #b4235a; }
+
+@media (max-width: 899px) {
+  /* no celular, as abas viram uma grade 2 x 2 */
+  .recursos-lista { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .recurso-aba { flex-direction: column; gap: 6px; padding: 14px; font-size: 0.98rem; }
+  .recurso-n { font-size: 1.2rem; }
+}
+
+.recursos-demos { display: grid; gap: 28px; }
+.demo {
+  display: grid;
+  gap: 24px;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid rgba(246, 238, 228, 0.12);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(180, 35, 90, 0.28), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+}
+.demo[hidden] { display: none; }
+@media (min-width: 1100px) {
+  .demo { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; }
+}
+.demo-titulo { margin: 0 0 10px; font-size: clamp(1.4rem, 1.2vw + 1rem, 1.9rem); }
+.demo-texto p { margin: 0 0 14px; color: var(--creme-suave); }
+.demo-dica { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--framboesa-clara) !important; }
+.demo-cena { position: relative; min-height: 320px; display: grid; place-items: center; }
+
+/* Moldura de celular usada em duas demos */
+.dv-celular, .db-celular {
+  position: relative;
+  width: min(250px, 62vw);
+  aspect-ratio: 9 / 18.5;
+  overflow: hidden;
+  border: 9px solid #0d0b10;
+  border-radius: 38px;
+  background: #0d0b10;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.dv-celular::before, .db-celular::before {   /* a "ilha" da câmera */
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  left: 50%;
+  width: 34%;
+  height: 20px;
+  margin-left: -17%;
+  border-radius: 999px;
+  background: #0d0b10;
+}
+
+/* 1. Vídeo */
+.dv-capa, .dv-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dv-barra { position: absolute; z-index: 2; left: 12%; right: 12%; bottom: 14px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.3); }
+.dv-barra i { display: block; height: 100%; width: calc(var(--andou, 0) * 100%); border-radius: inherit; background: #fff; }
+
+/* 2. Galeria */
+.demo-galeria .demo-cena { display: block; min-height: 0; }
+.dg-destaque { margin: 0 0 12px; }
+.dg-destaque img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; transition: opacity 0.25s; }
+.dg-destaque img.trocando { opacity: 0.3; }
+.dg-destaque figcaption { margin-top: 10px; font-size: 0.88rem; color: var(--creme-suave); }
+.dg-legenda { font-weight: 700; color: var(--creme-claro); }
+.dg-miniaturas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.dg-miniaturas button { padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: none; cursor: pointer; opacity: 0.55; transition: opacity 0.2s, border-color 0.2s; }
+.dg-miniaturas button:hover { opacity: 0.9; }
+.dg-miniaturas button[aria-pressed="true"] { opacity: 1; border-color: var(--framboesa-clara); }
+.dg-miniaturas img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* 3. Pedido */
+.demo-pedido .demo-cena { display: grid; gap: 14px; place-items: stretch; min-height: 0; }
+@media (min-width: 640px) { .demo-pedido .demo-cena { grid-template-columns: 1fr 1fr; align-items: center; } }
+@media (min-width: 1100px) { .demo-pedido .demo-cena { grid-template-columns: 1fr; } }
+.dp-cardapio { padding: 18px; border-radius: 18px; background: var(--creme-claro); color: #2a1a20; }
+.dp-loja { margin: 0 0 10px; font-weight: 800; font-size: 1.05rem; }
+.dp-loja span { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #f3d6e1; color: #8c1c47; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 2px; }
+.dp-cardapio ul { margin: 0; padding: 0; list-style: none; }
+.dp-cardapio li { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "nome qtd" "preco qtd"; align-items: center; column-gap: 12px; padding: 10px 0; border-top: 1px solid rgba(42, 26, 32, 0.1); }
+.dp-nome { grid-area: nome; font-weight: 700; }
+.dp-nome small { font-weight: 500; color: #6d5a61; white-space: nowrap; }
+.dp-preco { grid-area: preco; font-size: 0.88rem; color: #6d5a61; }
+.dp-qtd { grid-area: qtd; display: flex; align-items: center; gap: 4px; }
+.dp-qtd button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #4a0f26; color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.dp-qtd button:hover { background: #b4235a; }
+.dp-qtd output { min-width: 26px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.dp-whats { overflow: hidden; border-radius: 18px; background: #e9e2d8 radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1.4px) 0 0 / 14px 14px; }
+.dp-whats-topo { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 14px; background: #0f5a39; color: #fff; font-weight: 700; font-size: 0.95rem; }
+.dp-avatar { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #f1c27d; color: #4a2a00; font-size: 0.72rem; font-weight: 800; }
+.dp-balao { position: relative; margin: 14px 14px 16px auto; width: fit-content; max-width: 88%; padding: 10px 12px 20px; border-radius: 12px 2px 12px 12px; background: #d6f5c6; color: #1d2a20; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1); }
+.dp-mensagem { margin: 0; font-size: 0.9rem; line-height: 1.45; }
+.dp-hora { position: absolute; right: 10px; bottom: 4px; font-size: 0.68rem; color: #4f8a5e; }
+.dp-balao.pulou { animation: balao-pula 0.35s ease; }
+@keyframes balao-pula { 40% { transform: scale(1.03); } }
+
+/* 4. Botão em forma de notificação */
+.db-celular img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.db-aviso {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 76px;
+  left: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #1d2a20;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.db-aviso b { display: block; font-size: 0.78rem; }
+.db-aviso-icone { flex: none; width: 22px; height: 22px; border-radius: 6px; background: #0f7a3f; }
+.db-botao {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #0f7a3f;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.db-botao i { position: absolute; top: -3px; right: -3px; display: grid; place-items: center; width: 20px; height: 20px; border: 2px solid #fff; border-radius: 50%; background: #d92d3a; color: #fff; font: 700 0.68rem/1 var(--fonte); }
+/* Com a classe .tocar (posta pelo JS), o botão entra, o aviso sobe e o número pula */
+.demo-botao.tocar .db-botao { animation: db-entra 0.5s cubic-bezier(.3, 1.5, .5, 1) 0.2s both, db-pulso 1.8s ease-out 1.6s infinite; }
+.demo-botao.tocar .db-aviso { animation: db-aviso 0.55s cubic-bezier(.2, .9, .3, 1.2) 0.9s both; }
+.demo-botao.tocar .db-botao i { animation: db-numero 0.4s cubic-bezier(.3, 1.6, .5, 1) 1.3s both; }
+@keyframes db-entra { from { transform: scale(0); } }
+@keyframes db-aviso { from { opacity: 0; transform: translateY(16px) scale(0.92); } }
+@keyframes db-numero { from { transform: scale(0); } }
+@keyframes db-pulso { 0% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(15, 122, 63, 0.6); } 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 0 18px rgba(15, 122, 63, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-botao.tocar .db-botao, .demo-botao.tocar .db-aviso, .demo-botao.tocar .db-botao i, .dp-balao.pulou { animation: none; }
+  .dg-destaque img { transition: none; }
+}
+
+
 /* ---------- 5. MENOS MOVIMENTO ----------
    Tudo fica parado: as luzes, o chão, os cartões que flutuam */
 @media (prefers-reduced-motion: reduce) {

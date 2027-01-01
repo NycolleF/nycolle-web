@@ -168,12 +168,10 @@
     const digitando = q('.cv-digitando');
 
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
-    // Etapa 1: a conversa grande no meio; "digitando…" antes de cada mensagem
+    // Etapa 1: a conversa grande no meio. A 1ª mensagem já está lá (a janela nunca aparece vazia);
+    // "digitando…" antes de cada uma das outras
     tl.fromTo(q('.cv-chat'), { left: '20%', top: '8%', scale: 1 }, { left: '20%', top: '8%', scale: 1, duration: 0.01 }, 0)
-      .fromTo(digitando, { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.02)
-      .to(digitando, { opacity: 0, duration: 0.05 }, 0.14)
-      .from(q('.cv-msg-1'), { opacity: 0, y: 14, duration: 0.15 }, 0.15)
-      .to(digitando, { opacity: 1, duration: 0.05 }, 0.27)
+      .fromTo(digitando, { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.27)
       .to(digitando, { opacity: 0, duration: 0.05 }, 0.39)
       .from(q('.cv-msg-2'), { opacity: 0, y: 14, duration: 0.15 }, 0.4)
       .to(digitando, { opacity: 1, duration: 0.05 }, 0.52)
@@ -216,7 +214,8 @@
       etapas.forEach(function (etapa, i) {
         ScrollTrigger.create({
           trigger: etapa,
-          start: 'top 75%',
+          // a 1ª etapa começa assim que ela aparece na tela, para a conversa não ficar parada
+          start: i === 0 ? 'top bottom' : 'top 75%',
           end: 'bottom 75%',
           onToggle: function (s) {
             if (!s.isActive) return;
@@ -232,6 +231,168 @@
         onUpdate: function (s) { progresso(s.progress); }
       });
     }
+  }
+
+
+  /* ---------- 6. O QUE DÁ PARA COLOCAR NO SEU SITE ----------
+     Abas (setas ↑ ↓ ← → também trocam) e as quatro demonstrações.
+     Sem JavaScript, as demos ficam todas à mostra, uma embaixo da outra */
+  const recursos = document.querySelector('.recursos');
+  if (recursos) {
+    const abas = Array.from(recursos.querySelectorAll('[role="tab"]'));
+    const paineis = abas.map(function (aba) { return document.getElementById(aba.getAttribute('aria-controls')); });
+    const demoBotao = recursos.querySelector('.demo-botao');
+
+    function tocarAviso() {
+      // tira e põe a classe para a animação começar do zero
+      demoBotao.classList.remove('tocar');
+      void demoBotao.offsetWidth;
+      demoBotao.classList.add('tocar');
+    }
+
+    function escolher(i, focar) {
+      abas.forEach(function (aba, j) {
+        const sim = i === j;
+        aba.setAttribute('aria-selected', String(sim));
+        aba.tabIndex = sim ? 0 : -1;
+        paineis[j].hidden = !sim;
+      });
+      if (focar) abas[i].focus();
+      if (paineis[i] === demoBotao) tocarAviso();
+      if (temGsap) ScrollTrigger.refresh();
+    }
+    abas.forEach(function (aba, i) {
+      aba.addEventListener('click', function () { escolher(i, false); });
+      aba.addEventListener('keydown', function (e) {
+        const n = abas.length;
+        let alvo = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') alvo = (i + 1) % n;
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') alvo = (i - 1 + n) % n;
+        if (e.key === 'Home') alvo = 0;
+        if (e.key === 'End') alvo = n - 1;
+        if (alvo !== null) { e.preventDefault(); escolher(alvo, true); }
+      });
+    });
+    escolher(0, false);
+    recursos.querySelector('.db-repetir').addEventListener('click', tocarAviso);
+
+    // --- 1. Vídeo: 48 fotos do vídeo de abertura, desenhadas conforme a página rola ---
+    const celularVideo = recursos.querySelector('.dv-celular');
+    const tela = recursos.querySelector('.dv-canvas');
+    if (tela && !reduzir) {
+      const pincel = tela.getContext('2d');
+      const TOTAL = 48;
+      const fotos = [];
+      let ultimo = -1, carregou = false;
+      function desenhar(i) {
+        const foto = fotos[i];
+        if (!foto || !foto.complete || !foto.naturalWidth || i === ultimo) return;
+        ultimo = i;
+        // "cover": preenche o celular inteiro sem esticar a foto
+        const escala = Math.max(tela.width / foto.naturalWidth, tela.height / foto.naturalHeight);
+        const w = foto.naturalWidth * escala, h = foto.naturalHeight * escala;
+        pincel.drawImage(foto, (tela.width - w) / 2, (tela.height - h) / 2, w, h);
+      }
+      function carregar() {
+        if (carregou) return;
+        carregou = true;
+        for (let i = 0; i < TOTAL; i++) {
+          const foto = new Image();
+          foto.decoding = 'async';
+          foto.src = 'img/abertura/mobile/f_' + String(i * 3 + 1).padStart(4, '0') + '.webp';
+          if (i === 0) foto.onload = function () { desenhar(0); };
+          fotos.push(foto);
+        }
+      }
+      new IntersectionObserver(function (itens, obs) {
+        if (itens[0].isIntersecting) { carregar(); obs.disconnect(); }
+      }, { rootMargin: '800px 0px' }).observe(recursos);
+
+      // O quanto a seção já passou pela tela (0 a 1) escolhe a foto
+      function atualizar(progresso) {
+        celularVideo.style.setProperty('--andou', progresso.toFixed(3));
+        const i = Math.min(TOTAL - 1, Math.round(progresso * (TOTAL - 1)));
+        desenhar(i);
+      }
+      if (temGsap) {
+        ScrollTrigger.create({
+          trigger: recursos,
+          start: 'top 80%',
+          end: 'bottom 20%',
+          onUpdate: function (st) { atualizar(st.progress); }
+        });
+      } else {
+        window.addEventListener('scroll', function () {
+          const r = recursos.getBoundingClientRect();
+          const total = r.height + window.innerHeight * 0.6;
+          atualizar(Math.min(1, Math.max(0, (window.innerHeight * 0.8 - r.top) / total)));
+        }, { passive: true });
+      }
+    }
+
+    // --- 2. Galeria: a miniatura vira a foto em destaque ---
+    const destaque = recursos.querySelector('.dg-destaque img');
+    const legenda = recursos.querySelector('.dg-legenda');
+    const miniaturas = recursos.querySelectorAll('.dg-miniaturas button');
+    miniaturas.forEach(function (mini) {
+      mini.addEventListener('click', function () {
+        if (mini.getAttribute('aria-pressed') === 'true') return;
+        miniaturas.forEach(function (m) { m.setAttribute('aria-pressed', String(m === mini)); });
+        const trocar = function () {
+          destaque.src = mini.dataset.foto;
+          destaque.alt = mini.dataset.alt;
+          legenda.textContent = mini.dataset.legenda;
+          destaque.classList.remove('trocando');
+        };
+        if (reduzir) { trocar(); return; }
+        destaque.classList.add('trocando');
+        setTimeout(trocar, 180);
+      });
+    });
+
+    // --- 3. Pedido: + e − mudam a quantidade e a mensagem do WhatsApp se monta sozinha ---
+    const itens = recursos.querySelectorAll('.dp-cardapio li');
+    const mensagem = recursos.querySelector('.dp-mensagem');
+    const balao = recursos.querySelector('.dp-balao');
+    const real = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+    function montar() {
+      const linhas = [];
+      let total = 0;
+      itens.forEach(function (li) {
+        const qtd = parseInt(li.querySelector('output').value, 10) || 0;
+        if (!qtd) return;
+        const subtotal = qtd * parseFloat(li.dataset.preco);
+        total += subtotal;
+        linhas.push(qtd + 'x ' + li.dataset.produto + ': ' + real(subtotal));
+      });
+      mensagem.innerHTML = '';
+      const partes = linhas.length
+        ? ['Olá! Quero fazer um pedido:'].concat(linhas)
+        : ['Olá! Quero fazer um pedido:', '(escolha os produtos ao lado)'];
+      partes.forEach(function (texto, k) {
+        if (k) mensagem.appendChild(document.createElement('br'));
+        mensagem.appendChild(document.createTextNode(texto));
+      });
+      if (linhas.length) {
+        mensagem.appendChild(document.createElement('br'));
+        const b = document.createElement('b');
+        b.textContent = 'Total: ' + real(total);
+        mensagem.appendChild(b);
+      }
+      balao.classList.remove('pulou');
+      void balao.offsetWidth;
+      balao.classList.add('pulou');
+    }
+    itens.forEach(function (li) {
+      const saida = li.querySelector('output');
+      li.querySelectorAll('[data-mudar]').forEach(function (botao) {
+        botao.addEventListener('click', function () {
+          const novo = Math.min(9, Math.max(0, (parseInt(saida.value, 10) || 0) + parseInt(botao.dataset.mudar, 10)));
+          saida.value = novo;
+          montar();
+        });
+      });
+    });
   }
 
   /* ---------- 5. RECALCULAR AS POSIÇÕES ----------
