@@ -19,10 +19,6 @@
   <title>Simulador de Site Grátis para sua Empresa | Nyweb</title>
   <meta name="description" content="Veja agora como fica o site da sua empresa: digite o nome, escolha o ramo e as cores e confira a prévia no celular e no computador. Grátis e sem cadastro.">
   <link rel="canonical" href="https://sounyweb.com.br/simulador/">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#151116">
-
-  <!-- Open Graph: a prévia que aparece quando o link é colado no WhatsApp ou Instagram -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Nyweb">
@@ -31,7 +27,11 @@
   <meta property="og:description" content="Veja agora como fica o site da sua empresa: digite o nome, escolha o ramo e as cores e confira a prévia no celular e no computador. Grátis e sem cadastro.">
   <meta property="og:image" content="https://sounyweb.com.br/img/compartilhar.jpg">
   <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#151116">
 
+  <!-- Open Graph: a prévia que aparece quando o link é colado no WhatsApp ou Instagram -->
+                
   <!-- Fontes: Bricolage e Instrument Serif (as da Nyweb) + Fraunces e Inter (as do site de exemplo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,36 +41,59 @@
   <!-- A foto da abertura começa a baixar logo, porque é a primeira coisa que aparece na prévia -->
   <link rel="preload" as="image" href="img/abertura.webp" type="image/webp">
 
-  <link rel="stylesheet" href="../css/cookies.css">
+  <link rel="stylesheet" href="../css/comum.css">
   <link rel="stylesheet" href="simulador.css">
+  <link rel="stylesheet" href="visual.css">
   <!-- defer: os scripts rodam só depois que o HTML inteiro foi lido.
        ramos.js vem antes porque o simulador.js usa a lista que ele cria -->
   <script src="ramos.js" defer></script>
   <script src="simulador.js" defer></script>
+  <script src="entrada.js" defer></script>
+  <script src="../js/whatsapp.js" defer></script>
+  <script src="../js/site.js" defer></script>
   <script src="../js/cookies.js" defer></script>
 </head>
-<body>
+<body data-raiz="../">
 
   <!-- ===================== MENU DA NYWEB ===================== -->
-  <header class="menu">
-    <a href="../" class="marca">Nyweb<span>.</span></a>
-    <nav aria-label="Menu principal">
-      <ul>
+  <header class="sim-topo"><a href="../index.html"><img src="../img/logo.svg" alt="Nyweb, página inicial" width="48" height="48"></a></header>
+<button class="menu-abrir" type="button" aria-haspopup="dialog">Menu</button>
+<dialog class="mapa" aria-label="Menu">
+  <div class="mapa-facho" aria-hidden="true"></div>
+  <img class="mapa-farol" src="../img/farol.svg" alt="">
+  <button class="mapa-fechar" type="button">Fechar</button>
+  <nav class="mapa-principal" aria-label="Menu principal"><ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="../simulador/index.html" aria-current="page">Simule seu site</a></li>
         <li><a href="../modelos.html">Modelos</a></li>
+        <li><a href="../recursos.html">Recursos</a></li>
         <li><a href="../pacotes.html">Pacotes</a></li>
         <li><a href="../como-funciona.html">Como funciona</a></li>
+        <li><a href="../sobre.html">Sobre</a></li>
         <li><a href="../contato.html">Contato</a></li>
-      </ul>
-    </nav>
-  </header>
+  </ul></nav>
+  <nav class="mapa-lado" aria-label="Sites por ramo e redes">
+    <ul class="ramos">
+        <li><a href="../site-para-advogado.html">Advogado</a></li>
+        <li><a href="../site-para-contador.html">Contador</a></li>
+        <li><a href="../site-para-moveis-planejados.html">Móveis planejados</a></li>
+        <li><a href="../site-para-oficina-mecanica.html">Oficina mecânica</a></li>
+        <li><a href="../site-para-clinica-e-consultorio.html">Clínica e consultório</a></li>
+        <li><a href="../site-para-pet-shop.html">Pet shop</a></li>
+        <li><a href="../criacao-de-sites-rio-grande.html">Sites em Rio Grande</a></li>
+    </ul>
+    <ul><li><a href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/5553991250329" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+  </nav>
+</dialog>
+
 
   <main id="topo">
 
     <!-- ===================== ABERTURA DO SIMULADOR ===================== -->
     <section class="intro">
-      <p class="selo"><span class="ponto" aria-hidden="true"></span> Simulador grátis · leva 1 minuto</p>
+      
       <!-- O ÚNICO h1 da página (regra de SEO) -->
-      <h1>Veja agora como fica <em>o site da sua empresa</em></h1>
+      <h1>Veja agora como fica o site da sua empresa</h1>
       <p class="intro-texto">Digite o nome do seu negócio, escolha as cores e veja a prévia se montar na hora, no celular e no computador.</p>
     </section>
 
@@ -212,7 +235,7 @@
 
     <!-- ===================== O QUE MUDA NO SITE DE VERDADE ===================== -->
     <section class="depois">
-      <h2>No seu site de verdade, <em>tudo é seu</em></h2>
+      <h2>No seu site de verdade, tudo é seu</h2>
       <ul class="depois-lista">
         <li><strong>Seus textos e suas fotos</strong><span>Escritos para o seu negócio, com os seus trabalhos e a sua forma de atender.</span></li>
         <li><strong>Feito para aparecer no Google</strong><span>Título, descrição e estrutura pensados para quem procura o seu serviço na sua cidade.</span></li>
@@ -229,10 +252,34 @@
   </div>
 
   <!-- ===================== RODAPÉ ===================== -->
-  <footer class="rodape">
-    <a href="../" class="marca">Nyweb<span>.</span></a>
-    <p>Criação de sites profissionais para empresas e profissionais liberais de todo o Brasil.</p>
-    <p class="credito">© <span id="ano">2026</span> Nyweb · <a href="../privacidade.html">Política de privacidade</a> · <a href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a></p>
-  </footer>
+  <footer class="pe">
+  <div class="pe-grade">
+    <div><a href="../index.html"><img src="../img/logo.svg" alt="Nyweb, página inicial" width="56" height="56"></a>
+      <p>Criação de sites profissionais para empresas e profissionais liberais de todo o Brasil.</p></div>
+    <nav aria-label="Páginas do site"><ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="../simulador/index.html" aria-current="page">Simule seu site</a></li>
+        <li><a href="../modelos.html">Modelos</a></li>
+        <li><a href="../recursos.html">Recursos</a></li>
+        <li><a href="../pacotes.html">Pacotes</a></li>
+        <li><a href="../como-funciona.html">Como funciona</a></li>
+        <li><a href="../sobre.html">Sobre</a></li>
+        <li><a href="../contato.html">Contato</a></li>
+    </ul></nav>
+    <nav aria-label="Sites por ramo, no rodapé"><ul>
+        <li><a href="../site-para-advogado.html">Advogado</a></li>
+        <li><a href="../site-para-contador.html">Contador</a></li>
+        <li><a href="../site-para-moveis-planejados.html">Móveis planejados</a></li>
+        <li><a href="../site-para-oficina-mecanica.html">Oficina mecânica</a></li>
+        <li><a href="../site-para-clinica-e-consultorio.html">Clínica e consultório</a></li>
+        <li><a href="../site-para-pet-shop.html">Pet shop</a></li>
+        <li><a href="../criacao-de-sites-rio-grande.html">Sites em Rio Grande</a></li>
+    </ul></nav>
+    <ul><li><a href="https://wa.me/5553991250329" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/nycolle-fiussen-6b8673174/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="mailto:nycollef.profissional@gmail.com">E-mail</a></li></ul>
+  </div>
+  <p class="credito">© <span data-ano id="ano">2027</span> Nyweb. Atendimento em todo o Brasil. <a href="../privacidade.html">Política de privacidade</a></p>
+  <p class="pe-nome" aria-hidden="true">Nyweb</p>
+</footer>
+
 </body>
 </html>

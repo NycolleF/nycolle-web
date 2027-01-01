@@ -2,11 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Modelos de Site por Ramo, com Exemplos | Nyweb</title>
   <meta name="description" content="Veja modelos de site para advogado, contador, oficina, clínica, pet shop e móveis planejados, em versão cinematográfica ou de uma página. Peça seu orçamento.">
   <link rel="canonical" href="https://sounyweb.com.br/modelos.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Nyweb">
@@ -15,355 +14,276 @@
   <meta property="og:description" content="Veja modelos de site para advogado, contador, oficina, clínica, pet shop e móveis planejados, em versão cinematográfica ou de uma página. Peça seu orçamento.">
   <meta property="og:image" content="https://sounyweb.com.br/img/compartilhar.jpg">
   <meta name="twitter:card" content="summary_large_image">
-
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Serif:ital@1&display=swap"></noscript>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/cookies.css">
-  <link rel="stylesheet" href="css/index.css">
-  <link rel="stylesheet" href="css/ramo.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/comum.css">
   <link rel="stylesheet" href="css/paginas.css">
-  <!-- O mesmo JavaScript da página inicial: menu com sombra, blocos que aparecem ao rolar,
-       preços que contam e confete no WhatsApp. O que não existe nesta página é pulado -->
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/index.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/whatsapp.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/final.js" defer></script>
   <script src="js/cookies.js" defer></script>
 </head>
 <body>
-
-  <header class="menu">
-    <a href="index.html" class="marca">Nyweb</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="simulador/">Simule seu site grátis</a></li>
+<header class="topo" style="z-index:6">
+  <a href="index.html"><img src="img/logo.svg" alt="Nyweb, página inicial" width="48" height="48"></a>
+</header>
+<button class="menu-abrir" type="button" aria-haspopup="dialog">Menu</button>
+<dialog class="mapa" aria-label="Menu">
+  <div class="mapa-facho" aria-hidden="true"></div>
+  <img class="mapa-farol" src="img/farol.svg" alt="">
+  <button class="mapa-fechar" type="button">Fechar</button>
+  <nav class="mapa-principal" aria-label="Menu principal"><ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="simulador/index.html">Simule seu site</a></li>
         <li><a href="modelos.html" aria-current="page">Modelos</a></li>
+        <li><a href="recursos.html">Recursos</a></li>
         <li><a href="pacotes.html">Pacotes</a></li>
         <li><a href="como-funciona.html">Como funciona</a></li>
         <li><a href="sobre.html">Sobre</a></li>
         <li><a href="contato.html">Contato</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-principal" href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
-  </header>
+  </ul></nav>
+  <nav class="mapa-lado" aria-label="Sites por ramo e redes">
+    <ul class="ramos">
+        <li><a href="site-para-advogado.html">Advogado</a></li>
+        <li><a href="site-para-contador.html">Contador</a></li>
+        <li><a href="site-para-moveis-planejados.html">Móveis planejados</a></li>
+        <li><a href="site-para-oficina-mecanica.html">Oficina mecânica</a></li>
+        <li><a href="site-para-clinica-e-consultorio.html">Clínica e consultório</a></li>
+        <li><a href="site-para-pet-shop.html">Pet shop</a></li>
+        <li><a href="criacao-de-sites-rio-grande.html">Sites em Rio Grande</a></li>
+    </ul>
+    <ul><li><a href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/5553991250329" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+  </nav>
+</dialog>
 
-  <main>
-    <section class="pagina-topo" id="topo">
-      <p class="sobre">Modelos</p>
-      <h1>Modelos de site para o <em>seu ramo</em></h1>
-      <p class="ramo-intro">Cada ramo tem dois jeitos de começar: um site cinematográfico, com várias páginas e uma abertura que anda conforme a rolagem, ou um site de uma página só, direto e profissional. Eu adapto cores, fotos e textos para a sua marca.</p>
-    </section>
-
-    <nav class="atalhos-ramos" aria-label="Ir para o ramo">
-      <ul class="ramos-links">
-        <li><a href="#advogado">Advogado</a></li>
-        <li><a href="#contador">Contador</a></li>
-        <li><a href="#moveis">Móveis planejados</a></li>
-        <li><a href="#oficina">Oficina mecânica</a></li>
-        <li><a href="#clinica">Clínica e consultório</a></li>
-        <li><a href="#petshop">Pet shop</a></li>
-        <li><a href="#outros">Outros ramos</a></li>
-      </ul>
-    </nav>
-
-    <section class="ramo-bloco" id="advogado">
-      <p class="sobre">Modelos por ramo</p>
-      <h2>Advogado</h2>
-      <p>Áreas de atuação claras, tom sóbrio e o primeiro contato discreto pelo WhatsApp. <a href="site-para-advogado.html">Como um site ajuda esse ramo →</a></p>
-      <div class="cartoes">
-        <article class="cartao">
-          <a class="previa" href="projeto-helena-vasconcellos.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/helena-vasconcellos.jpg" alt="Projeto conceitual de site para o escritório de advocacia Helena Vasconcellos" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Cinematográfico · 4 páginas</p>
-          <h3>Helena Vasconcellos</h3>
+<main>
+  <section class="capa hora-mata" id="topo">
+    <div class="c-texto"><h1>Modelos de site para o seu ramo</h1><p>Cada ramo tem dois jeitos de começar: um site cinematográfico, com várias páginas e uma abertura que anda conforme a rolagem, ou um site de uma página só, direto e profissional. Eu adapto cores, fotos e textos para a sua marca.</p>
+      <ul class="atalhos" aria-label="Ir para o ramo"><li><a href="#advogado">Advogado</a></li>
+<li><a href="#contador">Contador</a></li>
+<li><a href="#moveis">Móveis planejados</a></li>
+<li><a href="#oficina">Oficina mecânica</a></li>
+<li><a href="#clinica">Clínica e consultório</a></li>
+<li><a href="#petshop">Pet shop</a></li>
+<li><a href="#outros">Outros ramos</a></li></ul></div>
+    <div class="c-sol" style="--p:8"></div><div class="c-mar" style="--p:14"></div><img class="c-dunas" style="--p:34" src="img/dunas.svg" alt=""><img class="c-capim" style="--p:38" src="img/capim.svg" alt=""><div class="c-previas" aria-hidden="true"><span class="janela"><img src="img/projetos/torque.jpg" alt="" width="960" height="600"></span><span class="janela"><img src="img/projetos/cine-nutricionista.jpg" alt="" width="960" height="600"></span><span class="janela"><img src="img/projetos/vao-livre.jpg" alt="" width="960" height="600"></span></div>
+  </section>
+  <section class="ramo bloco" id="advogado">
+    <div class="ramo-nome"><h2>Advogado</h2><p>Áreas de atuação claras, tom sóbrio e o primeiro contato discreto pelo WhatsApp. <a href="site-para-advogado.html">Como um site ajuda esse ramo</a></p></div>
+      <div class="obras">
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/helena-vasconcellos.jpg" alt="Projeto conceitual de site para o escritório de advocacia Helena Vasconcellos" width="960" height="600" loading="lazy"></span>
+          <h3><a href="projeto-helena-vasconcellos.html" target="_blank" rel="noopener">Helena Vasconcellos</a></h3>
+          <p class="tipo">Cinematográfico, 4 páginas</p>
           <p>Escritório fictício de direito empresarial, com abertura que anda com a rolagem, serviços, artigos e contato.</p>
-          <a href="projeto-helena-vasconcellos.html">Ver o projeto</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="modelo-advogado.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/simples-advogado.jpg" alt="Modelo de site de uma página para o escritório de advocacia fictício Rocha &amp; Lemos" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Simples · 1 página</p>
-          <h3>Rocha &amp; Lemos Advocacia</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/simples-advogado.jpg" alt="Modelo de site de uma página para o escritório de advocacia fictício Rocha &amp; Lemos" width="960" height="600" loading="lazy"></span>
+          <h3><a href="modelo-advogado.html" target="_blank" rel="noopener">Rocha &amp; Lemos Advocacia</a></h3>
+          <p class="tipo">Simples, 1 página</p>
           <p>Áreas de atuação, como o escritório atende, dúvidas e conversa marcada pelo WhatsApp.</p>
-          <a href="modelo-advogado.html">Ver o site</a>
         </article>
       </div>
-    </section>
-
-    <section class="ramo-bloco" id="contador">
-      <p class="sobre">Modelos por ramo</p>
-      <h2>Contador</h2>
-      <p>Serviços explicados sem complicação e pedidos de orçamento que já chegam organizados. <a href="site-para-contador.html">Como um site ajuda esse ramo →</a></p>
-      <div class="cartoes">
-        <article class="cartao">
-          <a class="previa" href="lastro-contabilidade/" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/cine-contador.jpg" alt="Início do site da Lastro Contabilidade, escritório fictício" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Cinematográfico · 4 páginas</p>
-          <h3>Lastro Contabilidade</h3>
+  </section>
+  <section class="ramo bloco" id="contador">
+    <div class="ramo-nome"><h2>Contador</h2><p>Serviços explicados sem complicação e pedidos de orçamento que já chegam organizados. <a href="site-para-contador.html">Como um site ajuda esse ramo</a></p></div>
+      <div class="obras">
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/cine-contador.jpg" alt="Início do site da Lastro Contabilidade, escritório fictício" width="960" height="600" loading="lazy"></span>
+          <h3><a href="lastro-contabilidade/" target="_blank" rel="noopener">Lastro Contabilidade</a></h3>
+          <p class="tipo">Cinematográfico, 4 páginas</p>
           <p>As fotos do escritório mudam conforme a pessoa rola. Serviços, o escritório e contato pelo WhatsApp.</p>
-          <a href="lastro-contabilidade/">Ver o site</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="modelo-contador.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/simples-contador.jpg" alt="Modelo de site de uma página para o escritório de contabilidade fictício Prumo" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Simples · 1 página</p>
-          <h3>Prumo Contabilidade</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/simples-contador.jpg" alt="Modelo de site de uma página para o escritório de contabilidade fictício Prumo" width="960" height="600" loading="lazy"></span>
+          <h3><a href="modelo-contador.html" target="_blank" rel="noopener">Prumo Contabilidade</a></h3>
+          <p class="tipo">Simples, 1 página</p>
           <p>Abertura de empresa, MEI, folha e imposto de renda, com troca de contador explicada.</p>
-          <a href="modelo-contador.html">Ver o site</a>
         </article>
       </div>
-    </section>
-
-    <section class="ramo-bloco" id="moveis">
-      <p class="sobre">Modelos por ramo</p>
-      <h2>Móveis planejados</h2>
-      <p>Projetos em fotos grandes, ambientes por cômodo e orçamento pedido com as medidas. <a href="site-para-moveis-planejados.html">Como um site ajuda esse ramo →</a></p>
-      <div class="cartoes">
-        <article class="cartao">
-          <a class="previa" href="vao-livre/" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/vao-livre.jpg" alt="Início do site da Vão Livre Planejados, loja fictícia" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Interativo · 1 página</p>
-          <h3>Vão Livre Planejados</h3>
+  </section>
+  <section class="ramo bloco" id="moveis">
+    <div class="ramo-nome"><h2>Móveis planejados</h2><p>Projetos em fotos grandes, ambientes por cômodo e orçamento pedido com as medidas. <a href="site-para-moveis-planejados.html">Como um site ajuda esse ramo</a></p></div>
+      <div class="obras">
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/vao-livre.jpg" alt="Início do site da Vão Livre Planejados, loja fictícia" width="960" height="600" loading="lazy"></span>
+          <h3><a href="vao-livre/" target="_blank" rel="noopener">Vão Livre Planejados</a></h3>
+          <p class="tipo">Interativo, 1 página</p>
           <p>A pessoa arrasta e vê a cozinha montada, escolhe ambiente, medida e acabamento, e o pedido vai pronto pelo WhatsApp.</p>
-          <a href="vao-livre/">Ver o site</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="casa-lenho/" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/casa-lenho.jpg" alt="Início do site da Casa Lenho Móveis Planejados" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Cinematográfico · 5 páginas</p>
-          <h3>Casa Lenho Móveis Planejados</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/casa-lenho.jpg" alt="Início do site da Casa Lenho Móveis Planejados" width="960" height="600" loading="lazy"></span>
+          <h3><a href="casa-lenho/" target="_blank" rel="noopener">Casa Lenho Móveis Planejados</a></h3>
+          <p class="tipo">Cinematográfico, 5 páginas</p>
           <p>A cozinha vai sendo montada conforme a pessoa rola. Cozinhas, dormitórios, home office e o passo a passo do projeto.</p>
-          <a href="casa-lenho/">Ver o site</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="modelo-moveis-planejados.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/simples-moveis-planejados.jpg" alt="Modelo de site de uma página para a marcenaria fictícia Atelier Freijó" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Simples · 1 página</p>
-          <h3>Atelier Freijó</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/simples-moveis-planejados.jpg" alt="Modelo de site de uma página para a marcenaria fictícia Atelier Freijó" width="960" height="600" loading="lazy"></span>
+          <h3><a href="modelo-moveis-planejados.html" target="_blank" rel="noopener">Atelier Freijó</a></h3>
+          <p class="tipo">Simples, 1 página</p>
           <p>Ambientes, fotos dos trabalhos e o caminho da medição até a montagem.</p>
-          <a href="modelo-moveis-planejados.html">Ver o site</a>
         </article>
       </div>
-    </section>
-
-    <section class="ramo-bloco" id="oficina">
-      <p class="sobre">Modelos por ramo</p>
-      <h2>Oficina mecânica</h2>
-      <p>Serviços explicados como o motorista fala, horário à vista e agendamento com mensagem pronta. <a href="site-para-oficina-mecanica.html">Como um site ajuda esse ramo →</a></p>
-      <div class="cartoes">
-        <article class="cartao">
-          <a class="previa" href="torque.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/torque.jpg" alt="Início do site da Torque Centro Automotivo" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Cinematográfico · 5 páginas</p>
-          <h3>Torque Centro Automotivo</h3>
+  </section>
+  <section class="ramo bloco" id="oficina">
+    <div class="ramo-nome"><h2>Oficina mecânica</h2><p>Serviços explicados como o motorista fala, horário à vista e agendamento com mensagem pronta. <a href="site-para-oficina-mecanica.html">Como um site ajuda esse ramo</a></p></div>
+      <div class="obras">
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/torque.jpg" alt="Início do site da Torque Centro Automotivo" width="960" height="600" loading="lazy"></span>
+          <h3><a href="torque.html" target="_blank" rel="noopener">Torque Centro Automotivo</a></h3>
+          <p class="tipo">Cinematográfico, 5 páginas</p>
           <p>A câmera entra na oficina conforme a pessoa rola. História, serviços, sala de espera e agendamento.</p>
-          <a href="torque.html">Ver o site</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="modelo-oficina.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/simples-oficina.jpg" alt="Modelo de site de uma página para a oficina mecânica fictícia Garagem Sul" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Simples · 1 página</p>
-          <h3>Garagem Sul</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/simples-oficina.jpg" alt="Modelo de site de uma página para a oficina mecânica fictícia Garagem Sul" width="960" height="600" loading="lazy"></span>
+          <h3><a href="modelo-oficina.html" target="_blank" rel="noopener">Garagem Sul</a></h3>
+          <p class="tipo">Simples, 1 página</p>
           <p>Serviços, orçamento com foto antes de começar e agendamento pelo WhatsApp.</p>
-          <a href="modelo-oficina.html">Ver o site</a>
         </article>
       </div>
-    </section>
-
-    <section class="ramo-bloco" id="clinica">
-      <p class="sobre">Modelos por ramo</p>
-      <h2>Clínica e consultório</h2>
-      <p>Equipe e especialidades apresentadas com cuidado e consulta marcada pelo WhatsApp. <a href="site-para-clinica-e-consultorio.html">Como um site ajuda esse ramo →</a></p>
-      <div class="cartoes">
-        <article class="cartao">
-          <a class="previa" href="clinica-sereno/" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/cine-clinica.jpg" alt="Início do site da Clínica Sereno, clínica fictícia" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Cinematográfico · 4 páginas</p>
-          <h3>Clínica Sereno</h3>
+  </section>
+  <section class="ramo bloco" id="clinica">
+    <div class="ramo-nome"><h2>Clínica e consultório</h2><p>Equipe e especialidades apresentadas com cuidado e consulta marcada pelo WhatsApp. <a href="site-para-clinica-e-consultorio.html">Como um site ajuda esse ramo</a></p></div>
+      <div class="obras">
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/cine-clinica.jpg" alt="Início do site da Clínica Sereno, clínica fictícia" width="960" height="600" loading="lazy"></span>
+          <h3><a href="clinica-sereno/" target="_blank" rel="noopener">Clínica Sereno</a></h3>
+          <p class="tipo">Cinematográfico, 4 páginas</p>
           <p>As fotos da clínica mudam conforme a pessoa rola. Especialidades, a clínica por dentro e consulta marcada pelo WhatsApp.</p>
-          <a href="clinica-sereno/">Ver o site</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="folha-miuda/" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/cine-nutricionista.jpg" alt="Início do site da Folha Miúda Nutrição, consultório fictício" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Cinematográfico · 5 páginas</p>
-          <h3>Folha Miúda Nutrição</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/cine-nutricionista.jpg" alt="Início do site da Folha Miúda Nutrição, consultório fictício" width="960" height="600" loading="lazy"></span>
+          <h3><a href="folha-miuda/" target="_blank" rel="noopener">Folha Miúda Nutrição</a></h3>
+          <p class="tipo">Cinematográfico, 5 páginas</p>
           <p>O prato gira e atravessa a tela conforme a pessoa rola. Atendimentos, etapas do acompanhamento e consulta marcada pelo WhatsApp.</p>
-          <a href="folha-miuda/">Ver o site</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="modelo-clinica.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/simples-clinica.jpg" alt="Modelo de site de uma página para a clínica fictícia Clínica Maré" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Simples · 1 página</p>
-          <h3>Clínica Maré</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/simples-clinica.jpg" alt="Modelo de site de uma página para a clínica fictícia Clínica Maré" width="960" height="600" loading="lazy"></span>
+          <h3><a href="modelo-clinica.html" target="_blank" rel="noopener">Clínica Maré</a></h3>
+          <p class="tipo">Simples, 1 página</p>
           <p>Especialidades, primeira consulta passo a passo e consulta marcada pelo WhatsApp.</p>
-          <a href="modelo-clinica.html">Ver o site</a>
         </article>
       </div>
-    </section>
-
-    <section class="ramo-bloco" id="petshop">
-      <p class="sobre">Modelos por ramo</p>
-      <h2>Pet shop</h2>
-      <p>Produtos com preço, banho e tosa com hora marcada e entrega no mesmo dia. <a href="site-para-pet-shop.html">Como um site ajuda esse ramo →</a></p>
-      <div class="cartoes">
-        <article class="cartao">
-          <a class="previa" href="quintal-dos-bichos/" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/cine-pet.jpg" alt="Início do site do Quintal dos Bichos, pet shop fictício" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Cinematográfico · 4 páginas</p>
-          <h3>Quintal dos Bichos</h3>
+  </section>
+  <section class="ramo bloco" id="petshop">
+    <div class="ramo-nome"><h2>Pet shop</h2><p>Produtos com preço, banho e tosa com hora marcada e entrega no mesmo dia. <a href="site-para-pet-shop.html">Como um site ajuda esse ramo</a></p></div>
+      <div class="obras">
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/cine-pet.jpg" alt="Início do site do Quintal dos Bichos, pet shop fictício" width="960" height="600" loading="lazy"></span>
+          <h3><a href="quintal-dos-bichos/" target="_blank" rel="noopener">Quintal dos Bichos</a></h3>
+          <p class="tipo">Cinematográfico, 4 páginas</p>
           <p>As fotos dos bichos mudam conforme a pessoa rola. Banho e tosa, loja com entrega e horário marcado pelo WhatsApp.</p>
-          <a href="quintal-dos-bichos/">Ver o site</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="modelo-pet-shop.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/simples-pet-shop.jpg" alt="Modelo de site de uma página para o pet shop fictício Bicho Feliz" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Simples · 1 página</p>
-          <h3>Bicho Feliz Pet Shop</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/simples-pet-shop.jpg" alt="Modelo de site de uma página para o pet shop fictício Bicho Feliz" width="960" height="600" loading="lazy"></span>
+          <h3><a href="modelo-pet-shop.html" target="_blank" rel="noopener">Bicho Feliz Pet Shop</a></h3>
+          <p class="tipo">Simples, 1 página</p>
           <p>Banho e tosa com preço, produtos e entrega no bairro pedida pelo WhatsApp.</p>
-          <a href="modelo-pet-shop.html">Ver o site</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="casa-de-racao.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-casa-de-racao.jpg" alt="Modelo de site para casa de ração e pet shop com produtos e preços" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Várias páginas · 4 páginas</p>
-          <h3>Amigo Fiel Rações</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/modelo-casa-de-racao.jpg" alt="Modelo de site para casa de ração e pet shop com produtos e preços" width="960" height="600" loading="lazy"></span>
+          <h3><a href="casa-de-racao.html" target="_blank" rel="noopener">Amigo Fiel Rações</a></h3>
+          <p class="tipo">Várias páginas, 4 páginas</p>
           <p>Início, produtos, banho e tosa, entrega e contato, cada um na sua página.</p>
-          <a href="casa-de-racao.html">Ver o site</a>
         </article>
       </div>
-    </section>
-
-    <section class="ramo-bloco" id="outros">
-      <p class="sobre">Outros ramos</p>
-      <h2>Mais modelos prontos</h2>
-      <p>Não achou o seu ramo? A estrutura de qualquer um destes serve de ponto de partida.</p>
-      <div class="cartoes">
-        <article class="cartao">
-          <a class="previa" href="salao.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-salao.jpg" alt="Modelo de site para salão de beleza com serviços e preços" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Landing page</p>
-          <h3>Salão de beleza</h3>
+  </section>
+  <section class="ramo bloco" id="outros">
+    <div class="ramo-nome"><h2>Mais modelos prontos</h2><p>Não achou o seu ramo? A estrutura de qualquer um destes serve de ponto de partida.</p></div>
+      <div class="obras">
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/modelo-salao.jpg" alt="Modelo de site para salão de beleza com serviços e preços" width="960" height="600" loading="lazy"></span>
+          <h3><a href="salao.html" target="_blank" rel="noopener">Salão de beleza</a></h3>
+          <p class="tipo">Landing page</p>
           <p>Serviços com preços, trabalhos, equipe e agendamento.</p>
-          <a href="salao.html">Ver o modelo</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="padaria.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-padaria.jpg" alt="Modelo de site para padaria com cardápio e carrinho" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Site com pedidos</p>
-          <h3>Padaria e confeitaria</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/modelo-padaria.jpg" alt="Modelo de site para padaria com cardápio e carrinho" width="960" height="600" loading="lazy"></span>
+          <h3><a href="padaria.html" target="_blank" rel="noopener">Padaria e confeitaria</a></h3>
+          <p class="tipo">Site com pedidos</p>
           <p>O cliente monta o pedido no site e ele chega pronto no WhatsApp.</p>
-          <a href="padaria.html">Ver o modelo</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="pizzaria.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-pizzaria.jpg" alt="Modelo de site para pizzaria com a montagem da pizza meio a meio" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Site com pedidos</p>
-          <h3>Pizzaria</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/modelo-pizzaria.jpg" alt="Modelo de site para pizzaria com a montagem da pizza meio a meio" width="960" height="600" loading="lazy"></span>
+          <h3><a href="pizzaria.html" target="_blank" rel="noopener">Pizzaria</a></h3>
+          <p class="tipo">Site com pedidos</p>
           <p>O cliente monta a pizza, escolhe a bebida e vê o total com a entrega.</p>
-          <a href="pizzaria.html">Ver o modelo</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="fotografia.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/fotografia.jpg" alt="Início do site da Lina Prado Fotografia" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Site delicado</p>
-          <h3>Fotografia</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/fotografia.jpg" alt="Início do site da Lina Prado Fotografia" width="960" height="600" loading="lazy"></span>
+          <h3><a href="fotografia.html" target="_blank" rel="noopener">Fotografia</a></h3>
+          <p class="tipo">Site delicado</p>
           <p>Ensaios de gestante, bebê e família, pacotes e reserva de data pelo WhatsApp.</p>
-          <a href="fotografia.html">Ver o site</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="barbearia.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-barbearia.jpg" alt="Modelo de site para barbearia com agendamento de horário" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Landing page</p>
-          <h3>Barbearia</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/modelo-barbearia.jpg" alt="Modelo de site para barbearia com agendamento de horário" width="960" height="600" loading="lazy"></span>
+          <h3><a href="barbearia.html" target="_blank" rel="noopener">Barbearia</a></h3>
+          <p class="tipo">Landing page</p>
           <p>O cliente experimenta o corte no desenho e marca a hora.</p>
-          <a href="barbearia.html">Ver o modelo</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="climatizacao.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-climatizacao.jpg" alt="Modelo de site para empresa de ar-condicionado com cálculo do aparelho" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Landing page</p>
-          <h3>Ar-condicionado</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/modelo-climatizacao.jpg" alt="Modelo de site para empresa de ar-condicionado com cálculo do aparelho" width="960" height="600" loading="lazy"></span>
+          <h3><a href="climatizacao.html" target="_blank" rel="noopener">Ar-condicionado</a></h3>
+          <p class="tipo">Landing page</p>
           <p>O cliente acha o aparelho certo, o gasto de luz e até o defeito.</p>
-          <a href="climatizacao.html">Ver o modelo</a>
         </article>
-        <article class="cartao">
-          <a class="previa" href="danca.html" aria-hidden="true" tabindex="-1">
-            <img src="img/portfolio/modelo-danca.jpg" alt="Modelo de site para escola de dança com a grade de aulas" width="960" height="600" loading="lazy">
-          </a>
-          <p class="tipo-site">Landing page</p>
-          <h3>Escola de dança</h3>
+        <article class="obra">
+          <span class="janela"><img src="img/projetos/modelo-danca.jpg" alt="Modelo de site para escola de dança com a grade de aulas" width="960" height="600" loading="lazy"></span>
+          <h3><a href="danca.html" target="_blank" rel="noopener">Escola de dança</a></h3>
+          <p class="tipo">Landing page</p>
           <p>O aluno acha a aula na grade e aprende o primeiro passo na tela.</p>
-          <a href="danca.html">Ver o modelo</a>
         </article>
       </div>
-    </section>
+  </section>
 
-    <section id="contato">
-      <h2>Vamos colocar o seu negócio <em>na internet</em>?</h2>
+
+  <section class="final" id="contato">
+    <h2 class="chamada">Vamos colocar o seu negócio na internet?</h2>
+    <div class="chao">
+      <svg class="duna-final" viewBox="0 0 1600 130" preserveAspectRatio="none" aria-hidden="true"><path fill="#4a0f26" d="M0 40C220-10 420 10 640 50s420 40 620 0 240-40 340-30V130H0z"/><path fill="#24060f" d="M0 92c240-50 460-30 700 4s460 10 640-20 200-14 260-6v62H0z"/></svg>
       <p>Me chama no WhatsApp e eu respondo pessoalmente.</p>
-      <a class="btn btn-principal" href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp</a>
-    </section>
-  </main>
-
-  <footer>
-    <div class="rodape">
-      <div>
-        <a href="index.html" class="marca">Nyweb</a>
-        <p>Criação de sites profissionais para empresas e profissionais liberais de todo o Brasil.</p>
-        <p><a class="voltar-inicio" href="index.html">← Voltar para a página inicial</a></p>
-      </div>
-      <nav aria-label="Páginas do site">
-        <ul>
-          <li><a href="index.html">Início</a></li>
-          <li><a href="simulador/">Simule seu site grátis</a></li>
-          <li><a href="modelos.html">Modelos</a></li>
-          <li><a href="pacotes.html">Pacotes</a></li>
-          <li><a href="como-funciona.html">Como funciona</a></li>
-          <li><a href="sobre.html">Sobre</a></li>
-          <li><a href="contato.html">Contato</a></li>
-          <li><a href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Sites por ramo">
-        <ul>
-          <li><a href="site-para-advogado.html">Site para advogado</a></li>
-          <li><a href="site-para-contador.html">Site para contador</a></li>
-          <li><a href="site-para-moveis-planejados.html">Site para móveis planejados</a></li>
-          <li><a href="site-para-oficina-mecanica.html">Site para oficina mecânica</a></li>
-          <li><a href="site-para-clinica-e-consultorio.html">Site para clínica e consultório</a></li>
-          <li><a href="site-para-pet-shop.html">Site para pet shop</a></li>
-        </ul>
-      </nav>
+      <a class="aviso" href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+        <span class="aviso-topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3z"/><path fill="#0f7a3f" d="M9.300 7.600c-.3-.6-.9-.5-1.300-.1-.7.700-.9 1.700-.5 2.900.9 2.700 3.200 5 6 5.900 1.300.4 2.300.1 2.900-.7.400-.5.300-1-.2-1.300l-1.600-.9c-.4-.2-.8-.1-1 .2l-.6.7c-1.300-.6-2.400-1.700-3-3l.7-.6c.3-.3.3-.6.200-1z"/></svg><span>WhatsApp</span><span class="aviso-hora">agora</span></span>
+        <span class="aviso-nome">Nycolle, da Nyweb</span>
+        <span class="aviso-texto">Oi! Me conta do seu negócio?</span>
+        <span class="aviso-acao">Responder no WhatsApp</span>
+      </a>
     </div>
-    <p class="credito">© <span id="ano">2026</span> Nyweb · Atendimento em todo o Brasil · <a href="privacidade.html">Política de privacidade</a></p>
-  </footer>
-
-  <a class="whats-flutuante" href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
-    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.04.7C5.77.7.67 5.8.67 12.07c0 2 .52 3.96 1.52 5.68L.57 23.7l6.08-1.6a11.3 11.3 0 0 0 5.39 1.37h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
-  </a>
-
+  </section>
+</main>
+<a class="fab" href="https://wa.me/5553991250329?text=Ol%C3%A1%2C%20Nycolle!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3z"/><path fill="#0f7a3f" d="M9.300 7.600c-.3-.6-.9-.5-1.300-.1-.7.700-.9 1.700-.5 2.900.9 2.700 3.200 5 6 5.900 1.300.4 2.300.1 2.900-.7.400-.5.300-1-.2-1.300l-1.600-.9c-.4-.2-.8-.1-1 .2l-.6.7c-1.300-.6-2.400-1.700-3-3l.7-.6c.3-.3.3-.6.200-1z"/></svg></a>
+<footer class="pe">
+  <div class="pe-grade">
+    <div><a href="index.html"><img src="img/logo.svg" alt="Nyweb, página inicial" width="56" height="56"></a>
+      <p>Criação de sites profissionais para empresas e profissionais liberais de todo o Brasil.</p></div>
+    <nav aria-label="Páginas do site"><ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="simulador/index.html">Simule seu site</a></li>
+        <li><a href="modelos.html" aria-current="page">Modelos</a></li>
+        <li><a href="recursos.html">Recursos</a></li>
+        <li><a href="pacotes.html">Pacotes</a></li>
+        <li><a href="como-funciona.html">Como funciona</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+    </ul></nav>
+    <nav aria-label="Sites por ramo, no rodapé"><ul>
+        <li><a href="site-para-advogado.html">Advogado</a></li>
+        <li><a href="site-para-contador.html">Contador</a></li>
+        <li><a href="site-para-moveis-planejados.html">Móveis planejados</a></li>
+        <li><a href="site-para-oficina-mecanica.html">Oficina mecânica</a></li>
+        <li><a href="site-para-clinica-e-consultorio.html">Clínica e consultório</a></li>
+        <li><a href="site-para-pet-shop.html">Pet shop</a></li>
+        <li><a href="criacao-de-sites-rio-grande.html">Sites em Rio Grande</a></li>
+    </ul></nav>
+    <ul><li><a href="https://wa.me/5553991250329" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/sounyweb/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/nycolle-fiussen-6b8673174/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="mailto:nycollef.profissional@gmail.com">E-mail</a></li></ul>
+  </div>
+  <p class="credito">© <span data-ano id="ano">2027</span> Nyweb. Atendimento em todo o Brasil. <a href="privacidade.html">Política de privacidade</a></p>
+  <p class="pe-nome" aria-hidden="true">Nyweb</p>
+</footer>
 </body>
 </html>

@@ -1,0 +1,13 @@
+/* Veste o simulador com o visual novo, sem mexer no funcionamento dele */
+:root { --fundo: #24060f; --fundo-2: #3a0a1d; --campo: #1a040a; --linha: rgb(255 179 207 / .22); --texto: #f6eee4; --suave: #dcbcc7; --marca: #ffb3cf; --f-texto: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; --f-serif: var(--f-titulo); }
+body { padding-bottom: 0; font-weight: 500; }
+body::before { background: linear-gradient(180deg, #24060f, #4a0f26); }
+.sim-topo { position: absolute; z-index: 6; top: clamp(16px, 2.6vw, 44px); left: clamp(16px, 2.6vw, 44px); }
+.sim-topo img { display: block; }
+.intro { display: block; position: relative; max-width: none; margin: 0 0 40px; padding: clamp(104px, 16vh, 170px) clamp(16px, 2.6vw, 44px) 24vh; overflow: hidden; text-align: left; background: url(../img/dunas.svg) 0 100% / 100% 17vh no-repeat, radial-gradient(circle at 82% 100%, #ffd9ad 0 min(30vh, 24vw), transparent calc(min(30vh, 24vw) + 1px)), linear-gradient(180deg, #24060f, #4a0f26 25%, #b4235a 70%, #ea7f86); }
+.intro h1 { margin: 0; max-width: 11em; font-family: var(--f-titulo); font-weight: 800; font-size: clamp(2.9rem, 7.2vw, 7.6rem); line-height: .92; letter-spacing: -.035em; text-wrap: balance; }
+.intro .intro-texto { margin: 1.3em 0 0; max-width: 34em; color: #f6eee4; font-size: clamp(1.0625rem, 1.35vw, 1.3rem); }
+.num { font-style: normal; font-weight: 800; }
+.depois h2 { font-weight: 800; letter-spacing: -.035em; }
+.pe { margin-top: 40px; }
+@media (max-width: 999px) { body { padding-bottom: 76px; } .com-cookies .barra-celular { visibility: hidden; } }

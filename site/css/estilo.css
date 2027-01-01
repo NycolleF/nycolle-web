@@ -1,0 +1,232 @@
+/* ========== CORES E MEDIDAS DA MARCA (as mesmas do site atual) ========== */
+:root {
+  --framboesa: #b4235a;
+  --framboesa-clara: #ffb3cf;
+  --vinho: #4a0f26;
+  --vinho-fundo: #24060f;
+  --verde: #0e3b2a;
+  --creme: #f6eee4;
+  --fonte: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --margem: clamp(16px, 2.6vw, 44px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--fonte); color: var(--creme); background: var(--vinho-fundo); }
+img, svg { display: block; }
+:focus-visible { outline: 3px solid var(--creme); outline-offset: 3px; }
+
+/* ========== 1. ABERTURA ========== */
+.abertura {
+  --horizonte: 34%;            /* altura do mar, contada de baixo */
+  position: relative;
+  height: 100vh; height: 100svh;
+  min-height: 340px;
+  overflow: hidden;
+  background: var(--vinho-fundo);
+}
+/* Cada camada é maior que a tela, para não aparecer a borda quando ela se mexe */
+.camada { position: absolute; inset: -44px; will-change: transform; pointer-events: none; }
+
+.ceu { background: linear-gradient(180deg, #24060f 0%, #4a0f26 20%, #b4235a 46%, #ea7f86 60%, #f3c9a0 72%); }
+.nuvens { position: absolute; inset: 8% 0 auto; width: 100%; height: 52%; }
+
+.sol {
+  position: absolute; left: 50%; bottom: 27%;
+  width: min(66vh, 92vw); aspect-ratio: 1; translate: -50% 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe9c9, #f9b98f 75%);
+}
+
+.mar { position: absolute; inset: auto 0 0; height: var(--horizonte); background: linear-gradient(180deg, #17604a, var(--verde) 45%, #071f16); }
+.reflexo { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: min(66vh, 92vw); height: var(--horizonte); }
+.molhes, .porto { position: absolute; bottom: calc(var(--horizonte) - 3.5vh); height: auto; }
+.molhes { left: 0; width: clamp(230px, 34vw, 620px); }
+.porto { right: 0; width: clamp(220px, 33vw, 600px); }
+
+/* A foto e os cartões ficam no mesmo espaço 3D */
+.palco { perspective: 1300px; perspective-origin: 50% 45%; }
+.orbita { position: absolute; inset: 0; transform-style: preserve-3d; }
+.foto { position: absolute; left: 50%; bottom: calc(18vh + 20px); height: 70vh; width: min(54.5vh, 84vw); margin-left: calc(min(54.5vh, 84vw) / -2); }
+.foto img, .foto .silhueta { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.foto .silhueta { display: none; }
+.sem-foto .silhueta { display: block; }
+
+.cartao {
+  --largura: clamp(238px, 25.2vw, 420px); /* 1,4x maior que na tela: o JS reduz, e a imagem fica nítida */
+  position: absolute; left: 50%; top: 50%;
+  width: var(--largura); margin: calc(var(--largura) * -.33) 0 0 calc(var(--largura) / -2);
+  padding-top: 21px;                      /* a barrinha de cima, como janela de navegador */
+  border-radius: 13px; overflow: hidden;
+  background: radial-gradient(circle at 15px 10.5px, var(--framboesa) 3.6px, transparent 4.2px),
+              radial-gradient(circle at 29px 10.5px, #d8a9b8 3.6px, transparent 4.2px), var(--creme);
+  box-shadow: 0 18px 34px -12px rgba(36, 6, 15, .65);
+  backface-visibility: hidden;
+}
+.cartao img { width: 100%; height: auto; }
+/* Véu vinho: escurece o cartão quando ele passa lá atrás */
+.cartao::after { content: ""; position: absolute; inset: 0; background: var(--vinho); opacity: var(--veu, 0); }
+
+.dunas { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(34vh + 44px); }
+.capim { position: absolute; width: clamp(90px, 12vw, 200px); }
+.capim-1 { left: 23%; bottom: 20vh; }
+.capim-2 { right: 5%; bottom: 25vh; scale: -1.15 1.15; }
+.capim-3 { left: 66%; bottom: 17vh; scale: .6; }
+
+.topo { position: absolute; inset: 0 0 auto; padding: var(--margem); display: flex; align-items: center; gap: 14px; }
+.topo { right: clamp(96px, 9vw, 140px); }
+.topo p { margin: 0; font-weight: 500; font-size: 1rem; line-height: 1.25; }
+.pausa { margin-left: auto; width: 48px; height: 48px; padding: 12px; border: 0; border-radius: 50%; cursor: pointer; background: rgba(36, 6, 15, .55); color: var(--creme); }
+.pausa:hover { background: var(--framboesa); }
+.pausa svg { fill: currentColor; }
+.pausa .i-tocar, .pausa[aria-pressed="true"] .i-pausa { display: none; }
+.pausa[aria-pressed="true"] .i-tocar { display: block; }
+
+.nomes {
+  position: absolute; inset: auto var(--margem) calc(var(--margem) * .7); margin: 0;
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-weight: 800; font-size: 11.2vw; line-height: .95; letter-spacing: -.035em;
+  pointer-events: none;
+}
+.nomes span { display: block; }
+
+/* ---------- Celular e telas em pé ---------- */
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .so-grande { display: none; }
+  .camada { inset: -26px; }
+  .cartao { --largura: clamp(180px, 53vw, 364px); box-shadow: none; }
+  .palco { perspective: 900px; }
+  .foto { height: 58vh; bottom: calc(15vh + 10px); width: min(47.6vh, 100vw); margin-left: calc(min(47.6vh, 100vw) / -2); }
+  .abertura { --horizonte: 40%; }
+  .sol { bottom: 36%; }
+  .dunas { height: calc(38vh + 26px); }
+  .molhes { left: -8%; } .porto { right: -14%; }
+  .capim-1 { left: 2%; bottom: 31vh; } .capim-2 { right: 2%; bottom: 31vh; } .capim-3 { display: none; }
+  .nomes { flex-direction: column; font-size: 23vw; line-height: .9; }
+  .nomes span:last-child { align-self: flex-end; }
+}
+
+/* ---------- Opção "reduzir movimento" do aparelho ---------- */
+@media (prefers-reduced-motion: reduce) { .pausa { display: none; } }
+
+/* ========== 2. FRASE GIGANTE ========== */
+.frase { --fs: min(16.4vw, 29vh); position: relative; height: 100vh; height: 100lvh; overflow: hidden; background: var(--vinho-fundo); }
+.cena { position: absolute; inset: 0; overflow: hidden; }
+.noite {
+  background:
+    radial-gradient(circle at 62% 12%, #ffe9c9 1.4px, transparent 2px), radial-gradient(circle at 81% 31%, #ffb3cf 1.8px, transparent 2.4px),
+    radial-gradient(circle at 93% 9%, #ffe9c9 1.2px, transparent 1.8px), radial-gradient(circle at 71% 47%, #ffe9c9 1.2px, transparent 1.8px),
+    radial-gradient(circle at 46% 5%, #ffb3cf 1.2px, transparent 1.8px),
+    linear-gradient(180deg, var(--vinho-fundo) 30%, var(--vinho));
+}
+.cena-mar { position: absolute; inset: auto 0 0; height: 9vh; background: linear-gradient(180deg, #0e3b2a, #071f16); }
+.farol { position: absolute; right: 3vw; bottom: 3vh; height: min(52vh, 40vw); }
+.f-pedra { fill: #1a040a; }
+.frase-texto { position: absolute; left: var(--margem); top: 50%; translate: 0 -50%; margin: 0; font-weight: 800; font-size: var(--fs); line-height: .9; letter-spacing: -.035em; }
+.linha { display: block; white-space: nowrap; }
+.p { display: inline-block; transform-origin: 0 80%; }
+/* O facho nasce na lâmpada: o JS põe left/top e gira */
+.facho { position: absolute; left: 0; top: 0; width: 150vmax; height: 62vmin; margin-top: -31vmin; transform-origin: 0 50%; opacity: 0;
+  clip-path: polygon(0 49%, 100% 0, 100% 100%, 0 51%);
+  background: linear-gradient(90deg, rgba(255, 221, 180, .85), rgba(255, 143, 181, .3) 35%, rgba(255, 143, 181, .08) 75%); }
+
+/* O dia: mesma cena, outras cores, revelada por um círculo que cresce */
+.dia { background: linear-gradient(180deg, #ffe9c9, #f9b98f); color: var(--vinho); clip-path: circle(0 at 50% 50%); }
+.dia .facho { display: none; }
+.dia .cena-mar { background: linear-gradient(180deg, #1d7a5c, var(--verde)); }
+.dia .f-pedra { fill: var(--vinho); }
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .frase { --fs: min(25.5vw, 12.8vh); }
+  .frase-texto { top: 7vh; translate: none; }
+  .linha .p { display: block; }
+  .farol { right: -4vw; height: 30vh; bottom: 7vh; }
+  .cena-mar { height: 13vh; }
+}
+
+/* ========== 3. PROJETOS ========== */
+/* O verde é o mesmo do mar onde a frase termina: a página "mergulha" nele */
+.projetos { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(180deg, var(--verde), #071f16); }
+.projetos-topo { padding: clamp(28px, 6vh, 64px) var(--margem) 0; display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; }
+.projetos h2 { margin: 0; font-weight: 800; font-size: clamp(2.3rem, 5vw, 5rem); line-height: .95; letter-spacing: -.035em; max-width: 11em; text-wrap: balance; }
+.projetos-topo p { margin: 0; font-weight: 500; font-size: 1.125rem; line-height: 1.45; max-width: 24em; }
+.faixa { flex: 1; min-height: 300px; position: relative; }
+.anel { list-style: none; margin: 0; padding: 0; }
+.anel a { color: inherit; text-decoration: none; }
+
+/* Sem JavaScript: fila simples que corre para o lado */
+.anel:not(.em3d) { display: flex; gap: 16px; overflow-x: auto; padding: 32px var(--margem); }
+.anel:not(.em3d) img { width: 320px; height: auto; border-radius: 10px; }
+
+/* Com JavaScript: faixa por dentro de um cilindro. --H e --L (altura e largura) vêm do JS */
+.gira { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.gira.arrastando { cursor: grabbing; }
+.em3d, .em3d li, .em3d a, .curva { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.em3d li, .em3d a, .curva { left: 0; top: 0; }
+.em3d { will-change: transform; }
+.curva { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.fatia { position: absolute; height: var(--H); top: calc(var(--H) / -2); background-size: auto 100%; background-repeat: no-repeat; backface-visibility: hidden; }
+.anel.carrega .fatia { background-image: var(--img); }
+.longe .fatia, .longe .nome { visibility: hidden; }   /* atrás de quem olha: nem desenha */
+.em3d .nome {
+  position: absolute; width: max-content; max-width: calc(var(--L) * .94); padding: .55em .8em .6em;
+  left: calc(var(--L) / -2 + 14px); bottom: calc(var(--H) / -2 + 14px);
+  background: var(--framboesa); color: #fff; font-weight: 500; font-size: clamp(1rem, 1.5vw, 1.4rem); line-height: 1.2;
+  opacity: 0; transition: opacity .25s; backface-visibility: hidden;
+}
+.nome b { display: block; font-weight: 800; font-size: 1.35em; letter-spacing: -.02em; }
+.em3d a:focus-visible { outline: 0; }
+.em3d a:focus-visible .nome { opacity: 1; outline: 3px solid var(--creme); outline-offset: 3px; }
+@media (hover: hover) {
+  .em3d a:hover .curva { transform: translateZ(70px) scale(1.14); }
+  .arrastando .em3d a:hover .curva { transform: none; }
+  .em3d a:hover .nome { opacity: 1; }
+}
+/* No toque não existe "passar o mouse": o projeto do meio cresce e mostra o nome sozinho */
+@media (hover: none) { .em3d .meio .nome { opacity: 1; } .em3d .meio .curva { transform: translateZ(24px) scale(1.05); } }
+
+.controles { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 0 var(--margem) clamp(20px, 4vh, 40px); }
+.controles p { margin: 0; font-weight: 500; }
+.controles button { width: 48px; height: 48px; padding: 12px; border: 2px solid currentColor; border-radius: 50%; background: none; color: var(--creme); cursor: pointer; }
+.controles button:hover { background: var(--creme); color: var(--verde); }
+.controles svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .projetos-topo { flex-direction: column; align-items: start; padding-top: 48px; }
+  .projetos h2 { font-size: clamp(2.3rem, 11.5vw, 5rem); }
+  .projetos-topo p { font-size: 1.0625rem; }
+}
+/* Celular deitado: a seção pode passar da altura da tela */
+@media (max-height: 520px) { .projetos h2 { font-size: 2rem; } .projetos-topo p { font-size: 1rem; } .projetos-topo { padding-top: 18px; } .faixa { min-height: 170px; } .controles { padding-bottom: 10px; } .controles button { width: 44px; height: 44px; padding: 10px; } }
+@media (prefers-reduced-motion: reduce) { .curva, .em3d .nome { transition: none; } }
+
+/* ========== 4. FINAL ========== */
+.final { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(180deg, #24060f, #4a0f26 22%, #b4235a 58%, #d9527b 80%); }
+.oferta { margin: auto 0 0; padding: clamp(28px, 5vh, 90px) var(--margem) 0; font-weight: 800; letter-spacing: -.035em; line-height: .84; }
+.oferta-nome { display: block; font-size: clamp(2.4rem, 6.4vw, 7rem); line-height: 1; }
+.preco { display: block; margin-left: -.04em; font-size: min(30vw, 40vh); white-space: nowrap; letter-spacing: -.035em; padding-top: .1em; }
+/* A duna fica na frente do preço, por isso ele parece nascer de trás dela */
+.chao { position: relative; z-index: 1; background: var(--vinho-fundo); padding: 12px var(--margem) 36px; display: grid; grid-template-columns: 1fr minmax(0, 400px); gap: 32px 64px; align-items: center; }
+.duna-final { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(44px, 8vw, 120px); }
+.final .preco { padding-bottom: clamp(30px, 5.5vw, 84px); }
+.capim-4 { right: 6%; bottom: calc(100% + 2vw); }
+.inclui { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 24px 36px; font-size: 1.125rem; font-weight: 500; line-height: 1.35; }
+.inclui b { display: block; font-weight: 800; font-size: clamp(2.2rem, 3.6vw, 3.6rem); line-height: 1; letter-spacing: -.035em; margin-bottom: .12em; }
+
+.aviso { display: grid; padding: 16px; border-radius: 24px; background: var(--creme); color: #2a0712; text-decoration: none; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .7); }
+.aviso-topo { display: flex; align-items: center; gap: 9px; font-size: .9375rem; font-weight: 500; margin-bottom: 12px; }
+.aviso-topo svg { width: 30px; height: 30px; padding: 4px; border-radius: 8px; background: #0f7a3f; }
+.aviso-hora { margin-left: auto; color: #6b4a55; }
+.aviso-nome { font-weight: 800; font-size: 1.1875rem; line-height: 1.3; }
+.aviso-texto { font-weight: 500; font-size: 1.0625rem; line-height: 1.4; }
+.aviso-acao { margin-top: 14px; padding: 13px 16px; border-radius: 12px; background: #0f7a3f; color: #fff; font-weight: 800; font-size: 1.0625rem; text-align: center; transition: background-color .2s; }
+.aviso:hover .aviso-acao { background: #0b5e30; }
+
+
+@media (max-width: 960px) { .chao { grid-template-columns: 1fr; } .aviso { width: 100%; max-width: 440px; } }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .oferta-nome { font-size: 11.5vw; }
+  .preco { font-size: 28.5vw; }
+  .capim-4 { display: none; }
+  .inclui { grid-template-columns: 1fr 1fr; }
+  .inclui li:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) { .topo { gap: 10px; } .topo p { font-size: .8125rem; white-space: nowrap; } }

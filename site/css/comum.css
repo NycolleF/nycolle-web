@@ -1,0 +1,72 @@
+/* ========== PEÇAS DE TODAS AS PÁGINAS: botão do menu, menu, rodapé, WhatsApp fixo e cookies ========== */
+.menu-abrir { position: fixed; z-index: 30; top: clamp(16px, 2.6vw, 44px); right: clamp(16px, 2.6vw, 44px); min-height: 48px; padding: 0 20px; border: 2px solid #24060f; border-radius: 999px; background: #f6eee4; color: #24060f; font: 800 1rem "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.menu-abrir { transition: translate .3s; } .menu-abrir.sobe:not(:focus-visible) { translate: 0 -120px; }
+.menu-abrir:hover { background: #24060f; color: #f6eee4; }
+.mapa { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: clamp(16px, 2.6vw, 44px); border: 0; overflow: hidden auto; color: #f6eee4; background: linear-gradient(180deg, #24060f 40%, #4a0f26); font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; }
+.mapa[open] { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; gap: 10px 40px; animation: mapa-abre .35s ease-out; }
+@keyframes mapa-abre { from { opacity: 0; translate: 0 -24px; } }
+.mapa a { color: inherit; text-decoration: none; }
+.mapa-fechar { grid-column: 2; grid-row: 1; justify-self: end; min-height: 48px; padding: 0 20px; border: 2px solid currentColor; border-radius: 999px; background: none; color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+.mapa-fechar:hover { background: #f6eee4; color: #24060f; }
+.mapa ul { list-style: none; margin: 0; padding: 0; }
+.mapa-principal { position: relative; z-index: 2; grid-column: 1; grid-row: 1 / 3; align-self: center; }
+.mapa-principal a { display: inline-block; padding: .06em 0; font-weight: 800; font-size: min(7.4vw, 10.2vh); line-height: 1; letter-spacing: -.035em; color: #d8a9b8; transition: color .2s, translate .25s; }
+.mapa-principal a:hover, .mapa-principal a:focus-visible, .mapa-principal a[aria-current] { color: #f6eee4; }
+.mapa-principal a:hover { translate: 14px 0; }
+.mapa-lado { position: relative; z-index: 2; align-self: start; margin-top: 4vh; font-size: 1.0625rem; font-weight: 500; }
+.mapa-lado a { display: block; padding: 7px 0; }
+.mapa-lado a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mapa-farol { position: absolute; z-index: 1; right: 4vw; bottom: -2vh; height: 38vh; }
+.mapa-facho { position: absolute; z-index: 0; width: 120vmax; height: 34vmin; margin-top: -17vmin; transform-origin: 0 50%; rotate: 190deg; opacity: .55; transition: rotate .45s cubic-bezier(.2, .8, .2, 1); clip-path: polygon(0 49%, 100% 0, 100% 100%, 0 51%); background: linear-gradient(90deg, rgba(255, 221, 180, .8), rgba(255, 143, 181, .25) 40%, transparent 80%); pointer-events: none; }
+
+.pe { position: relative; overflow: hidden; padding: 56px clamp(16px, 2.6vw, 44px) 0; background: #24060f; color: #f6eee4; font: 500 1rem/1.5 "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; text-align: left; }
+.pe a { color: inherit; }
+.pe-grade { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 36px 40px; }
+.pe-grade p { margin: 14px 0 0; max-width: 24em; }
+.pe ul { list-style: none; margin: 0; padding: 0; }
+.pe li a { display: inline-block; padding: 5px 0; text-decoration: none; }
+.pe li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pe .credito { margin: 40px 0 0; font-size: .9375rem !important; }
+.pe-nome { margin: 10px 0 -.27em; font-weight: 800; font-size: 31vw; line-height: .9; letter-spacing: -.05em; text-align: center; color: #4a0f26; user-select: none; }
+
+.fab { --borda: clamp(16px, 2.6vw, 32px); position: fixed; z-index: 41; right: var(--borda); bottom: max(var(--borda), var(--zap-base, 0px)); width: 64px; height: 64px; padding: 13px; border-radius: 50%; background: #0f7a3f; box-shadow: 0 0 0 3px #f6eee4, 0 10px 24px -6px rgba(0, 0, 0, .55); transition: bottom .35s cubic-bezier(.2, .8, .2, 1); }
+.fab svg { display: block; width: 100%; height: 100%; }
+.fab:hover { background: #0b5e30; }
+.fab-um { position: absolute; top: -5px; right: -3px; display: grid; place-items: center; width: 25px; height: 25px; border: 2px solid #f6eee4; border-radius: 50%; background: #c8102e; color: #fff; font: 800 .8125rem/1 "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; }
+.fab::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; border: 4px solid #2fae66; opacity: 0; }
+.fab.toca { animation: zap-balanca .8s .2s 2; } .fab.toca::before { animation: zap-onda 1.3s ease-out 3; }
+@keyframes zap-balanca { 0%, 60%, 100% { rotate: 0deg; } 10%, 30% { rotate: -14deg; } 20%, 40% { rotate: 14deg; } 50% { rotate: -6deg; } }
+@keyframes zap-onda { from { opacity: .9; scale: 1; } to { opacity: 0; scale: 1.9; } }
+.recado { --borda: clamp(16px, 2.6vw, 32px); position: fixed; z-index: 41; right: calc(var(--borda) + 78px); bottom: max(var(--borda), var(--zap-base, 0px)); width: min(310px, calc(100vw - var(--borda) - 92px)); border-radius: 20px 20px 4px 20px; background: #f6eee4; color: #24060f; box-shadow: 0 20px 44px -10px rgba(0, 0, 0, .6); font: 500 1rem/1.35 "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; text-align: left; transform-origin: 100% 100%; animation: zap-sai .45s cubic-bezier(.2, 1.3, .4, 1); transition: bottom .35s cubic-bezier(.2, .8, .2, 1); }
+.recado[hidden] { display: none; }
+@keyframes zap-sai { from { opacity: 0; scale: .5; translate: 30px 10px; } }
+.recado a { display: block; padding: 13px 16px 15px; border-radius: inherit; color: inherit; text-decoration: none; }
+.recado a:hover .recado-texto { text-decoration: underline; text-underline-offset: 3px; }
+.recado-topo { display: block; margin-bottom: 4px; padding-right: 34px; font-size: .875rem; font-weight: 800; color: #0b5e30; } .recado-topo small { margin-left: 6px; font-size: inherit; font-weight: 500; color: #6b4a55; }
+.recado strong, .recado-texto { display: block; } .recado strong { font-weight: 800; }
+.recado button { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #24060f; font: 500 1.875rem/1 system-ui, sans-serif; cursor: pointer; }
+.recado button:hover { color: #b4235a; }
+
+.cookies { position: fixed; z-index: 40; left: 50%; bottom: 14px; translate: -50% 0; width: min(620px, calc(100vw - 28px)); max-height: 80vh; overflow: auto; padding: 18px; border-radius: 20px; background: #f6eee4; color: #2a0712; box-shadow: 0 24px 60px -10px rgba(0, 0, 0, .7); font: 500 .9375rem/1.45 "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; }
+.cookies[hidden], .cookies form[hidden] { display: none; }
+.cookies p { margin: 0 0 12px; } .cookies a { color: #8d1b49; }
+.cookies form { display: grid; gap: 10px; margin-bottom: 12px; }
+.cookies label { display: flex; gap: 10px; } .cookies input { width: 20px; height: 20px; flex: none; accent-color: #b4235a; } .cookies label strong { display: block; }
+.cookies-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.cookies button { flex: 1; min-height: 46px; padding: 0 14px; border: 2px solid #4a0f26; border-radius: 12px; background: none; color: #4a0f26; font: inherit; font-weight: 800; cursor: pointer; }
+.cookies button:hover { background: #4a0f26; color: #fff; }
+.cookies-link { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 860px) {
+  .mapa[open] { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
+  .mapa-fechar { grid-column: 1; }
+  .mapa-principal { grid-row: 2; align-self: start; }
+  .mapa-principal a { font-size: min(12vw, 7.4vh); }
+  .mapa-lado { grid-row: 3; margin-top: 12px; } .mapa-lado .ramos { display: none; } .mapa-lado ul { display: flex; gap: 22px; }
+  .mapa-farol { height: 24vh; }
+  .pe-grade { grid-template-columns: 1fr 1fr; } .pe-grade > :first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+@media (prefers-reduced-motion: reduce) { .mapa[open] { animation: none; } .recado, .fab.toca, .fab.toca::before { animation: none; } .recado { transition: none; } .mapa-facho, .mapa-principal a, .fab { transition: none; } }
+/* Na abertura da página inicial o aviso espera a pessoa rolar, para não cobrir os nomes */
+.na-abertura .cookies { visibility: hidden; }
