@@ -1,0 +1,958 @@
+## Textos do simulador e dos ramos
+
+Atendimento
+Client service
+
+Simulador de Site Grátis para sua Empresa | Nyweb
+Free Website Simulator for Your Business | Nyweb
+
+Veja agora como fica o site da sua empresa: digite o nome, escolha o ramo e as cores e confira a prévia no celular e no computador. Grátis e sem cadastro.
+See what your business website could look like: type the name, choose your industry and colors, and check the preview on phone and desktop. Free, no sign-up.
+
+Digite o nome do seu negócio, escolha as cores e veja a prévia se montar na hora, no celular e no computador.
+Type your business name, choose the colors and watch the preview come together on phone and desktop.
+
+Para usar o simulador, ative o JavaScript do navegador, ou
+To use the simulator, turn on JavaScript in your browser, or
+
+fale com a Nycolle no WhatsApp
+talk to Nycolle on WhatsApp
+
+Seu negócio
+Your business
+
+Ex.: Atelier Carvalho
+E.g. Carter Studio
+
+Cidade
+City
+
+Ex.: Pelotas
+E.g. Lisbon
+
+(opcional)
+(optional)
+
+@suaempresa
+@yourbusiness
+
+Ramo
+Industry
+
+Mais ramos em breve. O seu não está aqui?
+More industries coming soon. Don't see yours?
+
+Me chama no WhatsApp
+Message me on WhatsApp
+
+Cores
+Colors
+
+Cor principal
+Main color
+
+Cor de destaque
+Accent color
+
+Logo e foto
+Logo and photo
+
+Enviar logo
+Upload logo
+
+Remover logo
+Remove logo
+
+Enviar foto
+Upload photo
+
+Remover foto
+Remove photo
+
+As imagens ficam só no seu aparelho. Nada é enviado para a internet.
+Your images stay on your device. Nothing is sent over the internet.
+
+Quero esse site
+I want this site
+
+Abre o WhatsApp com suas escolhas prontas. Sem compromisso.
+Opens WhatsApp with your choices filled in. No obligation.
+
+Prévia do site
+Website preview
+
+Ver a prévia como
+View the preview as
+
+Celular
+Phone
+
+Computador
+Desktop
+
+Role a tela
+Scroll the screen
+
+Isto é uma prévia.
+This is a preview.
+
+Seu site final é personalizado e mais completo.
+Your final website is custom-made and more complete.
+
+www.suaempresa.com.br
+www.yourbusiness.com
+
+Site de exemplo. Role para ver todas as partes.
+Sample website. Scroll to see every section.
+
+No seu site de verdade,
+On your real website,
+
+tudo é seu
+everything is yours
+
+Seus textos e suas fotos
+Your text and your photos
+
+Escritos para o seu negócio, com os seus trabalhos e a sua forma de atender.
+Written for your business, with your work and your way of serving customers.
+
+Feito para aparecer no Google
+Made to be found on Google
+
+Título, descrição e estrutura pensados para quem procura o seu serviço na sua cidade.
+Title, description and structure planned for people looking for your service in your city.
+
+Domínio e garantia de 1 ano
+1-year domain and warranty
+
+O endereço .com.br e ajustes inclusos no primeiro ano.
+The web address and fixes are included for the first year.
+
+Ver modelos completos
+See full templates
+
+Ver prévia
+See preview
+
+Nyweb ·
+Nyweb ·
+
+Nogueira
+Walnut
+
+Oliva
+Olive
+
+Grafite e cobre
+Graphite and copper
+
+Petróleo
+Deep teal
+
+Vinho
+Burgundy
+
+Ambientes
+Rooms
+
+Projetos
+Projects
+
+Cozinha planejada com ilha de madeira e armários claros
+Custom kitchen with a wooden island and light cabinets
+
+Móveis planejados em {cidade}
+Custom furniture in {cidade}
+
+Cozinhas, closets e ambientes desenhados para o jeito que você vive. Do projeto 3D à montagem.
+Kitchens, closets and rooms designed for the way you live. From 3D design to installation.
+
+Ver projetos
+See projects
+
+Orçamento
+Quote
+
+Cozinhas
+Kitchens
+
+Closets
+Closets
+
+Dormitórios
+Bedrooms
+
+Banheiros
+Bathrooms
+
+Salas
+Living rooms
+
+Lavanderias
+Laundry rooms
+
+{nome} transforma medidas em ambientes que duram. Atendemos {cidade} e região com projeto, produção e montagem.
+{nome} turns measurements into rooms that last. We serve {cidade} and the surrounding area with design, production and installation.
+
+Projeto 3D
+3D design
+
+Você vê o ambiente pronto antes de qualquer corte.
+You see the finished room before anything is cut.
+
+Medição no local
+On-site measuring
+
+Cada centímetro conferido na sua casa.
+Every inch checked in your home.
+
+Montagem própria
+In-house installation
+
+A mesma equipe do projeto entrega e monta.
+The same team behind the design delivers and installs it.
+
+O que a {nome} faz
+What {nome} does
+
+Ilhas, bancadas e armários pensados para cozinhar com espaço.
+Islands, countertops and cabinets designed to give you room to cook.
+
+Cozinha planejada com armários de madeira
+Custom kitchen with wooden cabinets
+
+Cada peça no lugar, com iluminação embutida e portas sob medida.
+Everything in its place, with built-in lighting and made-to-measure doors.
+
+Closet de madeira com prateleiras iluminadas
+Wooden closet with lit shelves
+
+Cabeceiras, painéis e guarda-roupas que aproveitam cada parede.
+Headboards, panels and wardrobes that make the most of every wall.
+
+Dormitório com cabeceira de madeira e parede azul
+Bedroom with a wooden headboard and a blue wall
+
+Bancada, prateleiras e organização para trabalhar bem em casa.
+Desk, shelves and storage for working well at home.
+
+Home office planejado com bancada e prateleiras de madeira
+Custom home office with wooden desk and shelves
+
+Do primeiro contato à montagem
+From first contact to installation
+
+Conversa
+Chat
+
+Você conta o que precisa pelo WhatsApp.
+Tell us what you need on WhatsApp.
+
+Medição
+Measuring
+
+Visitamos o ambiente e tiramos as medidas.
+We visit the space and take the measurements.
+
+Você aprova cada detalhe antes da produção.
+You approve every detail before production.
+
+Montagem
+Installation
+
+Entregamos e montamos tudo, com a casa limpa.
+We deliver and install everything, and leave your home clean.
+
+Closet com painéis de madeira escura e iluminação
+Closet with dark wood panels and lighting
+
+Closet moderno com estrutura preta e prateleiras de madeira
+Modern closet with a black frame and wooden shelves
+
+Cozinha com armários de madeira e bancada escura
+Kitchen with wooden cabinets and a dark countertop
+
+Closet com prateleiras de madeira e luz embutida
+Closet with wooden shelves and built-in light
+
+Depoimento de exemplo
+Sample testimonial
+
+A cozinha ficou exatamente como no projeto 3D. Prazo cumprido e montagem caprichada do começo ao fim.
+The kitchen turned out exactly like the 3D design. Delivered on time and carefully installed from start to finish.
+
+Cliente de exemplo
+Sample customer
+
+Cozinha planejada
+Custom kitchen
+
+Texto ilustrativo. No seu site entram avaliações reais dos seus clientes.
+Sample text. Your website will show real reviews from your customers.
+
+Quanto tempo leva do projeto à montagem?
+How long does it take from design to installation?
+
+Depende do tamanho do ambiente. O prazo combinado fica escrito no contrato, antes de começar.
+It depends on the size of the room. The agreed deadline is written in the contract before we start.
+
+Vocês fazem o projeto 3D antes de fechar?
+Do you make the 3D design before I commit?
+
+Sim. Você vê o ambiente pronto, ajusta o que quiser e só depois aprova a produção.
+Yes. You see the finished room, adjust whatever you want and only then approve production.
+
+Atendem fora de {cidade}?
+Do you work outside {cidade}?
+
+Atendemos {cidade} e cidades da região. Mande sua localização pelo WhatsApp.
+We serve {cidade} and nearby cities. Send us your location on WhatsApp.
+
+Dá para parcelar?
+Can I pay in installments?
+
+Sim, com condições combinadas na proposta.
+Yes, on terms agreed in the proposal.
+
+Segunda a sexta
+Monday to Friday
+
+8h às 18h
+8 am to 6 pm
+
+Sábado
+Saturday
+
+8h às 12h
+8 am to 12 pm
+
+Showroom
+Showroom
+
+com hora marcada
+by appointment
+
+Vamos projetar o seu ambiente?
+Shall we design your space?
+
+Mande as medidas ou uma foto do espaço e receba uma proposta sem compromisso.
+Send the measurements or a photo of the space and get a no-obligation proposal.
+
+Asfalto e laranja
+Asphalt and orange
+
+Azul racing
+Racing blue
+
+Vermelho pista
+Track red
+
+Verde garagem
+Garage green
+
+Aço
+Steel
+
+Serviços
+Services
+
+Oficina
+Workshop
+
+Mecânico revisando a suspensão de um carro no elevador
+Mechanic checking the suspension of a car on a lift
+
+Oficina mecânica em {cidade}
+Auto repair in {cidade}
+
+Diagnóstico honesto, orçamento antes de mexer e o seu carro de volta no prazo combinado.
+Honest diagnosis, a quote before any work, and your car back on the agreed date.
+
+Agendar revisão
+Book a service
+
+Ver serviços
+See services
+
+Agendar
+Book now
+
+Revisão
+Full service
+
+Freios
+Brakes
+
+Suspensão
+Suspension
+
+Injeção eletrônica
+Fuel injection
+
+Troca de óleo
+Oil change
+
+Embreagem
+Clutch
+
+Na {nome}, você sabe o que vai ser feito antes de qualquer peça ser trocada. Atendemos {cidade} com transparência do diagnóstico à entrega.
+At {nome}, you know what will be done before any part is replaced. We serve {cidade} with transparency from diagnosis to delivery.
+
+Orçamento antes
+Quote first
+
+Nada é feito sem a sua aprovação.
+Nothing is done without your approval.
+
+Peças com garantia
+Parts under warranty
+
+Você recebe a nota e a garantia do serviço.
+You get the invoice and the service warranty.
+
+Fotos do serviço
+Photos of the work
+
+Mandamos fotos pelo WhatsApp durante o reparo.
+We send photos on WhatsApp during the repair.
+
+O que a {nome} resolve
+What {nome} can fix
+
+Revisão completa
+Full inspection
+
+Checagem de itens de segurança, fluidos e filtros.
+Check of safety items, fluids and filters.
+
+Mecânico trabalhando no motor de um carro
+Mechanic working on a car engine
+
+Suspensão e freios
+Suspension and brakes
+
+Amortecedores, pastilhas e discos, com teste no final.
+Shock absorbers, pads and discs, with a test at the end.
+
+Mecânico com peça de suspensão nas mãos
+Mechanic holding a suspension part
+
+Diagnóstico
+Diagnosis
+
+Scanner e teste para achar a causa, não só o sintoma.
+Scanner and testing to find the cause, not just the symptom.
+
+Mecânico avaliando o carro dentro da oficina
+Mechanic assessing a car inside the workshop
+
+Mecânica geral
+General repairs
+
+Motor, embreagem, arrefecimento e o que mais o carro pedir.
+Engine, clutch, cooling and whatever else your car needs.
+
+Carro no elevador em oficina organizada
+Car on a lift in a tidy workshop
+
+Como funciona o atendimento
+How our service works
+
+Agendamento
+Booking
+
+Escolha o melhor horário pelo WhatsApp.
+Choose the best time on WhatsApp.
+
+Avaliamos o carro e explicamos o que encontramos.
+We assess the car and explain what we found.
+
+Aprovação
+Approval
+
+Você recebe o orçamento e decide.
+You get the quote and decide.
+
+Entrega
+Delivery
+
+Carro pronto, testado e com garantia.
+Your car ready, tested and under warranty.
+
+Por dentro
+Inside
+
+A oficina
+The workshop
+
+Oficina ampla com carro no elevador
+Spacious workshop with a car on a lift
+
+Estrutura
+Facilities
+
+Mecânico sorrindo entre peças de escapamento
+Mechanic smiling among exhaust parts
+
+Equipe
+Team
+
+Motor sendo revisado
+Engine being serviced
+
+Motor
+Engine
+
+Revisão embaixo do carro
+Inspection under the car
+
+Me mandaram foto da peça gasta antes de trocar. Primeira vez que saio de uma oficina sem dúvida nenhuma.
+They sent me a photo of the worn part before replacing it. First time I've left a garage with no doubts at all.
+
+Revisão e freios
+Inspection and brakes
+
+Preciso agendar?
+Do I need to book?
+
+É o ideal, assim o carro é atendido no horário. Emergências: chame no WhatsApp.
+It's best, so your car is seen on time. Emergencies: message us on WhatsApp.
+
+O orçamento é cobrado?
+Do you charge for quotes?
+
+A avaliação inicial é combinada antes. Nenhum serviço é feito sem a sua aprovação.
+The initial assessment is agreed in advance. No work is done without your approval.
+
+Os serviços têm garantia?
+Is the work under warranty?
+
+Sim. A garantia de peças e mão de obra vem descrita na nota.
+Yes. The warranty on parts and labor is described on the invoice.
+
+Atendem todas as marcas?
+Do you work with all makes?
+
+Atendemos carros nacionais e importados. Confirme o seu modelo pelo WhatsApp.
+We work with domestic and imported cars. Check your model with us on WhatsApp.
+
+Domingo
+Sunday
+
+fechado
+closed
+
+Carro fazendo barulho estranho?
+Is your car making a strange noise?
+
+Conte o que está acontecendo e agende um horário. A gente responde rápido.
+Tell us what's happening and book a time. We reply quickly.
+
+Agendar no WhatsApp
+Book on WhatsApp
+
+Advocacia
+Law firm
+
+Marinho e ouro
+Navy and gold
+
+Bordô
+Bordeaux
+
+Verde inglês
+British green
+
+Grafite
+Graphite
+
+Areia
+Sand
+
+Atuação
+Practice
+
+Escritório
+Our firm
+
+Advogado conversando com clientes em escritório
+Lawyer talking with clients in an office
+
+Advocacia em {cidade}
+Law firm in {cidade}
+
+Orientação jurídica clara, com atendimento próximo e acompanhamento em cada etapa do seu caso.
+Clear legal guidance, with close attention and support at every stage of your case.
+
+Agendar conversa
+Book a meeting
+
+Áreas de atuação
+Practice areas
+
+Direito Civil
+Civil law
+
+Família
+Family
+
+Trabalhista
+Employment
+
+Previdenciário
+Social security
+
+Consumidor
+Consumer
+
+Empresarial
+Business
+
+Contratos
+Contracts
+
+{nome} atende pessoas e empresas de {cidade} e região, com linguagem simples e informação sobre cada passo do processo.
+{nome} serves people and companies in {cidade} and the surrounding area, with plain language and information about every step of the process.
+
+Linguagem clara
+Plain language
+
+Você entende o que está acontecendo no seu caso.
+You understand what is happening in your case.
+
+Acompanhamento
+Follow-up
+
+Atualizações sobre o andamento, sem precisar correr atrás.
+Progress updates without having to chase them.
+
+Atendimento online
+Online service
+
+Reuniões por vídeo para quem não pode ir ao escritório.
+Video meetings for anyone who can't come to the office.
+
+Como {nome} pode ajudar
+How {nome} can help
+
+Divórcio, guarda, pensão e inventário, com cuidado e discrição.
+Divorce, custody, child support and estates, with care and discretion.
+
+Advogado conversando com um casal
+Lawyer talking with a couple
+
+Orientação a trabalhadores e empresas em questões de trabalho.
+Guidance for workers and companies on employment matters.
+
+Advogado em atendimento com cliente
+Lawyer meeting with a client
+
+Civil e contratos
+Civil and contracts
+
+Elaboração e revisão de contratos, cobranças e indenizações.
+Drafting and reviewing contracts, debt collection and compensation claims.
+
+Reunião com documentos sobre a mesa
+Meeting with documents on the table
+
+Aposentadorias, benefícios e revisões junto ao INSS.
+Pensions, benefits and social security reviews.
+
+Advogado explicando documentos a clientes
+Lawyer explaining documents to clients
+
+Como é o atendimento
+How we work with you
+
+Primeiro contato
+First contact
+
+Você explica a situação pelo WhatsApp.
+You explain the situation on WhatsApp.
+
+Reunião
+Meeting
+
+Analisamos documentos e o seu caso com calma.
+We go through the documents and your case without rushing.
+
+Orientação
+Guidance
+
+Apresentamos caminhos possíveis e honorários.
+We present possible paths and fees.
+
+Você recebe notícias a cada movimentação.
+You hear from us whenever something moves.
+
+O escritório
+The office
+
+Um espaço para conversar com calma
+A space to talk without hurry
+
+Sala de reunião do escritório
+Meeting room at the office
+
+Sala de reunião
+Meeting room
+
+Atendimento individual
+One-to-one meeting
+
+Mesa de trabalho com documentos
+Work desk with documents
+
+Conversa com clientes
+Talking with clients
+
+Consulta
+Consultation
+
+Texto de exemplo
+Sample text
+
+Cada pessoa que chega até nós traz uma história. Nosso trabalho começa por ouvir com atenção.
+Everyone who comes to us brings a story. Our work starts with listening carefully.
+
+Equipe {nome}
+The {nome} team
+
+{cidade}
+{cidade}
+
+Texto ilustrativo. No seu site, ele é escrito junto com você, dentro das regras da OAB.
+Sample text. On your website, it is written together with you, within the rules of your profession.
+
+A primeira conversa pode ser online?
+Can the first meeting be online?
+
+Sim. Atendemos por vídeo ou no escritório, como for melhor para você.
+Yes. We meet by video or at the office, whichever suits you best.
+
+Quais documentos levar?
+Which documents should I bring?
+
+Depende do caso. Ao agendar, enviamos a lista pelo WhatsApp.
+It depends on the case. When you book, we send the list on WhatsApp.
+
+Como são definidos os honorários?
+How are fees set?
+
+Depois de entender o caso, apresentamos a proposta por escrito, seguindo a tabela da OAB.
+Once we understand the case, we send a written proposal, following professional rules.
+
+Sim. Com processos eletrônicos, atendemos clientes de outras cidades.
+Yes. We also work remotely with clients from other cities.
+
+9h às 18h
+9 am to 6 pm
+
+Reuniões
+Meetings
+
+Online
+Online
+
+por vídeo
+by video
+
+Precisa de orientação jurídica?
+Do you need legal guidance?
+
+Conte brevemente a sua situação e agende uma conversa.
+Briefly describe your situation and book a meeting.
+
+Falar pelo WhatsApp
+Talk on WhatsApp
+
+Contabilidade
+Accounting
+
+Azul confiança
+Trust blue
+
+Verde balanço
+Balance green
+
+Grafite e lima
+Graphite and lime
+
+Índigo
+Indigo
+
+Terracota
+Terracotta
+
+Calculadora e documentos sobre a mesa do escritório
+Calculator and documents on an office desk
+
+Contabilidade em {cidade}
+Accounting in {cidade}
+
+Impostos em dia, folha organizada e números que ajudam você a decidir. Sem susto no fim do mês.
+Taxes on time, payroll in order and numbers that help you decide. No surprises at the end of the month.
+
+Falar com um contador
+Talk to an accountant
+
+Fale conosco
+Contact us
+
+Abertura de empresa
+Company registration
+
+MEI
+Sole traders
+
+Simples Nacional
+Small business taxes
+
+Folha de pagamento
+Payroll
+
+Imposto de Renda
+Income tax
+
+Planejamento tributário
+Tax planning
+
+{nome} cuida da parte burocrática para você cuidar do negócio. Atendemos empresas e profissionais de {cidade} e região.
+{nome} handles the paperwork so you can take care of business. We serve companies and professionals in {cidade} and the surrounding area.
+
+Tudo no prazo
+Always on time
+
+Guias e obrigações enviadas antes do vencimento.
+Tax forms and filings sent before the due date.
+
+Atendimento direto
+Direct contact
+
+Você fala com o contador, não com um robô.
+You talk to an accountant, not a bot.
+
+100% digital
+100% digital
+
+Documentos e relatórios pelo celular.
+Documents and reports on your phone.
+
+O que a {nome} faz por você
+What {nome} does for you
+
+Do CNPJ ao alvará, com o regime de impostos mais adequado.
+From registration to permits, with the tax regime that suits you best.
+
+Pessoa preenchendo documentos com calculadora
+Person filling in documents with a calculator
+
+Impostos e Simples
+Business taxes
+
+Apuração mensal e guias enviadas no seu WhatsApp.
+Monthly calculations and payment slips sent to your WhatsApp.
+
+Relatório financeiro com calculadora
+Financial report with a calculator
+
+Salários, férias, 13º e eSocial sem dor de cabeça.
+Salaries, vacation pay and filings without the headache.
+
+Mesa com notebook e papéis organizados
+Desk with a laptop and organized papers
+
+Declaração de pessoa física feita com atenção a cada dedução.
+Personal tax returns prepared with attention to every deduction.
+
+Contadora conferindo documentos
+Accountant checking documents
+
+Trocar de contador é simples
+Switching accountants is simple
+
+Entendemos o seu negócio e o que você precisa.
+We learn about your business and what you need.
+
+Proposta
+Proposal
+
+Você recebe o valor mensal por escrito.
+You get the monthly price in writing.
+
+Transição
+Transition
+
+Nós falamos com o contador antigo e pegamos tudo.
+We talk to your previous accountant and collect everything.
+
+Rotina
+Routine
+
+Guias, relatórios e dúvidas pelo WhatsApp.
+Tax slips, reports and questions on WhatsApp.
+
+Organização que dá para ver
+Organization you can see
+
+Escritório claro com plantas
+Bright office with plants
+
+Contadora analisando documentos
+Accountant analyzing documents
+
+Análise
+Analysis
+
+Relatório com números
+Report with figures
+
+Relatórios
+Reports
+
+Mesa de trabalho iluminada
+Well-lit work desk
+
+Antes eu vivia com medo de multa. Hoje recebo as guias no WhatsApp e sei exatamente quanto vou pagar.
+I used to live in fear of fines. Now I get my tax slips on WhatsApp and know exactly how much I'll pay.
+
+Empresa do Simples Nacional
+Small business owner
+
+Atendem MEI?
+Do you work with sole traders?
+
+Sim, e também ajudamos na passagem de MEI para microempresa quando chega a hora.
+Yes, and we also help you move from sole trader to a company when the time comes.
+
+Como é feita a troca de contador?
+How does switching accountants work?
+
+Nós cuidamos de tudo: pedimos os documentos ao escritório anterior e organizamos a transição.
+We take care of everything: we request the documents from your previous firm and organize the transition.
+
+Preciso ir ao escritório?
+Do I need to go to the office?
+
+Não. Todo o atendimento pode ser feito pelo WhatsApp e por e-mail.
+No. Everything can be done on WhatsApp and by email.
+
+Atendem empresas fora de {cidade}?
+Do you work with companies outside {cidade}?
+
+Sim. Como o trabalho é digital, atendemos empresas de todo o estado.
+Yes. Because the work is digital, we serve companies across the region.
+
+8h às 17h30
+8 am to 5:30 pm
+
+WhatsApp e e-mail
+WhatsApp and email
+
+Vamos organizar a sua empresa?
+Shall we get your company organized?
+
+Conte um pouco sobre o seu negócio e receba uma proposta sem compromisso.
+Tell us a little about your business and get a no-obligation proposal.

@@ -50,7 +50,7 @@
 /* Página inicial: o letreiro acompanha o nome digitado; o aviso de cookies espera passar a abertura */
 (() => {
   const campo = document.getElementById('nome-negocio'), letreiro = document.querySelector('.letreiro');
-  campo?.addEventListener('input', () => { letreiro.textContent = campo.value.trim() || 'Casa Carvalho'; });
+  campo?.addEventListener('input', () => { letreiro.textContent = campo.value.trim() || (document.documentElement.lang === 'en' ? 'Carter Home' : 'Casa Carvalho'); });
   const abertura = document.querySelector('.abertura');
   if (abertura) new IntersectionObserver(([e]) => document.body.classList.toggle('na-abertura', e.intersectionRatio > 0.15), { threshold: [0, 0.15, 0.3] }).observe(abertura);
 })();

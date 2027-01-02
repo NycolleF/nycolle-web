@@ -1,5 +1,8 @@
 /* RECURSOS: quatro demonstrações que funcionam na própria página */
 (() => {
+  /* Versão em inglês (pasta /en/): textos em inglês e imagens na pasta de cima */
+  const EN = document.documentElement.lang === 'en', RAIZ = document.documentElement.dataset.raiz || '';
+
   /* 1. Vídeo que anda com a rolagem: 48 fotos, a rolagem escolhe qual desenhar */
   const secao = document.querySelector('.rola'), tela = secao.querySelector('canvas'), trilho = secao.querySelector('.trilho i');
   const c = tela.getContext('2d'), fotos = []; const TOTAL = 48; let atual = -1;
@@ -13,7 +16,7 @@
   };
   new IntersectionObserver(([e], o) => {
     if (!e.isIntersecting) return; o.disconnect();
-    for (let i = 0; i < TOTAL; i++) { const f = new Image(); f.onload = rolar; f.src = `img/rolagem/f_${String(1 + i * 3).padStart(4, '0')}.webp`; fotos.push(f); }
+    for (let i = 0; i < TOTAL; i++) { const f = new Image(); f.onload = rolar; f.src = `${RAIZ}img/rolagem/f_${String(1 + i * 3).padStart(4, '0')}.webp`; fotos.push(f); }
     addEventListener('scroll', rolar, { passive: true });
   }, { rootMargin: '100% 0px' }).observe(secao);
 
@@ -26,11 +29,11 @@
 
   /* 3. Pedido que vira mensagem */
   const itens = [...document.querySelectorAll('.pedido li')], msg = document.querySelector('.conversa p');
-  const real = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
+  const real = (v) => 'R$ ' + (EN ? v.toFixed(2) : v.toFixed(2).replace('.', ','));
   const montar = () => {
     let total = 0; const linhas = [];
     itens.forEach(li => { const q = +li.querySelector('output').textContent; if (q) { const v = q * li.dataset.preco; total += v; linhas.push(`${q}x ${li.dataset.produto}: ${real(v)}`); } });
-    msg.innerHTML = total ? `Olá! Quero fazer um pedido:<br>${linhas.join('<br>')}<br><b>Total: ${real(total)}</b>` : 'Escolha um produto para montar o pedido.';
+    msg.innerHTML = total ? `${EN ? 'Hi! I\'d like to place an order:' : 'Olá! Quero fazer um pedido:'}<br>${linhas.join('<br>')}<br><b>Total: ${real(total)}</b>` : EN ? 'Pick a product to build the order.' : 'Escolha um produto para montar o pedido.';
   };
   itens.forEach(li => li.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
     const o = li.querySelector('output'); o.textContent = Math.min(20, Math.max(0, +o.textContent + +b.dataset.mudar)); montar();

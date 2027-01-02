@@ -14,6 +14,8 @@
     "directory": "site",
     "binding": "ASSETS",
     // Serve as páginas pelo endereço com .html, igual ao GitHub Pages (sem redirecionar)
-    "html_handling": "none"
+    "html_handling": "none",
+    // Os vídeos passam pelo worker, que entrega em pedaços (Range) para o iPhone conseguir tocar
+    "run_worker_first": ["/video/*"]
   }
 }

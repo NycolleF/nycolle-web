@@ -17,6 +17,9 @@
 {
   const WHATS = '5553991250329';
   const RAMOS = window.RAMOS;
+  // A mesma lógica serve a versão em inglês (/en/simulator/, lang="en")
+  const EN = document.documentElement.lang === 'en';
+  const t = (pt, en) => EN ? en : pt;
 
   // Atalho para achar um elemento na página: $('#tela') em vez de document.querySelector('#tela')
   const $ = (seletor, raiz = document) => raiz.querySelector(seletor);
@@ -80,11 +83,13 @@
   }
 
   // Nome e cidade que aparecem na prévia (se a pessoa ainda não digitou, um texto de exemplo)
-  const nomeMostrado = () => estado.nome.trim() || 'Sua Empresa';
-  const cidadeMostrada = () => estado.cidade.trim() || 'Sua Cidade';
+  const nomeMostrado = () => estado.nome.trim() || t('Sua Empresa', 'Your Business');
+  const cidadeMostrada = () => estado.cidade.trim() || t('Sua Cidade', 'Your City');
 
   // WhatsApp: guarda só os números e mostra no formato (53) 99999-9999
   function formatarTelefone(texto) {
+    // Em inglês o número pode ser de qualquer país: só tira o que não é de telefone
+    if (EN) return texto.replace(/[^\d+() -]/g, '').slice(0, 20);
     const d = texto.replace(/\D/g, '').slice(0, 11);
     if (d.length <= 2) return d;
     if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
@@ -94,7 +99,7 @@
   // Instagram: tira o @, espaços e símbolos que não existem em nomes de usuário
   const limparInstagram = texto => texto.replace(/[^A-Za-z0-9._]/g, '').slice(0, 30);
 
-  const whatsMostrado = () => formatarTelefone(estado.whats) || 'Seu número aqui';
+  const whatsMostrado = () => formatarTelefone(estado.whats) || t('Seu número aqui', 'Your number here');
   const instaMostrado = () => '@' + (limparInstagram(estado.insta) || paraEndereco(nomeMostrado()));
 
   // Troca {nome}, {cidade}, {whats} e {insta} pelos valores.
@@ -117,7 +122,7 @@
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // tira acentos
       .toLowerCase()
       .replace(/[^a-z0-9]/g, '')                         // tira espaços e símbolos
-      .slice(0, 30) || 'suaempresa';
+      .slice(0, 30) || t('suaempresa', 'yourbusiness');
   }
 
   /* ---------- Cores e contraste ----------
@@ -198,7 +203,7 @@
     // ----- Topo (menu) -----
     const topo = el('header', { classe: 's-topo' }, [
       marca(),
-      el('nav', { classe: 's-nav', attrs: { 'aria-label': 'Menu do site de exemplo' } },
+      el('nav', { classe: 's-nav', attrs: { 'aria-label': t('Menu do site de exemplo', 'Sample website menu') } },
         r.menu.map(item => el('span', { texto: item }))),
       el('span', { classe: 's-btn-topo', texto: r.abertura.botaoTopo }),
       el('span', { classe: 's-hamburguer', attrs: { 'aria-hidden': 'true' } }, [el('i'), el('i')])
@@ -221,7 +226,7 @@
           el('span', { classe: 's-btn s-btn-linha', texto: r.abertura.botao2 })
         ])
       ]),
-      el('span', { classe: 's-rolar', attrs: { 'aria-hidden': 'true' } }, [el('span', { texto: 'Role' }), el('i')])
+      el('span', { classe: 's-rolar', attrs: { 'aria-hidden': 'true' } }, [el('span', { texto: t('Role', 'Scroll') }), el('i')])
     ]);
 
     // ----- Faixa que corre (os itens aparecem 2 vezes para o "loop" não ter emenda) -----
@@ -231,7 +236,7 @@
 
     // ----- Sobre + diferenciais -----
     const sobre = el('section', { classe: 's-sobre' }, [
-      el('p', { classe: 's-rotulo rv', texto: 'Sobre nós' }),
+      el('p', { classe: 's-rotulo rv', texto: t('Sobre nós', 'About us') }),
       el('p', { classe: 's-sobre-texto rv', modelo: r.sobre }),
       el('ul', { classe: 's-difs' }, r.diferenciais.map((d, i) =>
         el('li', { classe: 'rv', attrs: atraso(i) }, [
@@ -259,7 +264,7 @@
     // ----- Como funciona (passos) -----
     const passos = el('section', { classe: 's-passos' }, [
       el('div', { classe: 's-cabeca' }, [
-        el('p', { classe: 's-rotulo rv', texto: 'Como funciona' }),
+        el('p', { classe: 's-rotulo rv', texto: t('Como funciona', 'How it works') }),
         el('h3', { classe: 's-h rv', modelo: r.passosTitulo })
       ]),
       el('ol', { classe: 's-linha' }, r.passos.map((p, i) =>
@@ -298,8 +303,8 @@
     // <details> e <summary> são do próprio HTML: abrem e fecham sem precisar de JavaScript
     const perguntas = el('section', { classe: 's-faq' }, [
       el('div', { classe: 's-cabeca' }, [
-        el('p', { classe: 's-rotulo rv', texto: 'Dúvidas' }),
-        el('h3', { classe: 's-h rv', texto: 'Perguntas frequentes' })
+        el('p', { classe: 's-rotulo rv', texto: t('Dúvidas', 'Questions') }),
+        el('h3', { classe: 's-h rv', texto: t('Perguntas frequentes', 'Frequently asked questions') })
       ]),
       el('div', { classe: 's-faq-lista' }, r.perguntas.map((q, i) => {
         const item = el('details', { classe: 'rv', attrs: atraso(i, 70) }, [
@@ -320,7 +325,7 @@
         el('span', { classe: 's-pino' }, el('span', { classe: 's-pino-nome', modelo: '{nome}' }))
       ]),
       el('div', { classe: 's-local-info' }, [
-        el('p', { classe: 's-rotulo rv', texto: 'Onde estamos' }),
+        el('p', { classe: 's-rotulo rv', texto: t('Onde estamos', 'Where we are') }),
         el('h3', { classe: 's-h rv', modelo: '{cidade}' }),
         el('ul', { classe: 's-horarios rv' }, r.horarios.map(([dia, hora]) =>
           el('li', {}, [el('span', { texto: dia }), el('strong', { texto: hora })])))
@@ -333,7 +338,7 @@
       el('p', { classe: 'rv', texto: r.contato.texto }),
       el('span', { classe: 's-btn s-btn-destaque s-btn-grande rv' }, [iconeWhats(), r.contato.botao]),
       el('ul', { classe: 's-contato-info rv' }, [
-        el('li', {}, [el('span', { texto: 'Atendimento' }), el('strong', { modelo: '{cidade} e região' })]),
+        el('li', {}, [el('span', { texto: t('Atendimento', 'Service area') }), el('strong', { modelo: t('{cidade} e região', '{cidade} and nearby') })]),
         el('li', {}, [el('span', { texto: 'WhatsApp' }), el('strong', { modelo: '{whats}' })]),
         el('li', {}, [el('span', { texto: 'Instagram' }), el('strong', { modelo: '{insta}' })])
       ])
@@ -342,8 +347,8 @@
     // ----- Rodapé -----
     const rodape = el('footer', { classe: 's-rodape' }, [
       marca(),
-      el('p', { modelo: '© 2026 {nome} · {cidade}' }),
-      el('p', { classe: 's-feito', texto: 'Site feito pela Nyweb' })
+      el('p', { modelo: '© ' + new Date().getFullYear() + ' {nome} · {cidade}' }),
+      el('p', { classe: 's-feito', texto: t('Site feito pela Nyweb', 'Website by Nyweb') })
     ]);
 
     // Botão do WhatsApp que fica "grudado" no canto da tela da prévia
@@ -379,7 +384,7 @@
     const maiorPalavra = Math.max(4, ...nome.split(/\s+/).map(p => p.length));
     tela.style.setProperty('--maior-palavra', maiorPalavra);
 
-    $('#endereco').textContent = `www.${paraEndereco(nome)}.com.br`;
+    $('#endereco').textContent = `www.${paraEndereco(nome)}${t('.com.br', '.com')}`;
     atualizarWhatsApp();
   }
 
@@ -410,7 +415,7 @@
     const foto = $('.s-abertura-img', tela);
     if (foto) {
       foto.src = estado.foto || r.abertura.foto;
-      foto.alt = estado.foto ? 'Foto enviada por você' : r.abertura.alt;
+      foto.alt = estado.foto ? t('Foto enviada por você', 'Photo you uploaded') : r.abertura.alt;
     }
   }
 
@@ -570,12 +575,12 @@
     if (!arquivo) return;
     erroEnvio.textContent = '';
     if (!arquivo.type.startsWith('image/')) {
-      erroEnvio.textContent = 'Esse arquivo não é uma imagem. Tente um JPG, PNG ou WebP.';
+      erroEnvio.textContent = t('Esse arquivo não é uma imagem. Tente um JPG, PNG ou WebP.', 'That file is not an image. Try a JPG, PNG or WebP.');
       campo.value = '';
       return;
     }
     if (arquivo.size > LIMITE) {
-      erroEnvio.textContent = 'Imagem muito grande (máximo 15 MB).';
+      erroEnvio.textContent = t('Imagem muito grande (máximo 15 MB).', 'Image too large (15 MB maximum).');
       campo.value = '';
       return;
     }
@@ -593,23 +598,23 @@
     if (estado[chave]) {
       if (!mini) { mini = el('img', { classe: 'miniatura', attrs: { alt: '' } }); caixa.prepend(mini); }
       mini.src = estado[chave];
-      $('.caixa-texto', caixa).textContent = 'Trocar ' + rotulo;
+      $('.caixa-texto', caixa).textContent = t('Trocar ', 'Change ') + rotulo;
     } else {
       if (mini) mini.remove();
-      $('.caixa-texto', caixa).textContent = 'Enviar ' + rotulo;
+      $('.caixa-texto', caixa).textContent = t('Enviar ', 'Upload ') + rotulo;
     }
     caixa.classList.toggle('preenchida', !!estado[chave]);
     $(`[data-remover="${chave}"]`).hidden = !estado[chave];
   }
 
   $('#f-logo').addEventListener('change', e => receberImagem(e.target, 'logo', 'logo'));
-  $('#f-foto').addEventListener('change', e => receberImagem(e.target, 'foto', 'foto'));
+  $('#f-foto').addEventListener('change', e => receberImagem(e.target, 'foto', t('foto', 'photo')));
   document.querySelectorAll('[data-remover]').forEach(botao => botao.addEventListener('click', () => {
     const chave = botao.dataset.remover;
     URL.revokeObjectURL(estado[chave]);
     estado[chave] = null;
     $('#f-' + chave).value = '';
-    mostrarMiniatura(chave, chave);
+    mostrarMiniatura(chave, chave === 'foto' ? t('foto', 'photo') : chave);
     atualizarImagens();
     atualizarWhatsApp();
     $('#caixa-' + chave).focus?.();
@@ -623,18 +628,18 @@
   function montarMensagem() {
     const r = RAMOS[estado.ramo];
     const cores = estado.paleta === 'propria'
-      ? `cores próprias (${estado.principal} e ${estado.destaque})`
-      : `${r.paletas[estado.paleta].nome} (${estado.principal} e ${estado.destaque})`;
+      ? `${t('cores próprias', 'custom colors')} (${estado.principal} ${t('e', 'and')} ${estado.destaque})`
+      : `${r.paletas[estado.paleta].nome} (${estado.principal} ${t('e', 'and')} ${estado.destaque})`;
     return [
-      'Olá, Nycolle! Fiz a simulação no seu site e quero esse site.',
+      t('Olá, Nycolle! Fiz a simulação no seu site e quero esse site.', 'Hi, Nycolle! I used the simulator on your website and I want this site.'),
       '',
-      `Empresa: ${estado.nome.trim() || '(não informado)'}`,
-      `Cidade: ${estado.cidade.trim() || '(não informada)'}`,
-      `Ramo: ${r.nome}`,
-      `Cores: ${cores}`,
+      `${t('Empresa', 'Business')}: ${estado.nome.trim() || t('(não informado)', '(not provided)')}`,
+      `${t('Cidade', 'City')}: ${estado.cidade.trim() || t('(não informada)', '(not provided)')}`,
+      `${t('Ramo', 'Industry')}: ${r.nome}`,
+      `${t('Cores', 'Colors')}: ${cores}`,
       // Instagram só entra na mensagem se a pessoa preencheu
       limparInstagram(estado.insta) ? `Instagram: @${limparInstagram(estado.insta)}` : null,
-      `Logo: ${estado.logo ? 'tenho, envio aqui na conversa' : 'ainda não enviei'}`
+      `Logo: ${estado.logo ? t('tenho, envio aqui na conversa', 'I have one, I will send it here') : t('ainda não enviei', 'not sent yet')}`
     ].filter(linha => linha !== null).join('\n');
   }
 
@@ -650,7 +655,7 @@
     e.preventDefault();
     // Impede o cookies.js de contar este clique como pedido (ele roda depois deste código)
     e.stopImmediatePropagation();
-    erroNome.textContent = 'Digite o nome da empresa para a gente montar sua mensagem.';
+    erroNome.textContent = t('Digite o nome da empresa para a gente montar sua mensagem.', 'Enter your business name so we can prepare your message.');
     campoNome.setAttribute('aria-invalid', 'true');
     campoNome.scrollIntoView({ behavior: pedeMenosMovimento.matches ? 'auto' : 'smooth', block: 'center' });
     campoNome.focus({ preventScroll: true });
