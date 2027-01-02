@@ -11,7 +11,7 @@
   const SEGUNDOS_POR_VOLTA = 38;
   const SUAVIDADE = 4;              // quanto maior, mais rápido segue o mouse
 
-  let cartoes, raioX, raioZ, queda, centroY;
+  let cartoes, raioX, raioZ, queda, centroY, distancia, fuga;
   let giro = 0.35, pausado = false, naTela = true;
   const alvo = { x: 0, y: 0 }, mouse = { x: 0, y: 0 };
   const entrada = { raio: 1, opacidade: 1 };
@@ -19,14 +19,22 @@
   function medir() {
     const L = secao.clientWidth, A = secao.clientHeight, pequena = telaPequena.matches;
     cartoes = todos.filter(c => getComputedStyle(c).display !== 'none');
-    raioX = pequena ? L * 0.42 : Math.min(L * 0.36, A * 0.85);
+    // No celular a foto é larga: o raio cresce até o cartão passar por fora do braço
+    // na hora de trocar de lado (frente/trás), senão a troca aparece
+    const foto = secao.querySelector('.foto').offsetHeight;
+    raioX = pequena ? Math.max(L * 0.42, foto * 0.285 + cartoes[0].offsetWidth * 0.285) : Math.min(L * 0.36, A * 0.85);
     raioZ = pequena ? 230 : 400;
     queda = A * (pequena ? 0.075 : 0.1);        // inclinação da órbita
     centroY = A * (pequena ? 0.06 : 0.03);
+    distancia = pequena ? 900 : 1300;           // perspectiva: quanto menor, mais forte
+    const c = cartoes[0];                       // ponto de fuga a 45% da altura, medido do centro do cartão
+    fuga = c.offsetParent.clientHeight * 0.45 - (c.offsetTop + c.offsetHeight / 2);
     desenhar();
   }
 
-  /* Põe cada cartão no seu ponto do círculo. z positivo = na frente da foto */
+  /* Põe cada cartão no seu ponto do círculo. z positivo = na frente da foto.
+     A perspectiva é calculada aqui e a ordem é por z-index: se os cartões dividissem
+     o mesmo espaço 3D com a foto, ela os cortaria ao meio no celular. */
   function desenhar() {
     cartoes.forEach((c, i) => {
       const ang = giro + (i / cartoes.length) * Math.PI * 2 + mouse.x * 0.12;
@@ -34,7 +42,8 @@
       const x = lado * raioX * entrada.raio;
       const z = frente * raioZ * entrada.raio;
       const y = centroY + frente * queda * (1 + mouse.y * 0.5);
-      c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(lado * 38).toFixed(1)}deg) scale(0.714)`;
+      c.style.transform = `translateY(${fuga.toFixed(1)}px) perspective(${distancia}px) translate3d(${x.toFixed(1)}px,${(y - fuga).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(lado * 38).toFixed(1)}deg) scale(0.714)`;
+      c.style.zIndex = Math.round(frente * 100) + (frente >= 0 ? 101 : 0);   // a foto fica no 100
       c.style.opacity = entrada.opacidade;
       c.style.setProperty('--veu', (Math.max(0, -frente) * 0.34).toFixed(2));
     });
