@@ -75,11 +75,12 @@
   aviso.tabIndex = -1;
   aviso.setAttribute('aria-label', t('Aviso de cookies', 'Cookie notice'));
   aviso.innerHTML = t(`
-    <p>Utilizamos cookies para melhorar sua experiência. As tags do Google podem enviar sinais sem cookies mesmo sem aceitar. Você pode personalizar suas preferências. <a href="/privacidade.html">Política de privacidade</a></p>
+    <p>Uso cookies para medir visitas e anúncios. <a href="/privacidade.html">Política de privacidade</a></p>
     <form id="cookies-opcoes" hidden>
       <label><input type="checkbox" checked disabled><span><strong>Necessários</strong> Guardam esta escolha e fazem o site funcionar. Sempre ativos.</span></label>
       <label><input type="checkbox" name="medicao"><span><strong>Medição</strong> Mostram quais páginas são mais visitadas.</span></label>
       <label><input type="checkbox" name="anuncios"><span><strong>Anúncios</strong> Medem e personalizam anúncios do Google.</span></label>
+      <small>As tags do Google podem enviar sinais sem cookies mesmo sem aceitar.</small>
       <button type="submit">Salvar preferências</button>
     </form>
     <div class="cookies-botoes">
@@ -87,11 +88,12 @@
       <button type="button" data-cookies="recusar">Recusar</button>
       <button type="button" data-cookies="aceitar">Aceitar</button>
     </div>`, `
-    <p>I use cookies to improve your experience. Google tags may send cookieless signals even if you don't accept. You can customize your preferences. <a href="/en/privacy.html">Privacy policy</a></p>
+    <p>I use cookies to measure visits and ads. <a href="/en/privacy.html">Privacy policy</a></p>
     <form id="cookies-opcoes" hidden>
       <label><input type="checkbox" checked disabled><span><strong>Necessary</strong> Remember this choice and keep the site working. Always on.</span></label>
       <label><input type="checkbox" name="medicao"><span><strong>Analytics</strong> Show which pages are visited most.</span></label>
       <label><input type="checkbox" name="anuncios"><span><strong>Ads</strong> Measure and personalize Google ads.</span></label>
+      <small>Google tags may send cookieless signals even if you don't accept.</small>
       <button type="submit">Save preferences</button>
     </form>
     <div class="cookies-botoes">

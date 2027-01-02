@@ -57,6 +57,14 @@
 .cookies button:hover { background: #4a0f26; color: #fff; }
 .cookies-link { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 
+/* Celular: aviso de cookies baixinho, com os três botões do mesmo tamanho */
+@media (max-width: 760px) {
+  .cookies { bottom: 10px; width: calc(100vw - 20px); padding: 10px 12px; border-radius: 16px; font-size: .875rem; line-height: 1.35; }
+  .cookies p { margin-bottom: 8px; }
+  .cookies-botoes { flex-wrap: nowrap; gap: 6px; }
+  .cookies button { min-height: 44px; padding: 0 6px; }
+  body:has(.cookies:not([hidden]) form:not([hidden])) .fab { visibility: hidden; }  /* não cobre as opções */
+}
 @media (max-width: 860px) {
   .mapa[open] { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
   .mapa-fechar { grid-column: 1; }

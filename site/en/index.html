@@ -55,6 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+  <link rel="preload" as="image" href="../foto.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="../css/estilo.css">
   <link rel="stylesheet" href="../css/comum.css">
   <link rel="stylesheet" href="../css/paginas.css">
@@ -134,7 +135,7 @@
         <div class="camada palco" data-prof="9" aria-hidden="true">
       <div class="orbita">
         <div class="foto">
-                    <img src="../foto.png" alt="" onerror="this.parentNode.classList.add('sem-foto'); this.remove()">
+                    <img src="../foto.webp" alt="" width="864" height="1110" fetchpriority="high" onerror="this.parentNode.classList.add('sem-foto'); this.remove()">
           <svg class="silhueta" viewBox="0 0 460 560">
             <path fill="#24060f" d="M230 24c-82 0-122 60-120 138 2 62-8 104-30 150-10 22 6 44 34 44h232c28 0 44-22 34-44-22-46-32-88-30-150 2-78-38-138-120-138z"/>
             <path fill="#7c1a41" d="M192 236h76v84c0 24-76 24-76 0z"/>
@@ -173,6 +174,10 @@
     </header>
 
     <h1 class="nomes"><span>I'm</span> <span>Nyweb</span></h1>
+        <div class="abertura-oferta">
+      <p>Professional websites from R$&nbsp;599</p>
+      <a class="bt bt-zap" href="https://wa.me/5553991250329?text=Hi%2C%20Nycolle!%20I%20found%20your%20website%20and%20I'd%20like%20a%20quote." target="_blank" rel="noopener">Get a quote</a>
+    </div>
   </section>
 
     <section class="frase" id="frase">
