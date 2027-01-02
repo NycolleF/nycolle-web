@@ -125,9 +125,9 @@
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const voltas = { g: 0 };
     gsap.fromTo(voltas, { g: -25 }, {
-      g: 290, ease: 'none',
+      g: () => telaPequena.matches ? 130 : 290, ease: 'none',
       onUpdate: () => { daRolagem = voltas.g; desenhar(); },
-      scrollTrigger: { trigger: secao, start: 'top top', end: () => '+=' + innerHeight * (telaPequena.matches ? 2.4 : 3), pin: true, scrub: 0.6, invalidateOnRefresh: true }
+      scrollTrigger: { trigger: secao, start: 'top top', end: () => '+=' + innerHeight * (telaPequena.matches ? 1.2 : 3), pin: true, scrub: 0.6, invalidateOnRefresh: true }
     });
   });
 

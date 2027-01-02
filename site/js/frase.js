@@ -29,13 +29,17 @@
   const circulo = (raio) => () => { const l = lampada(); return `circle(${raio()}px at ${l.x}px ${l.y}px)`; };
   const posicionar = () => { const l = lampada(); facho.style.left = l.x + 'px'; facho.style.top = l.y + 'px'; };
 
+  // Quantas telas de rolagem a cena dura: no celular, metade, para chegar logo ao resto da página
+  const telaPequena = matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)');
+  const TELAS = () => telaPequena.matches ? 1.6 : 3.2;
+
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     posicionar();
     ScrollTrigger.addEventListener('refreshInit', posicionar);
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: secao, start: 'top top', end: () => '+=' + innerHeight * 3.2, pin: true, scrub: 0.5, invalidateOnRefresh: true }
+      scrollTrigger: { trigger: secao, start: 'top top', end: () => '+=' + innerHeight * TELAS(), pin: true, scrub: 0.5, invalidateOnRefresh: true }
     });
     gsap.set(palavras, { opacity: 0 });
     tl.fromTo(facho, { rotation: () => angulo(0) + 40, opacity: 0 }, { rotation: () => angulo(0), opacity: 1, duration: 0.7 }, 0);

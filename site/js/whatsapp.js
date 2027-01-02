@@ -51,7 +51,9 @@
 
   const tocar = () => { fab.classList.remove('toca'); void fab.offsetWidth; fab.classList.add('toca'); };
   const cookiesAbertos = () => raiz.classList.contains('com-cookies') && !raiz.classList.contains('na-abertura');
-  const ocupado = () => cookiesAbertos() || raiz.classList.contains('vendo-video') || noFim || document.hidden || document.querySelector('dialog[open]');
+  // No celular a notificação cobriria a abertura: só aparece depois que a pessoa rola
+  const naAbertura = () => raiz.classList.contains('na-abertura') && matchMedia('(max-width: 760px)').matches;
+  const ocupado = () => naAbertura() || cookiesAbertos() || raiz.classList.contains('vendo-video') || noFim || document.hidden || document.querySelector('dialog[open]');
   let noFim = false, sair;
   const esconder = () => { clearTimeout(sair); aviso.hidden = true; };
   const contarSaida = () => { clearTimeout(sair); sair = setTimeout(esconder, NA_TELA); };

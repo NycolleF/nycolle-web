@@ -63,6 +63,9 @@
   .cookies p { margin-bottom: 8px; }
   .cookies-botoes { flex-wrap: nowrap; gap: 6px; }
   .cookies button { min-height: 44px; padding: 0 6px; }
+  /* Rodapé: links com altura boa para o dedo */
+  .pe li a { padding: 10px 0; }
+  .pe .credito a, .cookies-link { display: inline-block; padding: 11px 0; }
   body:has(.cookies:not([hidden]) form:not([hidden])) .fab { visibility: hidden; }  /* não cobre as opções */
 }
 @media (max-width: 860px) {
