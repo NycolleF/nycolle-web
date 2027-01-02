@@ -90,14 +90,16 @@ img, svg { display: block; }
 /* ---------- Celular e telas em pé ---------- */
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .so-grande { display: none; }
-  .camada { inset: -26px; }
-  .cartao { --largura: clamp(180px, 53vw, 364px); box-shadow: none; }
-  .foto { height: 58vh; bottom: calc(15vh + 10px); width: min(47.6vh, 100vw); margin-left: calc(min(47.6vh, 100vw) / -2); }
+  .camada { inset: 0; will-change: auto; isolation: isolate; }  /* parado: o cenário não treme ao rolar */
+  .cartao { --largura: min(66vw, 38svh, 440px); box-shadow: 0 10px 22px -8px rgba(36, 6, 15, .6); }  /* vitrine no js/abertura.js */
+  /* svh em tudo: com vh a foto fica grande demais quando a barra do navegador aparece */
+  .foto { height: 58svh; bottom: 14svh; width: min(47.6svh, 100vw); margin-left: calc(min(47.6svh, 100vw) / -2); }
   .abertura { --horizonte: 40%; }
-  .sol { bottom: 36%; }
-  .dunas { height: calc(38vh + 26px); }
+  .sol { bottom: 36%; width: min(54svh, 92vw); }
+  .dunas { height: 32svh; }
+  .molhes, .porto { bottom: calc(var(--horizonte) - 3.5svh); }
   .molhes { left: -8%; } .porto { right: -14%; }
-  .capim-1 { left: 2%; bottom: 31vh; } .capim-2 { right: 2%; bottom: 31vh; } .capim-3 { display: none; }
+  .capim-1 { left: 2%; bottom: 25svh; } .capim-2 { right: 2%; bottom: 25svh; } .capim-3 { display: none; }
   .nomes { flex-direction: column; font-size: 23vw; line-height: .9; }
   .nomes span:last-child { align-self: flex-end; }
 }

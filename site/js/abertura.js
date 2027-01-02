@@ -17,16 +17,15 @@
   const entrada = { raio: 1, opacidade: 1 };
 
   function medir() {
-    const L = secao.clientWidth, A = secao.clientHeight, pequena = telaPequena.matches;
+    if (telaPequena.matches) { vitrine.montar(); return; }
+    vitrine.desmontar();
+    const L = secao.clientWidth, A = secao.clientHeight;
     cartoes = todos.filter(c => getComputedStyle(c).display !== 'none');
-    // No celular a foto é larga: o raio cresce até o cartão passar por fora do braço
-    // na hora de trocar de lado (frente/trás), senão a troca aparece
-    const foto = secao.querySelector('.foto').offsetHeight;
-    raioX = pequena ? Math.max(L * 0.42, foto * 0.285 + cartoes[0].offsetWidth * 0.285) : Math.min(L * 0.36, A * 0.85);
-    raioZ = pequena ? 230 : 400;
-    queda = A * (pequena ? 0.075 : 0.1);        // inclinação da órbita
-    centroY = A * (pequena ? 0.06 : 0.03);
-    distancia = pequena ? 900 : 1300;           // perspectiva: quanto menor, mais forte
+    raioX = Math.min(L * 0.36, A * 0.85);
+    raioZ = 400;
+    queda = A * 0.1;                            // inclinação da órbita
+    centroY = A * 0.03;
+    distancia = 1300;                           // perspectiva: quanto menor, mais forte
     const c = cartoes[0];                       // ponto de fuga a 45% da altura, medido do centro do cartão
     fuga = c.offsetParent.clientHeight * 0.45 - (c.offsetTop + c.offsetHeight / 2);
     desenhar();
@@ -34,8 +33,9 @@
 
   /* Põe cada cartão no seu ponto do círculo. z positivo = na frente da foto.
      A perspectiva é calculada aqui e a ordem é por z-index: se os cartões dividissem
-     o mesmo espaço 3D com a foto, ela os cortaria ao meio no celular. */
+     o mesmo espaço 3D com a foto, ela os cortaria ao meio. */
   function desenhar() {
+    if (telaPequena.matches) return;            // no celular quem manda é a vitrine
     cartoes.forEach((c, i) => {
       const ang = giro + (i / cartoes.length) * Math.PI * 2 + mouse.x * 0.12;
       const lado = Math.sin(ang), frente = Math.cos(ang);
@@ -49,13 +49,87 @@
     });
     const some = menosMovimento.matches ? 0 : Math.min(1, scrollY / secao.clientHeight);
     camadas.forEach(c => {
-      const p = c.dataset.prof * (telaPequena.matches ? 0.6 : 1);
+      const p = c.dataset.prof;
       c.style.transform = `translate3d(${(-mouse.x * p).toFixed(2)}px,${(-mouse.y * p * 0.6 + some * (40 - c.dataset.prof) * 7).toFixed(2)}px,0)`;
     });
   }
 
+  /* ----- CELULAR: a vitrine -----
+     Sem 3D. Um site grande por vez na frente da foto. Ele sai pela lateral, volta
+     por trás dela e o próximo entra pelo outro lado. A troca entre frente e trás
+     só acontece fora da tela, então nunca aparece corte.
+     Lugares: 0 = frente, 1 = atrás à esquerda, último = atrás à direita, resto = escondido. */
+  const vitrine = (() => {
+    const SEGUNDOS_PARADO = 2.6;
+    let montada = false, ordem = [], linha = null, espera = null, largura = 0;
+
+    function lugar(n) {
+      const L = secao.clientWidth, w = ordem[0].offsetWidth, A = secao.clientHeight;
+      if (n === 0) return { x: -secao.clientWidth * 0.03, y: A * 0.1, scale: 1, rotation: -2, '--veu': 0 };
+      const lado = n === 1 ? -1 : n === ordem.length - 1 ? 1 : 0;
+      return { x: lado * (L / 2 - w * 0.2), y: -A * 0.035, scale: lado ? 0.6 : 0.4, rotation: lado * 5, '--veu': 0.3 };
+    }
+    const arrumar = () => ordem.forEach((c, n) =>
+      gsap.set(c, { ...lugar(n), opacity: 1, zIndex: n ? 1 : 101, force3D: true }));
+    function agendar() {
+      espera?.kill();
+      if (!menosMovimento.matches) espera = gsap.delayedCall(SEGUNDOS_PARADO, () => {
+        if (pausado || !naTela || document.hidden) agendar(); else passar(1);
+      });
+    }
+    /* sentido 1: a frente sai pela esquerda; -1: pela direita */
+    function passar(sentido) {
+      if (!montada || linha?.isActive()) return;
+      const fora = secao.clientWidth / 2 + ordem[0].offsetWidth * 0.62;
+      const sai = ordem[0], entra = ordem[sentido > 0 ? ordem.length - 1 : 1];
+      if (sentido > 0) ordem.unshift(ordem.pop()); else ordem.push(ordem.shift());
+      const d = menosMovimento.matches ? 0 : 1;
+      linha = gsap.timeline({ onComplete: agendar });
+      ordem.forEach((c, n) => {
+        const destino = { ...lugar(n), force3D: true };
+        if (c === sai) {
+          linha.to(c, { x: -sentido * fora, rotation: -sentido * 9, duration: 0.5 * d, ease: 'power2.in', force3D: true }, 0)
+            .set(c, { zIndex: 1, scale: 0.6, y: destino.y, '--veu': 0.3 })
+            .to(c, { ...destino, duration: 0.6 * d, ease: 'power3.out' });
+        } else if (c === entra) {
+          linha.to(c, { x: sentido * fora, duration: 0.3 * d, ease: 'power2.in', force3D: true }, 0)
+            .set(c, { zIndex: 101, scale: 1, y: destino.y, rotation: sentido * 9, '--veu': 0 })
+            .to(c, { ...destino, duration: 0.75 * d, ease: 'power3.out' });
+        } else linha.to(c, { ...destino, duration: 0.9 * d, ease: 'power2.inOut' }, 0);
+      });
+    }
+    return {
+      passar,
+      montar() {
+        // A barra do navegador some e volta ao rolar: só a largura interessa
+        if (montada && largura === secao.clientWidth) return;
+        largura = secao.clientWidth;
+        linha?.kill();
+        const primeira = !montada;
+        if (primeira) {
+          ordem = todos.filter(c => getComputedStyle(c).display !== 'none');
+          ordem.forEach(c => { c.style.transform = ''; });
+          camadas.forEach(c => { c.style.transform = ''; });
+        }
+        montada = true;
+        arrumar();
+        if (primeira && !menosMovimento.matches) {
+          linha = gsap.timeline({ onComplete: agendar })
+            .from(ordem[0], { y: '+=90', opacity: 0, duration: 0.9, ease: 'power3.out' }, 0.5)
+            .from(ordem.slice(1), { x: 0, opacity: 0, duration: 0.9, ease: 'power3.out' }, 0.7);
+        } else agendar();
+      },
+      desmontar() {
+        if (!montada) return;
+        montada = false;
+        linha?.kill(); espera?.kill();
+        gsap.set(todos, { clearProps: 'all' });
+      }
+    };
+  })();
+
   function quadro(_, ms) {
-    if (!naTela || pausado || menosMovimento.matches) return;
+    if (telaPequena.matches || !naTela || pausado || menosMovimento.matches) return;
     const s = Math.min(ms, 60) / 1000;
     giro += (s / SEGUNDOS_POR_VOLTA) * Math.PI * 2;
     const k = 1 - Math.exp(-SUAVIDADE * s);
@@ -72,12 +146,16 @@
   const soltar = () => { alvo.x = alvo.y = 0; };
   secao.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') apontar(e.clientX, e.clientY); });
   secao.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') soltar(); });
-  // passive: o toque mexe o cenário sem atrapalhar a rolagem
-  const toque = e => apontar(e.touches[0].clientX, e.touches[0].clientY);
-  secao.addEventListener('touchstart', toque, { passive: true });
-  secao.addEventListener('touchmove', toque, { passive: true });
-  secao.addEventListener('touchend', soltar);
-  secao.addEventListener('touchcancel', soltar);
+  // Celular: arrastar para o lado troca o site. passive: não atrapalha a rolagem
+  let inicio = null;
+  secao.addEventListener('touchstart', e => { inicio = e.touches[0]; }, { passive: true });
+  secao.addEventListener('touchend', e => {
+    if (!inicio) return;
+    const dx = e.changedTouches[0].clientX - inicio.clientX, dy = e.changedTouches[0].clientY - inicio.clientY;
+    inicio = null;
+    if (telaPequena.matches && Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) vitrine.passar(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  secao.addEventListener('touchcancel', () => { inicio = null; });
 
   botao.addEventListener('click', () => {
     pausado = !pausado;
